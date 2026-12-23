@@ -14,6 +14,8 @@
 | [templates/short.example.json](templates/short.example.json) | مشهد JSON جاهز للأدوات |
 | [scripts/new_reel.py](scripts/new_reel.py) | يولّد ملف سكربت جديد من القالب |
 | [scripts/analyze.py](scripts/analyze.py) | يحلل CSV الأداء ويحدد أفضل هوك |
+| [LESSONS_FROM_OWNER_REPOS.md](LESSONS_FROM_OWNER_REPOS.md) | قواعد وأخطاء مستخلصة من مستودعاتك |
+| [vendor/from-owner-repos](vendor/from-owner-repos) | محلل ريلز، قوالب HTML، QA gate منسوخة من مستودعاتك |
 | [RESOURCES.md](RESOURCES.md) | مشاريع GitHub المفتوحة + قوالب جاهزة |
 
 ## البدء السريع

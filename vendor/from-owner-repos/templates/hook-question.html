@@ -1,0 +1,14 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<style>
+body{margin:0;width:1080px;height:1920px;font-family:"Noto Kufi Arabic","Cairo",sans-serif;background:#102a43;color:#fff;overflow:hidden}
+.safe{position:absolute;top:14%;bottom:22%;right:16%;left:4%}
+.hook{font-size:96px;font-weight:800;line-height:1.25}
+.captions{position:absolute;bottom:4%;width:100%;text-align:center;font-size:72px}
+.captions .w.active{color:#ffd65a;transform:scale(1.12);display:inline-block}
+</style></head><body><main class="safe"><h1 class="hook">{{HOOK}}</h1>
+<div class="scene">{{SCENE}}</div></main>
+<div class="captions">{{CAPTIONS}}</div>
+<script>
+// HyperFrames/Playwright+GSAP: hook 0-2s, pattern interrupt every 3s.
+const cuts=[0,3,6,9];window.__cuts=cuts;
+</script></body></html>
