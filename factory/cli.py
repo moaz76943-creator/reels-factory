@@ -10,6 +10,23 @@ from . import policy, learn, tools
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+def qa(video):
+    """Run the vendored analyzer on one video; print red flags + technical score. Needs ffmpeg + numpy."""
+    import tempfile, shutil
+    an = str(ROOT / "vendor/from-owner-repos/tools/reels_analyzer.py")
+    tmp = tempfile.mkdtemp()
+    src = pathlib.Path(tmp) / "in"; src.mkdir()
+    shutil.copy(video, src)
+    out = pathlib.Path(tmp) / "out"
+    subprocess.run([sys.executable, an, "inventory", str(src), "--out", str(out)], check=True, capture_output=True)
+    subprocess.run([sys.executable, an, "analyze", "--index", str(out / "REELS_INDEX.json"), "--out", str(out)], check=True, capture_output=True)
+    d = json.load(open(out / "analysis" / "all_videos.json"))[0]
+    flags = d.get("red_flags", [])
+    print("technical_score:", d.get("technical_score_100"), "| red_flags:", flags or "none")
+    hard = [f for f in flags if f != "NO_AUDIO_TRACK"]
+    return 1 if hard else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="rf")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -35,7 +52,7 @@ def main(argv=None):
         print("PASS" if not errs else "FAIL\n- " + "\n- ".join(errs))
         return 1 if errs else 0
     if a.cmd == "qa":
-        return subprocess.call([sys.executable, str(ROOT / "vendor/from-owner-repos/tools/reels_analyzer.py"), a.video])
+        return qa(a.video)
     if a.cmd == "learn":
         for k, v in learn.learn(a.csv).items():
             print(k, v)

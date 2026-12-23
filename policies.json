@@ -1,18 +1,80 @@
 {
   "_comment": "Machine-readable owner rules (from Reels-Master-Factory / yasmin-reel-agent). Single source of truth; every gate reads this.",
-  "format": {"width": 1080, "height": 1920, "fps_min": 24},
-  "duration_s": {"min": 10, "short_max": 60, "cultural_min": 25, "cultural_preferred": [30, 40]},
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps_min": 24
+  },
+  "duration_s": {
+    "min": 10,
+    "short_max": 60,
+    "cultural_min": 25,
+    "cultural_preferred": [
+      30,
+      40
+    ]
+  },
   "hook_max_s": 2.0,
-  "visual_change_every_s": [2.5, 3.5],
-  "safe_zone_pct": {"top": 14, "bottom": 22},
-  "audio": {"lufs": -14, "background_music": false, "sfx": "CC0-non-musical-only"},
-  "content": {"family_safe": true, "cultural_forbidden": ["people", "faces", "animals", "women", "sharp tools"]},
+  "visual_change_every_s": [
+    2.5,
+    3.5
+  ],
+  "safe_zone_pct": {
+    "top": 14,
+    "bottom": 22
+  },
+  "audio": {
+    "lufs": -14,
+    "background_music": false,
+    "sfx": "CC0-non-musical-only"
+  },
+  "content": {
+    "family_safe": true,
+    "cultural_forbidden": [
+      "people",
+      "faces",
+      "animals",
+      "women",
+      "sharp tools"
+    ]
+  },
   "tools": {
-    "banned": ["remotion", "xtts-v2", "flux.2-dev", "fish-audio"],
+    "banned": [
+      "remotion",
+      "xtts-v2",
+      "flux.2-dev",
+      "fish-audio"
+    ],
     "preferred_engine": "hyperframes",
-    "license_allow": ["MIT", "Apache-2.0", "BSD", "MPL-2.0", "CC0", "LGPL"],
+    "license_allow": [
+      "MIT",
+      "Apache-2.0",
+      "BSD",
+      "MPL-2.0",
+      "CC0",
+      "LGPL"
+    ],
     "cost": "free-only"
   },
-  "publish": {"requires_owner_approval": true},
-  "metrics": {"windows_h": [24, 72], "unknown_is_success": false}
+  "publish": {
+    "requires_owner_approval": true
+  },
+  "metrics": {
+    "windows_h": [
+      24,
+      72
+    ],
+    "unknown_is_success": false
+  },
+  "motion": {
+    "max_frozen_s": 0.5,
+    "max_still_ratio": 0.2,
+    "min_technical_score": 80,
+    "internal_motion_required": true
+  },
+  "workflow": {
+    "sample_first": true,
+    "max_unapproved_batch": 1,
+    "voice": "NOT_CLEARED_until_rights_proven"
+  }
 }

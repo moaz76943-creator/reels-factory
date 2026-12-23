@@ -35,3 +35,8 @@ flowchart LR
 4. أداة جديدة؟ مرّرها عبر `rf tools` ثم تجربة صغيرة؛ المحظور لا يدخل.
 5. لا تُحسب النتيجة نجاحًا إن كانت UNKNOWN. لا نشر بلا موافقة.
 6. التغييرات في commit صغير واضح؛ CI يجب أن ينجح.
+
+## الحالة الحالية
+- `examples/sky/` — **عينة واحدة** (27ث، صامتة، QA تقني 88/100، العلم الوحيد: NO_AUDIO_TRACK بقرار). بانتظار حكم المالك قبل أي دفعة.
+- أعد البناء: `python3 -m factory.cli check examples/sky/spec.json && python3 -m factory.render examples/sky/spec.json examples/sky/reel.mp4 && python3 -m factory.cli qa examples/sky/reel.mp4`
+- المتطلبات: ffmpeg، Pillow(Raqm)، numpy، خط Noto Sans Arabic.
