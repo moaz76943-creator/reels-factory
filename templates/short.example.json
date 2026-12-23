@@ -1,0 +1,12 @@
+{
+  "title": "3 أدوات مجانية",
+  "aspect": "9:16",
+  "fps": 30,
+  "scenes": [
+    {"text": "3 أدوات مجانية تغنيك عن المدفوع", "seconds": 2.5, "keywords": ["technology"]},
+    {"text": "1) أداة للتصميم", "seconds": 3, "keywords": ["design"]},
+    {"text": "2) أداة للمونتاج", "seconds": 3, "keywords": ["video editing"]},
+    {"text": "3) أداة للصوت", "seconds": 3, "keywords": ["microphone"]},
+    {"text": "احفظ الفيديو وتابعني للمزيد", "seconds": 2.5, "keywords": ["subscribe"]}
+  ]
+}
