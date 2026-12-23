@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-23",
+  "hooks": {
+    "question": {
+      "n": 1,
+      "score": 42.8
+    },
+    "number-list": {
+      "n": 2,
+      "score": 59.84
+    },
+    "mistake": {
+      "n": 1,
+      "score": 50.2
+    }
+  }
+}
