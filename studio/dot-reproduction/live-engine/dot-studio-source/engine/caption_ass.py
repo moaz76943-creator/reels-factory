@@ -37,6 +37,33 @@ def word_rows(asr):
             out.append({'word':text,'start':a,'end':b});last=b
     if not out:raise ValueError('no measured words')
     return out
+def collapse_decimal_atoms(rows,script):
+    """Keep an exact written decimal on screen as one atom, even if ASR split it.
+
+    Only contiguous measured digit/punctuation rows spelling the exact decimal
+    can be merged. No spoken-number substitution or invented decimal point.
+    """
+    decimal=re.compile(r"(?<![a-z0-9.])\d+\.\d+(?![a-z0-9]|\.\d)",re.I)
+    token=re.compile(r"[a-z0-9]+(?:'[a-z]+)?",re.I)
+    atoms={len(list(token.finditer(script[:m.start()]))):m for m in decimal.finditer(script)}
+    result=[];cursor=0;i=0;merged=[]
+    while i<len(rows):
+        m=atoms.get(cursor)
+        if m is None:
+            result.append(rows[i]);cursor+=len(normal(rows[i]['word']));i+=1;continue
+        literal=m.group();candidate='';matched=None
+        # Decimal parts can occupy one, two or three ASR rows (digits, dot, digits).
+        for j in range(i,min(len(rows),i+3)):
+            if j>i and rows[j]['start']-rows[j-1]['end']>.30:break
+            candidate+=rows[j]['word']
+            if re.fullmatch(re.escape(literal)+r'[,;:!?\.]?',candidate):matched=j;break
+            if not literal.startswith(candidate):break
+        if matched is None:raise ValueError('decimal caption must match the complete measured numeric literal: '+literal)
+        suffix=re.match(r'[,;:!?\.]+',script[m.end():]);visible=literal+(suffix.group() if suffix else '')
+        result.append({'word':visible,'start':rows[i]['start'],'end':rows[matched]['end']})
+        if matched>i:merged.append({'literal':literal,'measured_rows':matched-i+1,'start':rows[i]['start'],'end':rows[matched]['end']})
+        cursor+=len(normal(literal));i=matched+1
+    return result,merged
 def join_display(rows,active=None):
     # ASR sometimes splits a written compound as "Wi", "-Fi". Preserve
     # both measured clocks but never show an artificial space before the hyphen.
@@ -73,8 +100,8 @@ def script_boundaries(rows,script):
             original=tokens[cursor].group()
             if normal(original)==normal(row['word']):
                 suffix=re.match(r"[,.:;!?]+",following)
-                # Don't strip a leading hyphen from an ASR split compound.
-                prefix='-' if row['word'].startswith('-') else ''
+                # Preserve a split hyphen only when the exact script contains it.
+                prefix='-' if row['word'].startswith('-') and tokens[cursor].start()>0 and script[tokens[cursor].start()-1]=='-' else ''
                 row['word']=prefix+original+(suffix.group() if suffix else '')
         cursor+=n
     if cursor!=len(tokens):raise ValueError('script token alignment incomplete')
@@ -120,7 +147,8 @@ Style: Caption,Montserrat,94,&H00FFFFFF,&H00FFFFFF,&H00201C19,&HFF000000,-1,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 def build(asr,script,measure):
-    words=word_rows(asr)
+    measured=word_rows(asr)
+    words,decimal_merges=collapse_decimal_atoms(measured,script)
     spoken=normal(' '.join(w['word'] for w in words));expected=normal(script)
     if spoken!=expected:raise ValueError('ASR words differ from script; no invented alignment')
     words=script_boundaries(words,script)
@@ -132,7 +160,7 @@ def build(asr,script,measure):
             lines=[join_display(line,active=w) for line in g]
             body=r'{\an5\pos(540,1450)}'+r'\N'.join(lines)
             events.append(f"Dialogue: 0,{stamp(w['start'])},{stamp(w['end'])},Caption,,0,0,0,,{body}")
-    return HEADER+'\n'.join(events)+'\n',{'words':len(words),'events':len(events),'max_width_px':round(max(widths),2),'font_px':SIZE,'transparent':True,'safe_y_center':1450,'end_s':words[-1]['end'],'status':'ASS_LAYOUT_AND_ASR_MATCH_ONLY'}
+    return HEADER+'\n'.join(events)+'\n',{'words':len(measured),'events':len(events),'decimal_atoms_merged':decimal_merges,'max_width_px':round(max(widths),2),'font_px':SIZE,'transparent':True,'safe_y_center':1450,'end_s':words[-1]['end'],'status':'ASS_LAYOUT_AND_ASR_MATCH_ONLY'}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--asr',required=True);p.add_argument('--script',required=True);p.add_argument('--out',required=True);p.add_argument('--report',required=True);a=p.parse_args()
     out,report=build(json.loads(Path(a.asr).read_text()),Path(a.script).read_text(),measure_factory())

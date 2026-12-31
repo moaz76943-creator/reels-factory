@@ -47,3 +47,23 @@ class CaptionTests(unittest.TestCase):
   import re
   ass,r=build(rows,script,measure_factory());events=[re.sub(r'\{[^}]*\}','',x) for x in ass.splitlines() if x.startswith('Dialogue:')]
   self.assertEqual(len(events),9);self.assertTrue(all('four-page' in x for x in events[6:8]));self.assertTrue(all('four-page' not in x for x in events[:6]))
+
+ def test_decimal_split_stays_complete_in_every_visible_event(self):
+  import re
+  script='That is 12.5 megabytes.'
+  spoken=['That','is','12.','5','megabytes.']
+  rows=[{'words':[{'word':x,'start':i*.30,'end':(i+1)*.30}for i,x in enumerate(spoken)]}]
+  ass,r=build(rows,script,measure_factory());events=[re.sub(r'\{[^}]*\}','',x)for x in ass.splitlines()if x.startswith('Dialogue:')]
+  self.assertEqual(r['words'],5);self.assertEqual(r['events'],4);self.assertEqual(r['decimal_atoms_merged'][0]['literal'],'12.5')
+  self.assertTrue(all('12.5' in x for x in events));self.assertFalse(any('12. 5' in x or '12.\\N5' in x for x in events))
+  self.assertIn('0:00:00.60,0:00:01.20',ass)
+ def test_decimal_point_is_not_invented(self):
+  spoken=['12','5'];rows=[{'words':[{'word':x,'start':i*.3,'end':(i+1)*.3}for i,x in enumerate(spoken)]}]
+  with self.assertRaisesRegex(ValueError,'decimal caption must match'):build(rows,'12.5',measure_factory())
+ def test_decimal_three_pieces(self):
+  w=['12','.','5.'];rows=[{'words':[{'word':x,'start':i*.2,'end':(i+1)*.2}for i,x in enumerate(w)]}]
+  ass,r=build(rows,'12.5.',measure_factory());self.assertEqual(r['events'],1);self.assertIn('12.5.',ass)
+ def test_asr_fake_hyphen_removed_when_script_has_space(self):
+  w=['Heavy','-wet','towels.'];rows=[{'words':[{'word':x,'start':i*.3,'end':(i+1)*.3}for i,x in enumerate(w)]}]
+  import re
+  ass,r=build(rows,'Heavy wet towels.',measure_factory());visible=re.sub(r'\{[^}]*\}','',ass);self.assertIn('Heavy wet',visible);self.assertIn('towels.',visible);self.assertNotIn('Heavy-wet',visible)
