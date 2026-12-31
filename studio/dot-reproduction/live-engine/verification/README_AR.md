@@ -32,8 +32,8 @@ python3 verify_reference_run.py --run-id RUN_ID --expected-head VERIFIED_40_CHAR
 - استمر في التطوير، ولكن اجعل الأرقام والملفات صادقة. لا نعد بملايين المشاهدات ولا نعطي تقييم الجمهور دون بيانات فعلية.
 
 ## البديل العملي لمن لا يستطيع تشغيل المحرك في بيئته (بدون تجاوز)
-عندما تكون بيئة Muse محجوبة، لا توقف كل المشروع ولا تدّعِ أن الرندر تم. استمر في إعداد سكربت ثقافي حصري من قائمتك، 3 أفكار هوك، صور أصلية/مرخصة، مصادر مؤكدة، وترجمة. استخدم نموذج REQUEST.template.json وضع طلبًا مستقلًا في فرعك المخصص داخل المسار studio/dot-reproduction/muse-render-requests/requests/<request_id>.json، والأصول في assets/ تحته. لا تضع أسرارًا أو تسجيل دخول أو بيانات خاصة أو فيديو غير مصرح بالمشاركة. تحقق أولاً:
+عندما تكون بيئة Muse محجوبة، لا توقف كل المشروع ولا تدّعِ أن الرندر تم. استمر في إعداد سكربت ثقافي حصري من قائمتك، 3 أفكار هوك، صور أصلية/مرخصة، مصادر مؤكدة، وترجمة. استخدم نموذج REQUEST.template.json وضع طلبًا مستقلًا في فرعك المخصص داخل المسار studio/dot-reproduction/muse-render-requests/requests/<request_id>.json، والأصول في assets/ تحته. لا تضع أسرارًا أو تسجيل دخول أو بيانات خاصة أو فيديو غير مصرح بالمشاركة. من جذر المستودع تحقق أولاً:
 ```sh
-python3 validate_render_request.py --request ../muse-render-requests/requests/MY_REQUEST.json --registry ../script-queue/TOPIC-ALLOCATION.json
+python3 studio/dot-reproduction/live-engine/verification/validate_render_request.py --request studio/dot-reproduction/muse-render-requests/requests/MY_REQUEST.json --registry studio/dot-reproduction/script-queue/TOPIC-ALLOCATION.json
 ```
 إذا تعذر تشغيل حتى هذا الفحص في بيئتك، اكتب ذلك وسلّم JSON والأصول من دون ادعاء اجتياز. Dot يقرأ الطلبات المحجوزة فقط ويقرر كيف يرندرها في بيئته المصرح بها، يراجع المحتوى والأصول والمفاتيح والبصمات ويعزل الناقص. JSON بيانات لا كود؛ لا تدرج HTML أو shell أو سكربت قابل للتنفيذ. قبول البيانات لا يعني اكتمال فيديو. ممنوع الجدولة قبل المراجعة الكاملة وموافقة المالك. إن تمكن Muse من تشغيل محركه في بيئته المدعومة، يستمر إنتاجه المتوازي بدل إرسال كل شيء إلى Dot.
