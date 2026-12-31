@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "REQUEST_READY_NOT_RENDERED",
+  "request_id": "MUSE-01-YYYYMMDD-UNIQUE",
+  "repo": "yasmin-reel-agent-1",
+  "topic_id": "REPLACE_WITH_OWN_RESERVED_KEY",
+  "english_script": "REPLACE_WITH_ORIGINAL_CULTURAL_NARRATION",
+  "arabic_translation": "REPLACE_WITH_COMPLETE_ARABIC_TRANSLATION",
+  "source_urls": ["https://REPLACE_WITH_VERIFIED_SOURCE"],
+  "hook_options": [
+    {"spoken": "REPLACE", "visual_event": "REPLACE"},
+    {"spoken": "REPLACE", "visual_event": "REPLACE"},
+    {"spoken": "REPLACE", "visual_event": "REPLACE"}
+  ],
+  "assets": [],
+  "voice": "kokoro_am_michael",
+  "music": false,
+  "target_duration_sec": 27,
+  "output_claim": false
+}
