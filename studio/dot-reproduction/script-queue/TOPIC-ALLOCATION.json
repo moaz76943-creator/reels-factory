@@ -1,0 +1,778 @@
+{
+  "schema": "dot.topic-allocation.v1",
+  "date": "2026-12-31",
+  "timezone": "Asia/Amman",
+  "rule": "One topic ID has one repository owner. Titles and topic IDs shared for exclusion only; scripts are exclusive. No automated publication. New scripts require reservation and conflict check against published and in-flight registry before rendering. Sample reels are training references, never a new production queue.",
+  "owner_registry": "https://github.com/moaz76943-creator/dot/tree/main/studio/dot-reproduction/script-queue",
+  "assignments": [
+    {
+      "id": "C011",
+      "repo": "dot",
+      "title_ar": "المكيف لا ينتج البرودة",
+      "category": "Energy",
+      "script_sha256": "fe24ca8a6bd2ccd4abeb557e1334b641f7e9811769594292fab732f311fc4068",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C012",
+      "repo": "dot",
+      "title_ar": "المضخة الحرارية تتفوق في ظروف معينة",
+      "category": "Energy",
+      "script_sha256": "7ec74e0af040f0673ad4aadfba07c806a609fd846b532b600ed95e7b452ff62b",
+      "state": "DOT_RESERVED"
+    },
+    {
+      "id": "C022",
+      "repo": "dot",
+      "title_ar": "كيف تصل المياه من الأبراج إلى الأحياء",
+      "category": "Water",
+      "script_sha256": "5559f329462cfe40a533a887f1822895499b24a9e44846f69e1e240202dbae27",
+      "state": "DOT_RESERVED"
+    },
+    {
+      "id": "C025",
+      "repo": "dot",
+      "title_ar": "لماذا السدود تخزن المياه",
+      "category": "Water",
+      "script_sha256": "2120f64f00148b018d6a164920ee5e060003bea99117d8f1da25f6b3adc20992",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C026",
+      "repo": "dot",
+      "title_ar": "تحلية البحر ليست مرشحًا عاديًا",
+      "category": "Water",
+      "script_sha256": "86081125f598813df1b619da69f09a5dba8de0675e3cbfb3b9c7739f5ef66b40",
+      "state": "DOT_RESERVED"
+    },
+    {
+      "id": "C030",
+      "repo": "dot",
+      "title_ar": "كيف تعالج محطات المياه الجسيمات",
+      "category": "Water",
+      "script_sha256": "f0b4d2d3f4267ed201bae17a7818fa274382630843d6292848c04ecdcb5b3591",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C048",
+      "repo": "dot",
+      "title_ar": "كيف تعبر السفن فرق الارتفاع",
+      "category": "Infrastructure",
+      "script_sha256": "f37439f3c060ed66b848164dd87f5731612b8f7cc580a5617d89b2d69a378c0c",
+      "state": "DOT_RESERVED"
+    },
+    {
+      "id": "C055",
+      "repo": "dot",
+      "title_ar": "الحاويات المعيارية غيّرت التجارة",
+      "category": "Transport",
+      "script_sha256": "d59c1aae241ae1209269b36ac8b0084bcc50ff70aab41f992a8e3c8e87ff75a2",
+      "state": "DOT_RESERVED"
+    },
+    {
+      "id": "C013",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "العزل يمنع تدفق الحرارة",
+      "category": "Energy",
+      "script_sha256": "3203209fb6172b63148edfce46229d37c968d07d600482defa1f4af9c65b6d0d",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C014",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "لماذا السقف الفاتح يخفف الحرارة",
+      "category": "Energy",
+      "script_sha256": "ebfcab04a80453b473d3f77c3d2780916eec6120cfa969fe7023d46f593b0785",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C015",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "مروحة السقف لا تبرد غرفة فارغة",
+      "category": "Energy",
+      "script_sha256": "4e5ea3e68825fe9108ccc655364a21d201a480e2a821a79333da439a50955fcb",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C017",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "حساب فاتورة الكهرباء من القوة",
+      "category": "Energy",
+      "script_sha256": "bd319fb83c6daea7401897d02a11f31dc59d8c9da33a160f7d544cee57febf77",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C018",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "حرارة الماء تضيع قبل أن يصل للصنبور",
+      "category": "Energy",
+      "script_sha256": "88a2f5bfbc3b9a217cfed2854d66dbf0461b48ed7a802ab090d0e06fdf21392d",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C019",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "النوافذ المزدوجة ليست مجرد زجاج",
+      "category": "Energy",
+      "script_sha256": "f40967eb52e190f5aa491a18b5fd9c4c58da50f5520f43b5c133bbcbbe5547aa",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C020",
+      "repo": "Reels-Master-Factory",
+      "title_ar": "تخفيض درجة التدفئة ليس سرعة",
+      "category": "Energy",
+      "script_sha256": "d4df895c901d2158a7372f62438a7ec703f2aadea734741395d69a4977620085",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C002",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "الخصم المضلل بحساب النسب",
+      "category": "Money",
+      "script_sha256": "f76752ddd82e980a57dd9a23fe09e7948eb9cd531d780f0f7873484504e27e6e",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C003",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "رسوم التوصيل المخفية",
+      "category": "Money",
+      "script_sha256": "d61bb2d83b0954ebb668c1869926b5679baf264ea282bb8ab4b03c13ed671ec6",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C004",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "شراء بالجملة دون هدر",
+      "category": "Money",
+      "script_sha256": "3bf7fabee9deadba0d8950ed1c2af81b1c3aadfc6f97d26826b56c64d4899938",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C005",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "العرض المجاني ليس دائمًا أفضل",
+      "category": "Money",
+      "script_sha256": "c68fad7d2e952f4964880e03c76016c306640947df6e5f20f9be79f3c6b48401",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C006",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "كيف تتراكم المدفوعات الصغيرة",
+      "category": "Money",
+      "script_sha256": "29f75a5fe62123a5279bbaebfd930514e753882b225b45a17aa5efb87abb5dea",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C007",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "الفرق بين السعة الاسمية والفعلية",
+      "category": "Money",
+      "script_sha256": "6f46cf6872ad4992c9ceed4cac78c3e243b600eec36495259d645fb5ac21558f",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C008",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "قيمة الضمان مقارنة بالسعر",
+      "category": "Money",
+      "script_sha256": "b7ddbbfd27c94a2361015145408bab81953a18300660dc9bd81434f889300e2c",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C010",
+      "repo": "yasmin-reel-agent-1",
+      "title_ar": "السعر على مدى الاستخدام",
+      "category": "Money",
+      "script_sha256": "b6af34d99f0047ecbf015a0d5fb8339b5f03f40fbc9a960957ea04ad8f1db073",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C031",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "لماذا الصدأ يضعف المعدن",
+      "category": "Materials",
+      "script_sha256": "515174da7aa14baa7f45fe68956b474cf6c68a765bf7ebe394228b6a5186dc4c",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C032",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "كيف يحمي الجلفان المعدن",
+      "category": "Materials",
+      "script_sha256": "e7933d8fc1dec90034be7a6afd50c7eb4a1135e6d34f69b05d8e26cb8e1cab51",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C033",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "الزجاج المقسى يختلف عن العادي",
+      "category": "Materials",
+      "script_sha256": "7edda8cb055569302b842dac19b9e3a9ccd8448a917832b281b0a458700aacf3",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C034",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "لماذا الخرسانة تحتاج التسليح",
+      "category": "Materials",
+      "script_sha256": "ae59ae6740604706f11684d2a5fcc8c7dd4e47505d89472294b486fc8f9f9ec8",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C037",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "القماش والهواء وليس السماكة فقط",
+      "category": "Materials",
+      "script_sha256": "04ba7d15dd8797a0f00012b7cc2a1b22850a83bd6810a25eee6b2c2eb10f5707",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C039",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "لماذا طلاء غير لامع مختلف بصريًا",
+      "category": "Materials",
+      "script_sha256": "bbb73234d2911857ca92005a958a7c943a374d2a3f68828e172e1e9bdab9a0fb",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C040",
+      "repo": "yasmin-reel-agent-2",
+      "title_ar": "مادة تمتص الاهتزاز بدل إخفائه",
+      "category": "Materials",
+      "script_sha256": "c47cdb1522eb5f72c963ffa04ad31c2a03be7aa3d7b94d291e297d71954c1037",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C051",
+      "repo": "yasmin-reel-company",
+      "title_ar": "الوزن يختلف عن توزيع الحمولة",
+      "category": "Transport",
+      "script_sha256": "9f334405cbb4be43b06bbba558cc859a4c421ef2da297ff13b4ff5e0190fed56",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C052",
+      "repo": "yasmin-reel-company",
+      "title_ar": "كيف يقلل الشكل الانسيابي مقاومة الهواء",
+      "category": "Transport",
+      "script_sha256": "3453d278b1ca36f7b4c2894c9d5f11ba4245d431ea1bd4b509ad0cff182fc064",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C053",
+      "repo": "yasmin-reel-company",
+      "title_ar": "لماذا إطارات المركبة تخسر طاقة",
+      "category": "Transport",
+      "script_sha256": "a286efce1b6994af58938227c963740e799cb03d4324f86ed2f157276bc3b733",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C054",
+      "repo": "yasmin-reel-company",
+      "title_ar": "لماذا المطار يحتاج مدرجًا طويلًا",
+      "category": "Transport",
+      "script_sha256": "06dbdf5d97989b016ea423d553cace0164e51e9877772123e523fab61884fdba",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C056",
+      "repo": "yasmin-reel-company",
+      "title_ar": "فرق الشحن بالحجم والوزن",
+      "category": "Transport",
+      "script_sha256": "184c6a8403670ed827746d08eac9da065d22310bd328e8c6ceb37717ce7dc1eb",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C058",
+      "repo": "yasmin-reel-company",
+      "title_ar": "كيف يغير ضغط الهواء قراءة العلبة",
+      "category": "Transport",
+      "script_sha256": "8dcbcd51853d8fa5d4fb615a01df059e1d681fac12fb9777e97d418a11467240",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C059",
+      "repo": "yasmin-reel-company",
+      "title_ar": "ما الذي يوفره دمج الشحنات",
+      "category": "Transport",
+      "script_sha256": "f7969c007acb9636409cd63efa4c9a9238d976c81dce0ff73cee4eb4f74043bf",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C060",
+      "repo": "yasmin-reel-company",
+      "title_ar": "لماذا الجسور والطرق تحتاج حدودًا للحمولة",
+      "category": "Transport",
+      "script_sha256": "1e6126725c1fb913949871175ac55326fde5ac052c1981947b45fc7d41d2a97d",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C061",
+      "repo": "reels-auto-publisher",
+      "title_ar": "الضباب هو سحاب قريب من الأرض",
+      "category": "Weather",
+      "script_sha256": "7454ed141b59b56e954edb5b61c8a22084d92476f86ed933298e2f6de6012a46",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C062",
+      "repo": "reels-auto-publisher",
+      "title_ar": "الرطوبة النسبية تتغير دون إضافة ماء",
+      "category": "Weather",
+      "script_sha256": "0d6d805f9ca440d962074e64c26cf5fa4db57c05f9dbbd551c65e598de2718cf",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C063",
+      "repo": "reels-auto-publisher",
+      "title_ar": "الندى لا يأتي دائمًا من المطر",
+      "category": "Weather",
+      "script_sha256": "e4f8c64db7f0bc0886b226f002cf2e14501af8a74a63145c789f8c63cdcbdacb",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C064",
+      "repo": "reels-auto-publisher",
+      "title_ar": "كيف تحتوي الغيوم على الماء وتظل معلقة",
+      "category": "Weather",
+      "script_sha256": "d7a4f719cf0f155e3de07fa7cb4fdcae60b46195cd0fccdc462f781c9215eae5",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C065",
+      "repo": "reels-auto-publisher",
+      "title_ar": "المدينة تمتص حرارة أكثر من بعض محيطها",
+      "category": "Weather",
+      "script_sha256": "6a7f16e4e1c543ee7e6a33b8c43d5f2a041ab40de3564401d09a1d56f633267f",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C066",
+      "repo": "reels-auto-publisher",
+      "title_ar": "الضغط الجوي له وزن غير مرئي",
+      "category": "Weather",
+      "script_sha256": "95ef48e1b840b6a338d0c09a8da698c748820503c7e4c2df91832d3fcb8978a2",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C067",
+      "repo": "reels-auto-publisher",
+      "title_ar": "سبب البرودة عند تبخر الماء",
+      "category": "Weather",
+      "script_sha256": "40ff27bfc99d8833d647d486ebed228de837b4aa005b4d335669b3f0500ad5ea",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C068",
+      "repo": "reels-auto-publisher",
+      "title_ar": "لماذا الثلج يطفو على الماء",
+      "category": "Weather",
+      "script_sha256": "21e71552fd12f012724e5c9ee248ae1b4bc3eb596cfe70790207c2e22c4a5acb",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C069",
+      "repo": "reels-auto-publisher",
+      "title_ar": "كيف ينشأ قوس انعكاس الضوء في قطرات الماء",
+      "category": "Weather",
+      "script_sha256": "837c1bd42c330dc063ffaf48bf5d03c455c99f084ef95194c6890db90c7dfd65",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C081",
+      "repo": "approved-reels-archive",
+      "title_ar": "لماذا الرمز لا يعني قابلية التدوير دائمًا",
+      "category": "Resources",
+      "script_sha256": "3931552b5d38e9532227a44599e03a9cce5a961b9f50784983df5d02b754acdd",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C082",
+      "repo": "approved-reels-archive",
+      "title_ar": "كيف يختلف التدوير عن إعادة الاستخدام",
+      "category": "Resources",
+      "script_sha256": "fbd3f1053223f9018d3e0fd08d3ed2da5f39e4edbf7698ec30887d8686fd2449",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C083",
+      "repo": "approved-reels-archive",
+      "title_ar": "كيف يفرز المغناطيس المعادن",
+      "category": "Resources",
+      "script_sha256": "336a0910d7049a231d9340eda289092b870625bac25b5bc527fb72b9556bd5c2",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C084",
+      "repo": "approved-reels-archive",
+      "title_ar": "لماذا المواد المركبة تصعب إعادة التدوير",
+      "category": "Resources",
+      "script_sha256": "2d2d9069ec3da2fdf42d49252afd835cc4cc7d29ed035a26f685ac1677851350",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C085",
+      "repo": "approved-reels-archive",
+      "title_ar": "الزجاج يعود إلى مادة خام",
+      "category": "Resources",
+      "script_sha256": "febbf2c8604d79f254659a16be4ea23bb703d774039fa72e6bd1270694a9ace5",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C086",
+      "repo": "approved-reels-archive",
+      "title_ar": "كيف تسترد المنشآت المعادن من المنتجات",
+      "category": "Resources",
+      "script_sha256": "6c35a40ffeb19f6e52e3f8d3656b2d3a385217ed59f5731c3838eb1ee76206e4",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C087",
+      "repo": "approved-reels-archive",
+      "title_ar": "ورق مبلل أو دهني قد يلوث الدفعة",
+      "category": "Resources",
+      "script_sha256": "b187bc005e65833af38e7f1cb58f218f5edf790f845faa6779ea04a77c3ebcd1",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C071",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "كيف ترفع البكرات حمولة",
+      "category": "Physics",
+      "script_sha256": "3b2f38d1b5756a49d44266da7fdc2603845110cefebda0d3355a9c3fe336f87d",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C072",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "كيف تكبر الرافعة القوة",
+      "category": "Physics",
+      "script_sha256": "4aba282626df81d1b3094eafc0b7cf7c7e51cd7f8ff16b30191a651f53a2135c",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C073",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "الاحتكاك ليس دائما عدو الحركة",
+      "category": "Physics",
+      "script_sha256": "2c3660647cb7c8d2b05f21ebfaacd22423923b15b37e7a6f4a42ff86d0ae6837",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C075",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "كيف يخفض الثقل الموازن جهد المصعد",
+      "category": "Physics",
+      "script_sha256": "c8d78c61d09f624b2f2bac9a5cf80bf58fca0e2c3918674337debfdd6f732c4a",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C076",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "كيف تعمل موازين السوائل",
+      "category": "Physics",
+      "script_sha256": "36d10509470d54c1af17dcf273a6ebdf608420d616e215598f81f17255a5c11c",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C077",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "الضغط يختلف حسب المساحة",
+      "category": "Physics",
+      "script_sha256": "49705b84d4bf195bbb145604e7f9f4eebb20aa3b9c060509d76991b0e201a837",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C078",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "الهواء قابل للانضغاط والماء أقل بكثير",
+      "category": "Physics",
+      "script_sha256": "09e6a9732d26e974db0bedafcbce68ea7b9059bc3a93b1aa0a873dc9252cf2b7",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C079",
+      "repo": "Saleem-Reels-Lab",
+      "title_ar": "لماذا بعض الزوايا تجعل المرآة أقوى بصريًا",
+      "category": "Physics",
+      "script_sha256": "ee1a92a8c206f11508fc5e25aaca047f433218b2f25a19d92adb5dcb780db567",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C021",
+      "repo": "reels-factory-core",
+      "title_ar": "التسرب الصامت داخل خزان الطرد",
+      "category": "Water",
+      "script_sha256": "bc7975b389fa60169f5c252e265e3de57a65129201350a4dbd5bb98591562a18",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C023",
+      "repo": "reels-factory-core",
+      "title_ar": "المياه الجوفية ليست أنهارًا عملاقة",
+      "category": "Water",
+      "script_sha256": "b3b901af813a6da4dcf03b6c1b5929eddc7bb5a3c42440ca01189acadd2c1a92",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C024",
+      "repo": "reels-factory-core",
+      "title_ar": "كيف تصبح المدينة أكثر عرضة للفيضانات",
+      "category": "Water",
+      "script_sha256": "f80f4ddb0b86b81a05ae771d26596e6790f6de79a448c9dc20bc5937fcf19807",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C027",
+      "repo": "reels-factory-core",
+      "title_ar": "مياه الأمطار ومخزون جوف الأرض",
+      "category": "Water",
+      "script_sha256": "b7cdc469ae7092da9d4c7db24a7b213119e46b94d374bc1e9b4a903dc21a4cca",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C028",
+      "repo": "reels-factory-core",
+      "title_ar": "لماذا الأنابيب العريضة تقلل فقد الضغط",
+      "category": "Water",
+      "script_sha256": "0f1d04c0921dcf98bc8f7bf12e9d6e91e816e28bf5fab3aea1447a6b0e7aad23",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C029",
+      "repo": "reels-factory-core",
+      "title_ar": "كيف تمنع المياه روائح شبكة الصرف",
+      "category": "Water",
+      "script_sha256": "dbf546e68e8c5a9b9cbc9dd1fa8e786d524d64d8a2b06b60df7d2fdbaea27ebe",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C046",
+      "repo": "reels-factory-core",
+      "title_ar": "محطة ضخ مياه الصرف",
+      "category": "Infrastructure",
+      "script_sha256": "8c6a5b56d45b411af82e6cbce9a0897482d9096cb8c2cea9a30eae44aab57cec",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C041",
+      "repo": "reels-factory",
+      "title_ar": "فواصل تمدد الجسور",
+      "category": "Infrastructure",
+      "script_sha256": "ec134a2c7f2da9c1184f09ab42f230c4d8cfabed822d8829bf5026686f0ce86c",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C042",
+      "repo": "reels-factory",
+      "title_ar": "لماذا الشوارع ليست مستوية تمامًا",
+      "category": "Infrastructure",
+      "script_sha256": "d9bdf58dafb63ad28ce7e9571fc1cc88b6ea82f47dae978a3c2831c453cd41c0",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C043",
+      "repo": "reels-factory",
+      "title_ar": "الجسر الذي يستند إلى محامل",
+      "category": "Infrastructure",
+      "script_sha256": "122b58d7f536a5846be3a1505b0c18197c1eac8c7835019370e0b25c96017404",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C044",
+      "repo": "reels-factory",
+      "title_ar": "كيف تخفض السكك الاحتكاك",
+      "category": "Infrastructure",
+      "script_sha256": "daec58380cf057bca7210a1674aef2b30876e9884a0afab260a8047501c1a932",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C045",
+      "repo": "reels-factory",
+      "title_ar": "لماذا الأنفاق تحتاج تهوية",
+      "category": "Infrastructure",
+      "script_sha256": "2c91aad2552d7b5b9754cb807290c949e829d4b88a1bc9663e118561b11338d0",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C047",
+      "repo": "reels-factory",
+      "title_ar": "لماذا الرصيف فيه فواصل",
+      "category": "Infrastructure",
+      "script_sha256": "e0555be58c72ee902bdf68df403bed2bf198de08081f8421504f40a17fccd559",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C049",
+      "repo": "reels-factory",
+      "title_ar": "كيف تخفف الدوارات نقاط الالتقاء",
+      "category": "Infrastructure",
+      "script_sha256": "1a7b458ff015af7b3c1cc73ae1c6b3aa1e519a9f82ec5a59fad1f1ea18066858",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C050",
+      "repo": "reels-factory",
+      "title_ar": "كيف تعمل التمديدات تحت المدينة",
+      "category": "Infrastructure",
+      "script_sha256": "11fe752bca0f86b56e97de4bf581b8d9c4c375845c48c9f37884c9f0d76916d5",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C091",
+      "repo": "factory-toolkit-registry",
+      "title_ar": "احذر مقارنة كمية بزمن مختلف",
+      "category": "Measurement",
+      "script_sha256": "25bd19e487963a892c944116d2ee4df7535424b9cbace7f3a1e959e32aa0cebe",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C092",
+      "repo": "factory-toolkit-registry",
+      "title_ar": "المتوسط قد يخفي الفرق الكبير",
+      "category": "Measurement",
+      "script_sha256": "3af2ef8b8cc3463478c0d290107e44386b9ce23143dfe44c22096727b2fe9345",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C093",
+      "repo": "factory-toolkit-registry",
+      "title_ar": "لماذا النسبة دون العدد الأصلي تخدعك",
+      "category": "Measurement",
+      "script_sha256": "768ecc4a808fa6c13380052b3b70d21ef8444130b8faa64b57ee02409204a046",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C094",
+      "repo": "factory-toolkit-registry",
+      "title_ar": "المقارنة العادلة تحتاج نفس الظروف",
+      "category": "Measurement",
+      "script_sha256": "ff817cf0b53aec412af079f5e7afe8ed27403bdbc7b46efc8f4b90c133bcd698",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C095",
+      "repo": "factory-toolkit-registry",
+      "title_ar": "القياس الدقيق لا يعني أنه صحيح",
+      "category": "Measurement",
+      "script_sha256": "479004c667bea8935357b32cf1fa73b177f07fa566335c91885be6cbd0769311",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C096",
+      "repo": "factory-toolkit-registry",
+      "title_ar": "كيف تغير زاوية التصوير حجم الشيء",
+      "category": "Measurement",
+      "script_sha256": "242785cc348e883cadf3f9e2573a5d07e5c8e47b43bd90d283860e86371b1f59",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C088",
+      "repo": "Saleem-AI-Capabilities-Hub",
+      "title_ar": "إعادة استخدام الصناديق قبل رميها",
+      "category": "Resources",
+      "script_sha256": "81a71f7dcacccf08f8a008e77252d63e0c1d11f7b035749d1f5ad0e29891f78e",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C089",
+      "repo": "Saleem-AI-Capabilities-Hub",
+      "title_ar": "لماذا إصلاح القطعة الصغيرة قد ينقذ جهازًا",
+      "category": "Resources",
+      "script_sha256": "2b6c1340173085b6c38736d12c644dcfc3576c721c1268b5e43c3ee23ebb6cff",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C090",
+      "repo": "Saleem-AI-Capabilities-Hub",
+      "title_ar": "التغليف الزائد يضيف تكلفة مخفية",
+      "category": "Resources",
+      "script_sha256": "ab3c334630658975b52871a5fbc6cdad9c07bf6c89d10b247ec6bf2b3f996cec",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C097",
+      "repo": "Saleem-AI-Capabilities-Hub",
+      "title_ar": "المسافة ليست زمن الرحلة",
+      "category": "Measurement",
+      "script_sha256": "d145eb7aaf2fcd621e59bfff1af2c6ac0eb1b8ce08c9ab2f1831f1aa931a0962",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C098",
+      "repo": "Saleem-AI-Capabilities-Hub",
+      "title_ar": "لماذا الأحجام تتضاعف أسرع من الأطوال",
+      "category": "Measurement",
+      "script_sha256": "561aaae245b0114c722c94191e328a4cad903c443338cf30cbce6c16929f314f",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    },
+    {
+      "id": "C100",
+      "repo": "Saleem-AI-Capabilities-Hub",
+      "title_ar": "كيف يكشف الاختبار التكرار الحقيقي",
+      "category": "Measurement",
+      "script_sha256": "ea1df8bc00c5bd9cc200eb3c0913010846502f36264980dcfb7eef1cb0528db3",
+      "state": "ASSIGNED_SCRIPT_ONLY"
+    }
+  ],
+  "hold": [
+    {
+      "id": "C001",
+      "title_ar": "خدعة تصغير حجم العبوة",
+      "reason": "similar to Dot unit price 037"
+    },
+    {
+      "id": "C009",
+      "title_ar": "الوزن المصفى في العبوات",
+      "reason": "similar to Dot unit price 037"
+    },
+    {
+      "id": "C016",
+      "title_ar": "استهلاك المصباح ليس شدة ضوئه",
+      "reason": "similar to plan 038 bulb lumens"
+    },
+    {
+      "id": "C035",
+      "title_ar": "التمدد الحراري في المعدن",
+      "reason": "similar to prior jar lid thermal expansion"
+    },
+    {
+      "id": "C036",
+      "title_ar": "كيف تصنع الزجاجات المعزولة العزل",
+      "reason": "similar to prior insulated bottle"
+    },
+    {
+      "id": "C038",
+      "title_ar": "الورق المقوى والتشقق الاتجاهي",
+      "reason": "similar to prior cardboard"
+    },
+    {
+      "id": "C057",
+      "title_ar": "لماذا القطار لا يحتاج إلى عجلة احتياطية بنفس الطريقة",
+      "reason": "weak topic; requires better practical angle"
+    },
+    {
+      "id": "C070",
+      "title_ar": "العدسات لا تخلق ألوان الانعكاس",
+      "reason": "similar to prior optics; needs differentiation"
+    },
+    {
+      "id": "C074",
+      "title_ar": "لماذا يبطئ الهواء الأشياء بسرعة",
+      "reason": "similar to C052 drag; avoid parallel duplicate"
+    },
+    {
+      "id": "C080",
+      "title_ar": "العدسة تغير مكان تجمع الضوء",
+      "reason": "similar to prior optics"
+    },
+    {
+      "id": "C099",
+      "title_ar": "فرق السعر لكل كيلو ولكل لتر",
+      "reason": "similar to Dot unit price 037"
+    }
+  ]
+}
