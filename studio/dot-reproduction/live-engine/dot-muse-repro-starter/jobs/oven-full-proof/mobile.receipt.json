@@ -1,0 +1,10 @@
+{
+  "source_sha256": "271eb69ba7ec3616419f037aa025fb138d62ff663ecd9b38b13d41d6a7ecd376",
+  "review_sha256": "5d4b4794146cb73368ddea681a4ae7a9c2cc1b49ef89c532c662f09c7bdebdd0",
+  "size_bytes": 4272305,
+  "duration_s": 26.866667,
+  "review_only": true,
+  "width": 720,
+  "height": 1280,
+  "video_kbps": 1215
+}

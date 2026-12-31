@@ -1,0 +1,181 @@
+{
+  "topic_id": "three_two_one_backup",
+  "category": "practical_technology",
+  "viewer_problem": "One copy of important files can be lost or corrupted",
+  "viewer_action": "Make separate backups and keep one offsite; test restoration on a harmless sample.",
+  "benefit": "More independent recovery options if one device or location fails.",
+  "caveat": "No promises of absolute protection; avoid real private files; do not suggest paid subscriptions; use available storage, secure/encrypted as appropriate.",
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf#page=1",
+      "supports": "US-CERT/CISA backup rule: three total copies, two media types, one offsite"
+    },
+    {
+      "url": "https://www.cisa.gov/sites/default/files/2023-11/23_1025_NECP_Webinar_Cyber_Incident_Response_Strategies_Slide_Presentation_508C.pdf#page=31",
+      "supports": "Different backup systems, one offline and preferably offsite"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common real everyday problem"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "specific safe step without unnecessary purchase"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "plausible practical benefit with stated limits"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "official primary consumer guidance verified"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "One copy? Not a backup.",
+      "visual_event": "One physical storage device slides out of a scene, leaving an empty slot; two spare devices emerge from separate locations.",
+      "surprise": "Copies on independent devices matter.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Protect files with three copies.",
+      "visual_event": "Three tangible storage objects arrive independently under controlled lighting.",
+      "surprise": "One failure need not destroy all copies.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Back up before you lose it.",
+      "visual_event": "A device goes dark while the separate backup remains active.",
+      "surprise": "Recovery is practical before loss.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Editorial hypothesis only; three distinct actual voiced hook samples and strict observed gate required before selection.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.2,
+  "english_script": "One copy? Not a backup. Losing a device can mean losing your important files, too. Try the three, two, one backup rule. Keep three copies: your original and two backups. Use two different types of storage, and keep one copy somewhere else. Protect important backups from unauthorized access. Then try restoring a harmless sample file. A backup is useful when you can actually recover what you need.",
+  "arabic_translation": "نسخة واحدة؟ ليست نسخة احتياطية. قد يعني فقدان جهازك فقدان ملفاتك المهمة أيضاً. جرّب قاعدة النسخ الاحتياطي ثلاثة، اثنان، واحد. احتفظ بثلاث نسخ: الأصل ونسختين احتياطيتين. استخدم نوعين مختلفين من التخزين، واحتفظ بنسخة في مكان آخر. احمِ النسخ المهمة من الوصول غير المصرح به. ثم جرّب استعادة ملف تجريبي غير حساس. تكون النسخة الاحتياطية مفيدة عندما تستطيع فعلاً استعادة ما تحتاج إليه.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "three_two_one_backup_1",
+      "source_id": "main_device",
+      "visual_state": "one laptop and external backup slots",
+      "observable_event": "main storage slides out while two separate backups stay",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.5,
+      "composition_id": "three_two_one_backup_2",
+      "source_id": "laptop_macro",
+      "visual_state": "closed laptop on desk",
+      "observable_event": "device power status fades without depicting damage",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7.2,
+      "composition_id": "three_two_one_backup_3",
+      "source_id": "three_copies",
+      "visual_state": "three separate physical storage devices",
+      "observable_event": "original and two distinct units arrive in separate receptacles",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.8,
+      "composition_id": "three_two_one_backup_4",
+      "source_id": "original_storage",
+      "visual_state": "laptop and removable drive",
+      "observable_event": "first backup device connects safely via insulated cable",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.4,
+      "composition_id": "three_two_one_backup_5",
+      "source_id": "two_media",
+      "visual_state": "external HDD enclosure and solid-state device",
+      "observable_event": "physical distinct media models rotate to separate positions",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 12.4,
+      "end_s": 15.0,
+      "composition_id": "three_two_one_backup_6",
+      "source_id": "offsite",
+      "visual_state": "two closed shelves in different rooms",
+      "observable_event": "one copy moves onto distant secure shelf",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 15.0,
+      "end_s": 17.7,
+      "composition_id": "three_two_one_backup_7",
+      "source_id": "secure_access",
+      "visual_state": "closed lockable storage container",
+      "observable_event": "lid closes over removable storage, no real personal file",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 17.7,
+      "end_s": 20.4,
+      "composition_id": "three_two_one_backup_8",
+      "source_id": "restore_test",
+      "visual_state": "generic monitor and sample blank document object",
+      "observable_event": "sample file opens as a simple layered physical representation, no data",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 20.4,
+      "end_s": 23.7,
+      "composition_id": "three_two_one_backup_9",
+      "source_id": "recovery",
+      "visual_state": "failed device dim and backup powered",
+      "observable_event": "separate backup stays visible and restores sample, no guaranteed outcome",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27.2,
+      "composition_id": "three_two_one_backup_10",
+      "source_id": "final",
+      "visual_state": "three storage devices separated, one offsite",
+      "observable_event": "finished physical arrangement with one spare separated",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    }
+  ],
+  "asset_plan": "Original generated storage device and two neutral indoor desk photos, no windows/vegetation, no readable personal data; 3D geometry for storage separation and backup connection.",
+  "audio_plan": {
+    "voice": "Kokoro-82M am_michael, local native verified",
+    "foley": "CC0 low-key physical plastic/metal contact when devices settle; no music.",
+    "music": "0%",
+    "rights": "CC0 physically motivated source hashes required; not generated music"
+  },
+  "output": "9:16, 1080x1920 30fps master, 94px transparent safe caption, mobile copy <4.85MB",
+  "status": "PLAN_ONLY_ASSETS_REQUIRED",
+  "dedup_scope": "Distinct from existing Dot local topics, Muse/publisher live registry not accessible; do not claim global dedup verified.",
+  "visual_constraints": "No humans, faces, hands, animals, living plants, outside greenery, sharp/dangerous items, logos, baked-in text, flat diagrams/arrows. Motion via real 3D objects and source-licensed photo anchors, no fake measurements."
+}

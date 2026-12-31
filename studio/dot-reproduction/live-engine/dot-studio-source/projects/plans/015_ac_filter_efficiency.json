@@ -1,0 +1,173 @@
+{
+  "topic_id": "ac_filter_efficiency",
+  "category": "home_maintenance",
+  "viewer_problem": "Air conditioner works poorly when filter clogs",
+  "viewer_action": "Inspect accessible filter and clean or replace according to model instructions; consult service if inaccessible.",
+  "benefit": "Less restricted airflow helps maintain cooling efficiency.",
+  "caveat": "No electrical opening, repair, exact maintenance interval/savings, or health claims; follow manufacturer.",
+  "sources": [
+    {
+      "url": "https://www.energy.gov/sites/prod/files/HomeCooling101-final.pdf#page=1",
+      "supports": "Clogged filters restrict airflow and reduce efficiency"
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2021-08/ES-HomeHeatingandCooling_081221.pdf#page=2",
+      "supports": "Clean/replace filters according to maintenance"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Typical household cooling"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "Safe check if accessible; model manual"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "Maintain efficiency and performance"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "DOE consumer maintenance guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "This filter can make cooling cost more.",
+      "visual_event": "Actual generated clean and dirty filter photo layers, dirty one dominates and clean one enters for contrast within first two seconds.",
+      "surprise": "A small hidden part restricts airflow",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "B",
+      "line": "Your AC may be fighting a dirty filter.",
+      "visual_event": "Clean and clogged filter comparison in clear housing",
+      "surprise": "Reason for poor airflow",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "C",
+      "line": "Check this before blaming your air conditioner.",
+      "visual_event": "Macro filter obstruction revealed and clean counterpart slides in",
+      "surprise": "Practical inspection insight",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Retains original practical spoken line; actual B v2 photo-layer motion strongest natural representation, compared A cutaway and C stylized particles. Three real hook previews inspected.",
+  "benefit_clear_by_s": 2.8,
+  "duration_s": 27.2,
+  "english_script": "This filter can make cooling cost more. When an air conditioner filter becomes clogged, less air can move through the unit. That restriction can reduce its cooling performance and efficiency. A clean filter lets air pass more freely. Check the filter according to your air conditioner's manual. Some filters are washable, while others need replacement. Use the correct type for your model. If you can't safely access the filter, ask a qualified technician instead.",
+  "arabic_translation": "قد يجعل هذا الفلتر التبريد أكثر كلفة. عندما ينسد فلتر مكيف الهواء، تقل كمية الهواء التي تمر عبر الوحدة. قد يقلل هذا الانسداد أداء التبريد وكفاءته. يسمح الفلتر النظيف بمرور الهواء بحرية أكبر. افحص الفلتر وفق دليل مكيفك. بعض الفلاتر قابلة للغسل، بينما يحتاج بعضها الآخر إلى الاستبدال. استخدم النوع المناسب لجهازك. إذا تعذر الوصول إلى الفلتر بأمان، فاستعن بفني مؤهل بدلًا من ذلك.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2.0,
+      "composition_id": "ac_filter_evidence_1",
+      "source_id": "photo_pair_reveal",
+      "visual_state": "clean filter enters below clogged photo",
+      "observable_event": "inspection comparison",
+      "event_type": "comparison",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 2.0,
+      "end_s": 5.4,
+      "composition_id": "ac_filter_evidence_2",
+      "source_id": "cutaway_cavity",
+      "visual_state": "closed device splits to expose filter and exchanger",
+      "observable_event": "physical cutaway",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 5.4,
+      "end_s": 7.2,
+      "composition_id": "ac_filter_evidence_3",
+      "source_id": "dirty_flow",
+      "visual_state": "dirty mesh and moving illustrative flow particles",
+      "observable_event": "flow illustration",
+      "event_type": "physical_change",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 10.65,
+      "composition_id": "ac_filter_evidence_4",
+      "source_id": "exterior_air",
+      "visual_state": "original closed appliance photograph with lightweight air ribbon moving below outlet",
+      "observable_event": "outlet airflow",
+      "event_type": "physical_change",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 10.65,
+      "end_s": 13.4,
+      "composition_id": "ac_filter_evidence_5",
+      "source_id": "filter_swap",
+      "visual_state": "actual CSG model dirty filter slides out and clean one enters",
+      "observable_event": "clean filter compare",
+      "event_type": "comparison",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 13.4,
+      "end_s": 16.65,
+      "composition_id": "ac_filter_evidence_6",
+      "source_id": "manual",
+      "visual_state": "individual 3D manual page opens",
+      "observable_event": "consult model instructions",
+      "event_type": "physical_change",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 16.65,
+      "end_s": 20.1,
+      "composition_id": "ac_filter_evidence_7",
+      "source_id": "two_filter_types",
+      "visual_state": "washable mesh and replacement material, droplets on mesh only",
+      "observable_event": "types",
+      "event_type": "comparison",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 20.1,
+      "end_s": 22.3,
+      "composition_id": "ac_filter_evidence_8",
+      "source_id": "right_size",
+      "visual_state": "two separate frame sizes, one aligns with matching position",
+      "observable_event": "correct type",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 22.3,
+      "end_s": 24.5,
+      "composition_id": "ac_filter_evidence_9",
+      "source_id": "closed_service",
+      "visual_state": "illustrated model closes cover without instructions",
+      "observable_event": "closed unit",
+      "event_type": "physical_change",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    },
+    {
+      "start_s": 24.5,
+      "end_s": 27.2,
+      "composition_id": "ac_filter_evidence_10",
+      "source_id": "service_photo_grounded",
+      "visual_state": "new original photograph of closed appliance, service bag physically resting on table",
+      "observable_event": "New grounded service bag and booklet shown in closing practical context; camera moves down toward the bag, not an airborne object",
+      "event_type": "material_detail",
+      "evidence_probe": "actual render transition and decoded frame check; no exact device disassembly or measured airflow claims"
+    }
+  ],
+  "assets": "Two original imagegen photo assets (closed unit and filter pair); fixed CSG educational 3D shell, no electrical instructions. Actual skill/local rendering. No external images.",
+  "foley": "Exact native Kokoro am_michael only, quiet CC0 physical contact linked to visible action; Kenney impactSoft_heavy_000.ogg SHA 49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1 if suitable. No music. Final -14 LUFS, TP<=-1.",
+  "status": "ACTUAL_HOOK_COMPARISON_AND_NATIVE_VOICE_READY_FULL_PREVIEW_RENDERING_NOT_APPROVED"
+}

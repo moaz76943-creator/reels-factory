@@ -1,0 +1,12 @@
+{
+  "status": "LAB_GEOMETRY_PROOF",
+  "inputs": "2³ cuboid minus through-hole 1×1×3 cuboid",
+  "expected_volume": 6,
+  "actual_volume": 5.999999973509048,
+  "first_ms": 32.452297000000044,
+  "median_ms": 9.408197000000087,
+  "triangle_count": 60,
+  "geometry_sha256": "d7e0585edea452e02d24ab8021607817b3dcb63c501c2d11ffb627897d51d3ef",
+  "iterations": 16,
+  "scope": "Boolean geometry only; no full reel speed or visual quality guarantee"
+}

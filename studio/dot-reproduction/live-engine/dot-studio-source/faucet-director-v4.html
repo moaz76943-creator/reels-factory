@@ -1,0 +1,134 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.0" data-hook="A"><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 47% 35%,#536779,#202d3b 55%,#101820)}canvas{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:2}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1;transform-origin:center;}#glint{position:absolute;inset:0;z-index:1;display:none;pointer-events:none;clip-path:polygon(49% 35%,60% 35%,64% 67%,54% 67%);background:repeating-linear-gradient(5deg,transparent 0px,transparent 18px,rgba(255,255,255,.25) 23px,transparent 35px);opacity:.45;transform-origin:center}#tag{position:absolute;z-index:3;right:100px;top:160px;letter-spacing:2px;font:600 26px Arial;color:white}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><img class="photo" id="product" src="projects/faucet_aerator_water_saving/work/faucet-product-v2.png"><img class="photo" id="running" src="projects/faucet_aerator_water_saving/work/faucet-running.png"><img class="photo" id="fittings" src="projects/faucet_aerator_water_saving/work/faucet-fittings.png"><div id="glint"></div><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+const W=1080,H=1920,r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+r.setPixelRatio(Math.min(1,window.devicePixelRatio||1));r.setSize(W,H,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.10;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,100);
+const pmrem=new T.PMREMGenerator(r);const room=new RoomEnvironment();s.environment=pmrem.fromScene(room,.12).texture;room.dispose();pmrem.dispose();
+s.add(new T.HemisphereLight(0xddecff,0x293744,1.1));function lamp(color,intensity,pos){const l=new T.DirectionalLight(color,intensity);l.position.set(...pos);s.add(l);}lamp(0xffecd6,2.5,[-3,5,5]);lamp(0x9ed7ff,1.6,[4,2,-3]);
+const chrome=new T.MeshStandardMaterial({color:0xc8d3d9,metalness:.96,roughness:.27,envMapIntensity:.83});
+const darkmetal=new T.MeshStandardMaterial({color:0x53636f,metalness:.8,roughness:.31});
+const water=new T.MeshStandardMaterial({color:0x69c7df,metalness:.16,roughness:.14,transparent:true,opacity:.51,depthWrite:false});
+const airy=new T.MeshStandardMaterial({color:0xd6edf2,metalness:.04,roughness:.26,transparent:true,opacity:.69,depthWrite:false});
+const glass=new T.MeshPhysicalMaterial({color:0xa2d7e5,metalness:.05,roughness:.13,transparent:true,opacity:.21,side:T.DoubleSide,depthWrite:false});
+const pale=new T.MeshStandardMaterial({color:0xd6f7ff,metalness:.2,roughness:.22});
+function add(g,geo,mat,x=0,y=0,z=0){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m}
+function ring(g,rad,tube,y,mat=chrome){const o=add(g,new T.TorusGeometry(rad,tube,8,48),mat,0,y,0);o.rotation.x=Math.PI/2;return o;}
+const dummy=new T.Object3D();
+function faucet(x,y,z,air){
+ const g=new T.Group();s.add(g);g.position.set(x,y,z);
+ const spout=new T.Group();g.add(spout);
+ const baseMaterial=new T.MeshStandardMaterial({color:0x6c7479,roughness:.73,metalness:.02});
+ add(g,new T.BoxGeometry(2.02,.095,.95),baseMaterial,-.35,-.018,0);
+ add(spout,new T.CylinderGeometry(.145,.17,1.12,32),chrome,-.85,.61,0);
+ add(spout,new T.CylinderGeometry(.215,.215,.075,32),chrome,-.85,.065,0);
+ const curve=new T.CatmullRomCurve3([new T.Vector3(-.85,1.28,0),new T.Vector3(-.85,1.78,0),new T.Vector3(-.65,2.02,0),new T.Vector3(-.24,2.04,0),new T.Vector3(.03,1.86,0),new T.Vector3(.03,1.63,0)]);
+ add(spout,new T.TubeGeometry(curve,28,.125,12,false),chrome);
+ add(spout,new T.CylinderGeometry(.21,.21,.18,28),chrome,-.85,1.26,0);
+ add(spout,new T.CylinderGeometry(.15,.15,.25,28),chrome,.03,1.58,0);
+ const aer=add(spout,new T.CylinderGeometry(.134,.134,.10,28),darkmetal,.03,1.42,0);
+ const cup=new T.Group();cup.position.set(.03,.05,0);g.add(cup);
+ const outer=add(cup,new T.CylinderGeometry(.34,.29,.74,36,1,true),glass,0,.39,0);ring(cup,.34,.016,.76,chrome);ring(cup,.29,.014,.02,chrome);
+ add(cup,new T.CylinderGeometry(.29,.27,.035,36),darkmetal,0,.025,0);
+ const liquid=add(cup,new T.CylinderGeometry(.287,.284,1,36),water,0,.025,0);
+ const surface=add(cup,new T.CylinderGeometry(.29,.29,.018,36),water,0,.025,0);
+ const tube=add(g,new T.CylinderGeometry(air?.105:.080,air?.092:.067,.65,20,1,true),air?airy:water,.03,1.10,0);
+ const ripple=ring(cup,.24,.008,.06,new T.MeshStandardMaterial({color:0xc4f1f5,transparent:true,opacity:.6,roughness:.15,depthWrite:false}));
+ const drops=new T.InstancedMesh(new T.SphereGeometry(.016,6,5),air?pale:water,36);g.add(drops);
+ const sediment=new T.InstancedMesh(new T.SphereGeometry(.011,6,5),pale,20);g.add(sediment);
+ return {g,spout,cup,liquid,surface,tube,drops,sediment,aer,air,ripple};
+}
+const plain=faucet(-.15,.75,0,false),efficient=faucet(-.15,-1.70,0,true);
+const parts=new T.Group();s.add(parts);
+function hollow(radius,height,thickness,phi=Math.PI*2){
+ const points=[new T.Vector2(radius,-height/2),new T.Vector2(radius,height/2),new T.Vector2(radius-thickness,height/2),new T.Vector2(radius-thickness,-height/2),new T.Vector2(radius,-height/2)];
+ return new T.LatheGeometry(points,56,0,phi);
+}
+const barrel=add(parts,hollow(.42,.56,.068,Math.PI*1.68),chrome,0,.32,0);
+for(let i=0;i<4;i++)ring(barrel,.42,.010,.16+i*.045,chrome);
+const insert=add(parts,new T.CylinderGeometry(.338,.338,.095,40),chrome,0,.10,0);
+const holes=new T.InstancedMesh(new T.CylinderGeometry(.027,.027,.018,12),new T.MeshStandardMaterial({color:0x293139,roughness:.85}),37);parts.add(holes);
+for(let i=0;i<37;i++){let a=i*2.39996,ra=.304*Math.sqrt(i/36);dummy.position.set(ra*Math.cos(a),.165,ra*Math.sin(a));dummy.updateMatrix();holes.setMatrixAt(i,dummy.matrix)}
+const jet=add(parts,new T.CylinderGeometry(.21,.24,1.15,26,1,true),airy,0,-.68,0);
+const bubble=new T.InstancedMesh(new T.SphereGeometry(.018,7,5),new T.MeshStandardMaterial({color:0xe5faff,transparent:true,opacity:.63,metalness:.02,roughness:.22}),40);parts.add(bubble);
+const mode=document.documentElement.dataset.hook;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function flow(o,t){
+ let level=.045+(o.air?.20:.55)*clamp(t/1.3);
+ o.liquid.scale.y=level;o.liquid.position.y=.04+level/2;o.surface.position.y=.04+level;o.ripple.position.y=.055+level;o.ripple.scale.setScalar(.72+.29*((t*2.15)%1));
+ let top=1.37,bottom=.10+level,len=top-bottom;
+ o.tube.scale.y=len/.65;o.tube.position.y=(top+bottom)/2;o.tube.scale.x=1+.045*Math.sin(t*24);o.tube.scale.z=1-.045*Math.sin(t*19);
+ for(let i=0;i<36;i++){let u=(i/36+t*(o.air?1.45:1.85))%1;let k=i*2.39996;dummy.position.set(.03+(o.air?.080:.065)*Math.sin(k)*Math.sin(Math.PI*u),top-u*len,(o.air?.075:.050)*Math.cos(k));dummy.scale.setScalar(.8+u*.2);dummy.updateMatrix();o.drops.setMatrixAt(i,dummy.matrix)}o.drops.instanceMatrix.needsUpdate=true;
+ o.sediment.visible=o.air;
+ for(let i=0;i<20;i++){let y=.05+((i/20+t*.5)%1)*level;let a=i*2.39996;dummy.position.set(.03+.22*Math.cos(a),y,.22*Math.sin(a));dummy.scale.setScalar(.8);dummy.updateMatrix();o.sediment.setMatrixAt(i,dummy.matrix)}o.sediment.instanceMatrix.needsUpdate=true;
+}
+
+gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const el=id=>document.getElementById(id),product=el('product'),running=el('running'),fittings=el('fittings'),glint=el('glint'),tag=el('tag');
+const collarSet=new T.Group();s.add(collarSet);
+const targetRing=add(collarSet,hollow(.43,.24,.055),chrome,0,.0,0);
+const wrongRing=add(collarSet,hollow(.55,.28,.055),darkmetal,-.90,.9,0);
+const rightRing=add(collarSet,hollow(.37,.23,.043),chrome,.95,.9,0);
+const rightFilter=add(collarSet,new T.CylinderGeometry(.35,.35,.045,40),darkmetal,.95,1.035,0);
+const wire=new T.InstancedMesh(new T.BoxGeometry(.02,.015,.6),pale,22);rightFilter.add(wire);for(let i=0;i<22;i++){const x=-.28+i*.026;dummy.position.set(x,.032,0);dummy.scale.set(1,1,Math.sqrt(Math.max(.02,.31*.31-x*x))/.30);dummy.rotation.set(0,0,0);dummy.updateMatrix();wire.setMatrixAt(i,dummy.matrix)}
+const lever=new T.Group();plain.g.add(lever);
+const leverBody=add(lever,new T.CylinderGeometry(.17,.17,.23,32),chrome,-.85,.3,0);
+add(lever,new T.BoxGeometry(.55,.08,.17),chrome,-.62,.45,0);
+const show=(o,b)=>o.style.display=b?'block':'none';
+function reset(){
+ for(const e of [product,running,fittings,glint])show(e,false);show(tag,true);
+ for(const o of [plain.g,efficient.g,parts,collarSet])o.visible=false;
+ for(const o of [plain,efficient]){
+   o.g.scale.setScalar(1);o.g.rotation.set(0,0,0);o.spout.position.set(0,0,0);o.tube.visible=o.drops.visible=true;o.ripple.visible=true;o.sediment.visible=o.air;
+ }
+ lever.visible=false;lever.rotation.set(0,0,0);
+ parts.position.set(0,0,0);parts.rotation.set(0,0,0);jet.visible=bubble.visible=true;barrel.position.set(0,.4,0);insert.position.set(0,.1,0);holes.position.set(0,0,0);
+ collarSet.rotation.set(0,0,0);collarSet.scale.setScalar(1);wrongRing.position.set(-.90,.90,0);rightRing.position.set(.95,.9,0);rightFilter.position.set(.95,1.035,0);
+}
+function compare(t,p){
+ plain.g.visible=efficient.g.visible=true;
+ plain.g.position.set(-.10,.68,0);efficient.g.position.set(-.10,-1.62,0);plain.g.rotation.y=.15+.12*p;efficient.g.rotation.y=.15+.12*p;
+ flow(plain,t+.15);flow(efficient,t+.15);cam.position.set(1.7-.35*p,1.30,9.6-.8*p);cam.lookAt(-.18,.58,0);
+}
+function macro(t,p,air){
+ parts.visible=true;parts.rotation.y=.2+.8*p;barrel.position.y=.4+.65*p;insert.position.y=.1-.06*p;holes.position.y=-.06*p;
+ jet.visible=air;bubble.visible=air;
+ for(let i=0;i<40;i++){let u=(i/40+t*1.6)%1;let k=i*2.4;dummy.position.set(.24*Math.sin(k)*u,.08-u*1.35,.22*Math.cos(k)*u);dummy.scale.setScalar(.5+.7*u);dummy.updateMatrix();bubble.setMatrixAt(i,dummy.matrix)}bubble.instanceMatrix.needsUpdate=true;
+ cam.position.set(1.8-.8*p,2.35-.55*p,5.2-.3*p);cam.lookAt(0,.15-.2*Number(air),0);
+}
+function photo(e,p,scale,dy){
+ show(e,true);show(tag,false);e.style.transform='scale('+(1.03+scale*p)+') translateY('+dy*p+'px)';
+}
+function fixVolume(t,p){
+ plain.g.visible=efficient.g.visible=true;plain.g.position.set(-.10,.68,0);efficient.g.position.set(-.10,-1.62,0);
+ const a=clamp(p*2.5),b=clamp(p*1.30);
+ for(const [o,l,q] of [[plain,.52*a,a],[efficient,.52*b,b]]){
+   flow(o,t+.2);o.liquid.scale.y=l+.04;o.liquid.position.y=.04+(l+.04)/2;o.surface.position.y=.08+l;o.ripple.position.y=.09+l;
+   const top=1.37,len=top-(.10+l);o.tube.scale.y=len/.65;o.tube.position.y=top-len/2;
+   o.tube.visible=o.drops.visible=q<.999;o.ripple.visible=q<.999;
+ }
+ cam.position.set(1.2-.4*p,1.05,8.8-.4*p);cam.lookAt(-.15,.62,0);
+}
+gm.onFrame(t=>{
+ reset();let p;
+ if(t<2.0){compare(t,clamp(t/2.3));}
+ else if(t<4.6){p=clamp((t-2)/2.6);photo(product,p,.19,-75);}
+ else if(t<6.5){p=clamp((t-4.6)/1.9);macro(t,p,false);}
+ else if(t<9.5){p=clamp((t-6.5)/3.0);macro(t-6.5,p,true);}
+ else if(t<11.5){p=clamp((t-9.5)/2);photo(running,p,.13,-35);show(glint,true);glint.style.transform=running.style.transform;glint.style.backgroundPosition='0px '+(p*420)+'px';}
+ else if(t<14.3){
+  p=clamp((t-11.5)/2.8);collarSet.visible=true;
+  collarSet.rotation.y=.45*p;
+  wrongRing.position.set(-.95+1.0*Math.sin(Math.PI*p),.85+.1*Math.sin(Math.PI*p),0);
+  rightRing.position.set(.95*(1-p),.80-.48*p,0);rightFilter.position.set(.95*(1-p),.935-.48*p,0);
+  cam.position.set(1.9-.75*p,2.6,4.8-.6*p);cam.lookAt(0,.35,0);
+ }else if(t<17.1){
+  p=clamp((t-14.3)/2.8);photo(fittings,p,.12,-45);
+ }else if(t<19.1){
+  p=clamp((t-17.1)/2.0);collarSet.visible=true;collarSet.scale.setScalar(.80);wrongRing.position.set(-.65,.34,0);rightRing.position.set(.65,.34,0);rightFilter.position.set(.65,.47,0);targetRing.visible=false;collarSet.rotation.y=-.35+.72*p;cam.position.set(.32,2.85,6.3-.35*p);cam.lookAt(0,.38,0);
+ }else if(t<22.5){p=clamp((t-19.1)/3.4);fixVolume(t-19.1,p);}
+ else{p=clamp((t-22.5)/3.5);plain.g.visible=true;plain.g.position.set(.05,-.50,0);plain.g.rotation.y=.22-.23*p;lever.visible=true;lever.rotation.z=-.40+.4*p;flow(plain,Math.min(t-22.5+.05,.85));let q=clamp((p-.05)*1.65);plain.tube.scale.x=plain.tube.scale.z=1-q;plain.drops.visible=q<.95;plain.tube.visible=q<.999;cam.position.set(1.0-.30*p,.85,4.7-.50*p);cam.lookAt(-.08,.52,0);}
+ if(!(t>=17.1&&t<19.1))targetRing.visible=true;
+ r.render(s,cam);
+});
+</script></body></html>

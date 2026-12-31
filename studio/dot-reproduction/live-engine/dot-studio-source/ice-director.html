@@ -1,0 +1,80 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="25.1">
+<head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#14191e}
+#rig{position:absolute;width:1080px;height:1920px;transform-origin:0 0;overflow:visible}
+.layer{position:absolute;inset:0;background-repeat:no-repeat;background-size:1080px 1920px;will-change:transform}
+.dry{background-image:url(projects/metal_vs_wood_heat_transfer/work/ice-empty.png)}
+.wet{background-image:url(projects/metal_vs_wood_heat_transfer/work/ice-puddle-empty.png)}
+#puddle{clip-path:polygon(6% 46.6%,9% 44.2%,19% 41.9%,28% 41.2%,37% 42%,45.5% 45.3%,45% 47.2%,39% 49.6%,23% 50.9%,13% 50.7%,7% 49%);transform-origin:25% 46.5%}
+#bead{clip-path:ellipse(2.7% 0.95% at 70% 49%);transform-origin:70% 49%}
+#iceL,#iceR{background-image:url(projects/metal_vs_wood_heat_transfer/work/ice-initial.png)}
+#iceL{clip-path:polygon(15.9% 34%,19.2% 33.5%,33.9% 33.5%,35.5% 34.2%,36.1% 39%,35.7% 46.5%,34.2% 47.6%,17.1% 47.9%,15% 46.9%,14.3% 43.8%,14.7% 39.3%);transform-origin:25.4% 47.8%}
+#iceR{clip-path:polygon(65.1% 34.1%,69% 33.4%,83.6% 33.4%,86% 34.8%,87.5% 38%,87.5% 43.9%,86% 46.5%,83.6% 47.5%,67.7% 47.6%,65.2% 46.6%,64% 43.6%,64% 38%);transform-origin:75.7% 47.7%}
+.shadow{background:radial-gradient(ellipse at center,#10171f49 0%,#18232a24 30%,transparent 70%);position:absolute;width:240px;height:70px;transform-origin:center}
+#sL{left:153px;top:871px}#sR{left:696px;top:869px}
+#water{position:absolute;inset:0;pointer-events:none}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><div id="rig"><div class="layer dry"></div><div class="layer wet" id="puddle"></div><div class="layer wet" id="bead"></div><div id="sL" class="shadow"></div><div id="sR" class="shadow"></div><canvas id="water"></canvas><div id="iceL" class="layer"></div><div id="iceR" class="layer"></div></div>
+<script type="module">
+import * as THREE from 'three';
+const el=id=>document.getElementById(id),rig=el('rig'),L=el('iceL'),R=el('iceR'),puddle=el('puddle'),bead=el('bead'),sL=el('sL'),sR=el('sR');
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,p)=>a+(b-a)*p;
+const renderer=new THREE.WebGLRenderer({canvas:el('water'),alpha:true,antialias:false});
+renderer.setPixelRatio(1);renderer.setSize(1080,1920,false);renderer.setClearColor(0,0);
+const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(0,1080,0,-1920,.1,2000);
+camera.position.z=500;scene.add(new THREE.HemisphereLight(0xe7f2ff,0x68615a,2.1));
+const key=new THREE.DirectionalLight(0xfff1dc,3);key.position.set(-1,1,1);scene.add(key);
+const wm=new THREE.MeshPhysicalMaterial({color:0xc4dbe5,metalness:.20,roughness:.07,transparent:true,opacity:.40,clearcoat:1});
+const drops=[[205,908,5],[321,883,4],[373,921,5],[161,893,3],[802,934,3]].map(([x,y,r])=>{
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),wm);scene.add(m);return {m,x,y,r};
+});
+function cameraMove(z,x,y,tilt=0){
+ // Continuous optical-style dolly focused on the subject, with a restrained 3D plane tilt.
+ rig.style.transform=`translate(${540-z*x}px,${845-z*y}px) scale(${z}) rotate(${tilt}deg)`;
+}
+function setIce(obj,shadow,size,drop,round,xShift=0){
+ const yStretch=1-.13*round;
+ obj.style.transform=`translate(${xShift}px,${-drop}px) scale(${size},${size*yStretch})`;
+ shadow.style.transform=`scale(${size*(1+drop/900)},${size})`;
+ shadow.style.opacity=String(1-.6*Math.min(1,drop/250));
+}
+function melt(m,w,drop=0){
+ const a=lerp(1,.13,m),b=lerp(1,.77,w);
+ setIce(L,sL,a,drop,m);setIce(R,sR,b,drop,w);
+ puddle.style.transform=`scale(${Math.max(.002,Math.sqrt(m))},${Math.max(.002,Math.sqrt(m))})`;
+ puddle.style.opacity=String(smooth(m/.12));bead.style.opacity=String(smooth(w/.15));
+ for(let i=0;i<drops.length;i++){
+  const d=drops[i],q=i===4?w:m;d.m.visible=q>.12;
+  d.m.position.set(d.x,-d.y,0);const r=d.r*smooth((q-.12)/.6);d.m.scale.set(r,r*.48,r*.3);
+ }
+ renderer.render(scene,camera);
+}
+gm.onFrame(t=>{
+ let m=0,w=0,fall=0,z=1.13,x=540,y=840,tilt=0;
+ if(t<2.55){
+  // Hook: identical cubes make contact; one then shrinks dramatically while the other persists.
+  fall=260*(1-smooth(t/.24));const p=smooth((t-.30)/1.65);m=.91*p;w=.2*p;
+  z=lerp(1.13,1.22,smooth(t/2.55));x=540;
+ }else if(t<5.35){
+  // Reset to the dry plates, both initially at room temperature, before the repeated test.
+  z=lerp(1.12,1.33,(t-2.55)/2.8);x=540;y=860;fall=1400;
+ }else if(t<8.8){
+  fall=320*(1-smooth((t-5.35)/.25));m=.27*smooth((t-5.65)/3.15);w=.055*smooth((t-5.65)/3.15);
+  z=lerp(1.12,1.28,(t-5.35)/3.45);x=540;
+ }else if(t<11.95){
+  const p=(t-8.8)/3.15;m=lerp(.27,.58,p);w=lerp(.055,.11,p);z=lerp(1.9,2.35,smooth(p));x=286;y=880;tilt=lerp(-.55,.6,p);
+ }else if(t<15.35){
+  const p=(t-11.95)/3.40;m=lerp(.58,.72,p);w=lerp(.11,.18,p);z=lerp(1.95,2.28,smooth(p));x=792;y=865;tilt=.45;
+ }else if(t<18.8){
+  const p=(t-15.35)/3.45;m=lerp(.72,.95,smooth(p));w=lerp(.18,.26,p);z=lerp(1.14,1.25,p);x=540;
+ }else if(t<22.15){
+  const p=(t-18.8)/3.35;m=lerp(.95,1,p);w=lerp(.26,.31,p);z=lerp(1.98,2.30,smooth(p));x=270;y=908;tilt=lerp(.45,-.25,p);
+ }else{
+  const p=clamp((t-22.15)/3.15);m=1;w=lerp(.31,.38,p);z=lerp(1.23,1.12,smooth(p));x=540;y=850;
+ }
+ melt(m,w,fall);L.style.visibility=R.style.visibility=sL.style.visibility=sR.style.visibility=fall>900?'hidden':'visible';
+ cameraMove(z,x,y,tilt);
+});
+gm.log('Photoreal plate layers aligned; subject shrink, water growth, physical contact; qualitative time-compressed illustration.');
+</script></body></html>

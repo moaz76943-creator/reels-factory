@@ -1,0 +1,21 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="2.65" data-fps="30"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#3a2720}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stage{position:absolute;inset:0;transform-origin:50% 38%;}
+#cards{clip-path:polygon(3% 60%,47% 49%,53% 51%,66% 49%,72% 52%,83% 50%,100% 71%,100% 89%,58% 96%,51% 93%,47% 95%,34% 92%,14% 74%);transform-origin:53% 70%;filter:drop-shadow(0 12px 10px #1f1709aa)}
+#lip{clip-path:polygon(0 35%,13% 36.8%,28% 33.5%,42% 30%,60% 25%,79% 22%,89% 22%,90% 34%,80% 42%,55% 49%,36% 52%,15% 55%,0 48%)}
+#closed{visibility:hidden}
+#screenScene{position:absolute;inset:0;visibility:visible;transform-origin:50% 42%}#mainTitle{position:absolute;top:190px;left:0;width:100%;text-align:center;color:#fff;font:800 66px Arial;text-shadow:0 3px 10px #191713}
+#ui{position:absolute;left:67px;top:466px;width:941px;height:596px;border-radius:2px;background:#e9eef1;color:#223640;font:500 42px Arial;overflow:hidden;box-shadow:0 2px 4px #1234}
+#head{padding:26px 36px;background:#d7e0e4;border-bottom:3px solid #b5c1c9;font-size:37px;font-weight:bold}
+.item{position:absolute;width:180px;height:218px;border-radius:10px;background:linear-gradient(160deg,#fff,#dde8ef);border:3px solid #a2b2bf;box-shadow:0 5px 8px #1233;text-align:center;padding-top:22px;font-size:31px}
+#archive{position:absolute;left:365px;top:160px;width:210px;height:212px;border-radius:20px;background:linear-gradient(140deg,#c79f65,#967449);box-shadow:0 15px 20px #2235;color:#fff;text-align:center;padding-top:128px;font:bold 49px Arial}
+#archive:before{content:"";position:absolute;left:102px;top:0;width:12px;height:100px;background:repeating-linear-gradient(#eee 0 5px,#785b36 5px 11px)}
+
+#tag{position:absolute;top:90px;right:80px;color:white;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 4px #222}
+</style></head><body><div id="stage"><img id="base" src="projects/zip_files_when_useful/work/pouch-open-empty.png"><img id="cards" src="projects/zip_files_when_useful/work/pouch-open-cards.png"><img id="lip" src="projects/zip_files_when_useful/work/pouch-open-empty.png"><img id="closed" src="projects/zip_files_when_useful/work/pouch-closed.png"></div><div id="screenScene"><img src="projects/zip_files_when_useful/work/zip-laptop.png"><div id="ui"><div id="head">File archive (example)</div><div class="item" id="f1" style="left:110px;top:160px">DOC<br>1</div><div class="item" id="f2" style="left:380px;top:160px">DOC<br>2</div><div class="item" id="f3" style="left:650px;top:160px">IMG<br>3</div><div id="archive">ZIP</div></div></div><div id="mainTitle">SEND FILES TOGETHER</div><div id="tag">ILLUSTRATION</div><script>
+const lip=document.querySelector('#lip'),cards=document.querySelector('#cards'),closed=document.querySelector('#closed'),stage=document.querySelector('#stage');const e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+gm.onFrame(t=>{let u=e((t-.05)/.78),d=t>=1.43,q=e((t-1.43)/.62);let s=document.querySelector('#screenScene');s.style.visibility=d?'hidden':'visible';s.style.transform='scale('+(1+.09*u)+')';for(let i=1;i<=3;i++){let f=document.querySelector('#f'+i);f.style.transform='translateX('+((2-i)*270*u)+'px) scale('+(1-.68*u)+')';f.style.opacity=1-u;}document.querySelector('#archive').style.transform='scale('+(0.35+.65*u)+')';document.querySelector('#archive').style.opacity=u;cards.style.visibility='hidden';lip.style.visibility='hidden';closed.style.visibility='visible';stage.style.transform='scale('+(1.03+.15*q)+')';document.querySelector('#mainTitle').textContent=t>.84?'ONE ZIP FILE':'SEND FILES TOGETHER';});
+
+</script></body></html>

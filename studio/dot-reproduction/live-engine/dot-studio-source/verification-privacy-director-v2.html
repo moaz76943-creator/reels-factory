@@ -1,0 +1,69 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.1" data-variant="A"><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;width:100%;height:100%;background:#14252e}canvas{display:block;width:100%;height:100%}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas id="scene"></canvas><script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,variant=document.documentElement.dataset.variant,renderer=new T.WebGLRenderer({canvas:document.getElementById('scene'),antialias:false});
+renderer.setPixelRatio(Math.min(1,window.devicePixelRatio||1));renderer.setSize(W,H,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
+const s=new T.Scene();s.background=new T.Color(0x10242d);const h=3.05,cam=new T.OrthographicCamera(-h*W/H/2,h*W/H/2,h/2,-h/2,.1,100);
+s.add(new T.HemisphereLight(0xe2f4ff,0x20343d,2.5));const l1=new T.DirectionalLight(0xffdfac,4.1);l1.position.set(-3,5,4);s.add(l1);const l2=new T.DirectionalLight(0x6cbedc,2.8);l2.position.set(4,3,-4);s.add(l2);
+const mat=(color,roughness,metalness)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const dark=mat(0x10404a,.38,.52),steel=mat(0x9caca8,.38,.75),beige=mat(0x88d6ee,.32,.55),black=mat(0x101a1e,.75,.12),glass=mat(0x2a5b66,.22,.2),ground=mat(0x2d454a,.74,.15);
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,p)=>a+(b-a)*p;
+function b(x,y,z,r,m,parent,px=0,py=0,pz=0){const o=new T.Mesh(new RoundedBoxGeometry(x,y,z,3,r),m);o.position.set(px,py,pz);parent.add(o);return o}
+b(18,.12,18,.02,ground,s,0,-.06,0);
+const worktop=new T.Mesh(new T.PlaneGeometry(18,18),new T.MeshStandardMaterial({color:0x26383e,roughness:.52,metalness:.15}));worktop.rotation.x=-Math.PI/2;worktop.position.y=.006;s.add(worktop);
+
+function phone(x,z,rot){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;s.add(g);b(.76,1.44,.12,.055,steel,g,0,.75,0);b(.70,1.36,.035,.047,black,g,0,.75,.075);b(.64,1.28,.015,.04,glass,g,0,.75,.10);const pulse=b(.43,.18,.025,.04,beige,g,0,1.07,.121);
+ b(.16,.025,.016,.008,black,g,0,1.35,.12);
+ b(.36,.035,.012,.01,steel,g,0,.19,.12);
+ b(.22,.06,.012,.016,black,g,0,.57,.122);
+ b(.26,.06,.012,.016,black,g,0,.44,.122);
+ return {g,pulse};}
+function safe(x,z,rot){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;s.add(g);b(1.25,.56,1.03,.10,dark,g,0,.28,0);
+ b(1.16,.08,.92,.05,black,g,0,.46,0);
+ const hinge=new T.Group();hinge.position.set(0,.66,-.48);g.add(hinge);b(1.24,.12,1.02,.075,dark,hinge,0,0,.51);b(.86,.027,.65,.032,steel,hinge,0,.075,.51);const latch=b(.27,.18,.075,.028,steel,g,0,.40,.545);return {g,hinge,latch};}
+const phone1=phone(-.27,-.52,-.10),phone2=phone(.62,-.65,.22),vault=safe(.26,.44,.02);phone2.g.visible=false;
+const token=new T.Group();s.add(token);
+b(.46,.065,.32,.04,beige,token);
+b(.27,.012,.16,.025,black,token,0,.036,0);
+for(let i=0;i<3;i++)b(.044,.014,.048,.008,steel,token,-.09+i*.09,.045,0);
+function lock(x,z){const g=new T.Group();g.position.set(x,0,z);s.add(g);b(.58,.55,.32,.08,dark,g,0,.32,0);let shackle=new T.Mesh(new T.TorusGeometry(.17,.045,10,40,Math.PI),steel);shackle.position.set(0,.6,0);g.add(shackle);return {g,shackle}}
+const locks=[lock(-.40,.32),lock(.42,-.25)];locks.forEach(k=>k.g.visible=false);
+const dock=new T.Group();s.add(dock);b(1.1,.24,.95,.08,steel,dock,0,.12,0);b(.75,.085,.45,.03,dark,dock,0,.27,0);dock.position.set(.20,0,.5);
+const shield=new T.Group();s.add(shield);b(.72,.94,.12,.15,dark,shield,0,.98,0);b(.56,.76,.08,.11,steel,shield,0,.98,.08);
+// A dimensional protection panel, not a real service logo or credential.
+const tick=new T.Group();shield.add(tick);
+let j1=b(.12,.30,.09,.025,beige,tick,-.08,.97,.15);j1.rotation.z=.75;
+let j2=b(.12,.46,.09,.025,beige,tick,.12,1.07,.15);j2.rotation.z=-.67;
+dock.visible=shield.visible=false;
+const alerts=Array.from({length:4},(_,i)=>{let o=new T.Mesh(new T.TorusGeometry(.20+i*.085,.009,8,32),new T.MeshStandardMaterial({color:0x9bd6ed,roughness:.38,transparent:true,opacity:.7}));o.visible=false;s.add(o);return o;});
+const safe2=safe(-.48,-.36,0);safe2.g.visible=false;
+const safe3=safe(.48,-.5,0);safe3.g.visible=false;
+const baseCam=(target,h,ang,raise)=>{cam.left=-h*W/H/2;cam.right=h*W/H/2;cam.top=h/2;cam.bottom=-h/2;cam.updateProjectionMatrix();cam.position.set(target.x+4.5*Math.sin(ang),target.y+raise,target.z+4.5*Math.cos(ang));cam.lookAt(target);};
+function reset(){phone1.g.visible=phone2.g.visible=vault.g.visible=dock.visible=shield.visible=safe2.g.visible=safe3.g.visible=token.visible=false;locks.forEach(k=>k.g.visible=false);alerts.forEach(k=>k.visible=false);phone1.g.position.set(-.27,0,-.52);phone2.g.position.set(.62,0,-.65);phone1.g.rotation.y=-.10;phone2.g.rotation.y=.22;phone1.pulse.scale.setScalar(1);phone2.pulse.scale.setScalar(1);vault.g.position.set(.26,0,.44);vault.g.rotation.y=.02;vault.hinge.rotation.x=0;vault.latch.position.y=.56;token.rotation.set(0,0,0);token.scale.setScalar(1);locks[0].g.position.set(-.40,0,.32);locks[1].g.position.set(.42,0,-.25);locks.forEach(k=>k.shackle.position.y=.6);dock.position.set(.20,0,.5);shield.position.set(.25,0,.1);shield.rotation.y=.02;}
+function signal(t,px,py,pz){alerts.forEach((a,i)=>{let u=(t*.95+i*.21)%1;a.visible=true;a.position.set(px,py,pz);a.rotation.set(0,0,0);a.scale.setScalar(.55+1.1*u);a.material.opacity=.70*(1-u)});}
+gm.onFrame(t=>{
+ reset();let p=0;
+ if(t<2.0){
+   p=ease(t/.55);let q=ease((t-.38)/1.08),r=clamp((t-1.28)/.72);phone1.g.visible=vault.g.visible=token.visible=true;vault.hinge.rotation.x=-1.02*(1-q);vault.latch.position.y=.40+.16*r;token.position.set(mix(-.27,.26,p),mix(1.10,.54,p),mix(-.25,.51,p)+.17*Math.sin(Math.PI*p));token.rotation.set(.5*(1-p),t*.9,0);baseCam(new T.Vector3(.02,.75,.12),3.05,mix(.57,.39,r),2.75);
+ }else if(t<4.7){
+   p=clamp((t-2)/2.7);locks.forEach(k=>k.g.visible=true);locks[0].g.position.set(-.25,0,.36);locks[1].g.position.set(.34,0,-.48);locks[0].shackle.position.y=.6+.19*p;token.visible=true;token.position.set(-.23,.68,.66);token.rotation.set(0,0,-.25);baseCam(new T.Vector3(.04,.5,.02),mix(2.55,1.85,p),mix(.85,-.15,p),mix(2.1,1.3,p));
+ }else if(t<7.1){
+   p=clamp((t-4.7)/2.4);phone1.g.visible=token.visible=true;phone1.g.position.set(0,0,0);token.position.set(0,mix(.90,1.13,p),mix(.15,.55,p));token.rotation.set(.5*(1-p),.25,0);phone1.pulse.scale.setScalar(1+.15*Math.sin(Math.PI*p));baseCam(new T.Vector3(0,.78,0),mix(2.25,1.75,p),mix(.65,-.30,p),mix(2.1,1.1,p));
+ }else if(t<9.8){
+   p=clamp((t-7.1)/2.7);phone1.g.visible=phone2.g.visible=token.visible=true;phone1.g.position.set(-.28,0,.40);phone2.g.position.set(.37,0,-.55);token.position.set(-.28,1.10,.55);token.rotation.set(.7,.2,0);signal(t-7.1,.37,1.05,-.38);baseCam(new T.Vector3(.04,.72,.04),mix(3.35,2.7,p),mix(.4,-.5,p),mix(2.2,1.3,p));
+ }else if(t<12.45){
+   p=clamp((t-9.8)/2.65);phone1.g.visible=phone2.g.visible=token.visible=true;phone1.g.position.set(-.23,0,.2);phone2.g.position.set(mix(.53,1.5,p),0,mix(-.52,-.9,p));phone2.g.rotation.y=mix(.2,1.5,p);token.position.set(-.23,1.02,.37);token.rotation.x=.6;phone2.pulse.scale.setScalar(1-.7*p);baseCam(new T.Vector3(-.1,.74,.13),mix(3.0,2.1,p),mix(.8,-.25,p),mix(2.4,1.5,p));
+ }else if(t<15.2){
+   p=clamp((t-12.45)/2.75);phone1.g.visible=dock.visible=true;phone1.g.position.set(mix(-.5,.20,p),mix(.14,.23,p),mix(-.55,.5,p));phone1.g.rotation.y=mix(-.55,0,p);baseCam(new T.Vector3(.05,.8,.25),mix(2.85,2.1,p),mix(-.45,.75,p),mix(2.2,1.7,p));
+ }else if(t<17.75){
+   p=clamp((t-15.2)/2.55);phone1.g.visible=shield.visible=true;phone1.g.position.set(-.23,0,.25);shield.position.set(.40,0,-.30);shield.rotation.y=mix(.8,.02,p);shield.position.y=.05*Math.sin(Math.PI*p);baseCam(new T.Vector3(.02,.75,.12),mix(2.85,2.2,p),mix(.8,-.4,p),mix(2.0,1.2,p));
+ }else if(t<20.6){
+   p=clamp((t-17.75)/2.85);phone1.g.visible=token.visible=true;locks[1].g.visible=true;phone1.g.position.set(-.23,0,-.32);locks[1].g.position.set(.34,0,.38);token.position.set(mix(-.05,.34,p),mix(1.02,.65,p),mix(-.1,.72,p));token.rotation.x=mix(.65,0,p);locks[1].shackle.position.y=.6+.17*ease((t-18.8)/.8);baseCam(new T.Vector3(.02,.70,.10),mix(2.8,2.15,p),mix(-.15,.8,p),mix(2.3,1.6,p));
+ }else if(t<23.2){
+   p=clamp((t-20.6)/2.6);vault.g.visible=token.visible=true;vault.g.position.set(0,0,0);token.position.set(0,.54,.18);vault.hinge.rotation.x=-1.1*(1-p);vault.latch.position.y=.4+.16*p;vault.g.rotation.y=mix(-.5,.35,p);baseCam(new T.Vector3(0,.45,.1),mix(2.35,1.85,p),mix(.77,-.25,p),mix(2.3,1.6,p));
+ }else{
+   p=clamp((t-23.2)/2.9);safe2.g.visible=safe3.g.visible=shield.visible=true;safe2.g.position.set(-.22,0,.40);safe3.g.position.set(.48,0,-.62);safe2.hinge.rotation.x=-.35*(1-p);safe3.hinge.rotation.x=-.55*(1-p);safe2.latch.position.y=.4+.16*p;safe3.latch.position.y=.4+.16*p;shield.position.set(-.22,0,-.63);shield.rotation.y=mix(.35,0,p);baseCam(new T.Vector3(.08,.58,.04),mix(3.2,2.45,p),mix(.65,-.35,p),mix(2.45,1.6,p));
+ }
+ renderer.render(s,cam);
+});
+</script></body></html>

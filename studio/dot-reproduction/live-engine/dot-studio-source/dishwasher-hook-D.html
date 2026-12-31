@@ -1,0 +1,44 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65">
+<head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 40% 20%,#546976,#232c37 70%,#12171d)}canvas{position:absolute;inset:0}#tag{position:absolute;right:85px;top:90px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}</style>
+<script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});R.setSize(1080,1920,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(32,1080/1920,.1,50),pm=new T.PMREMGenerator(R),room=new RoomEnvironment();
+s.environment=pm.fromScene(room,.14).texture;room.dispose();pm.dispose();s.add(new T.HemisphereLight(0xe5eff9,0x373c43,.72));
+for(const [col,intensity,loc] of [[0xffe4cc,1.1,[-3,5,7]],[0xa8d8ff,.85,[3,3,-2]]]){const l=new T.DirectionalLight(col,intensity);l.position.set(...loc);s.add(l)}
+const mat=(c,m=0,r=.65)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const steel=mat(0x797f87,.78,.43),inner=mat(0x313941,.50,.65),rack=mat(0x5a6772,.45,.57),ceramic=mat(0xf0ebe1,.05,.22),dark=mat(0x141c22,.2,.49),base=mat(0x504942,.1,.69);
+const led=new T.MeshStandardMaterial({color:0x62d9a5,emissive:0x26996a,emissiveIntensity:1.45});
+function mesh(g,geo,m,x=0,y=0,z=0){let a=new T.Mesh(geo,m);a.position.set(x,y,z);g.add(a);return a}
+function box(g,w,h,d,m,x=0,y=0,z=0,r=.035){return mesh(g,new RoundedBoxGeometry(w,h,d,2,r),m,x,y,z)}
+const g=new T.Group();s.add(g);
+box(g,2.3,2.5,.14,inner,0,0,-.76,.08);box(g,.14,2.5,1.51,steel,-1.1,0,0,.05);box(g,.14,2.5,1.51,steel,1.1,0,0,.05);box(g,2.31,.2,1.52,steel,0,1.14,0,.07);box(g,2.26,.18,1.52,inner,0,-1.12,0,.06);
+const tray=new T.Group();g.add(tray);tray.position.set(0,-.70,.55);
+box(tray,1.91,.085,1.08,rack,0,0,0,.02);
+for(let i=0;i<10;i++)box(tray,.035,.035,1.03,steel,-.86+i*.19,.07,0,.01);
+for(let i=0;i<5;i++)box(tray,1.91,.035,.038,steel,0,.08,-.48+i*.235,.01);
+function plate(x,y,z){const p=new T.Group();tray.add(p);p.position.set(x,y,z);
+ const dish=mesh(p,new T.CylinderGeometry(.34,.36,.055,64),ceramic);dish.rotation.z=Math.PI/2;
+ const rim=mesh(p,new T.TorusGeometry(.333,.018,8,64),ceramic);rim.rotation.y=Math.PI/2;rim.position.x=.027;
+ return p;}
+const plates=[];for(let i=0;i<7;i++)plates.push(plate(-.70+i*.215,.38,0));
+const door=new T.Group();g.add(door);door.position.set(0,-1.10,.76);
+box(door,2.28,2.22,.115,steel,0,1.11,0,.08);
+box(door,1.8,.11,.10,inner,0,1.93,-.085,.035);
+const indicator=mesh(g,new T.SphereGeometry(.045,16,12),led,.72,1.12,.85);indicator.visible=false;
+box(s,4.5,.14,3.4,base,0,-1.38,.0,.055);
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const p=c(t/2.65),slide=e((t-1.22)/.68),close=e((t-1.92)/.65);
+ tray.position.z=.54-.66*slide;door.rotation.x=Math.PI/2*(1-close);indicator.visible=false;
+ for(let i=0;i<7;i++){
+   const q=e((t-.12-(i-3)*.10)/.54),x=-.70+i*.215;
+   plates[i].position.x=x;plates[i].position.y=i<3?.38:.38+.67*(1-q);
+   plates[i].position.z=i<3?0:.50*(1-q);plates[i].visible=i<3||t>=.10+(i-3)*.10;
+ }
+ cam.position.set(.52-.32*p,1.25-.32*p,9.1-.40*p);cam.lookAt(0,-.10,0);R.render(s,cam);
+});
+</script></body></html>

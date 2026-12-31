@@ -1,0 +1,19 @@
+{
+ "engine":"kokoro_am_michael",
+ "voice_id":"am_michael",
+ "language":"en-us",
+ "runtime":"llama.cpp GGML CPU b13368 (no ONNX)",
+ "runtime_release":"https://github.com/ggml-org/llama.cpp/releases/tag/b13368",
+ "runtime_archive_sha256":"20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+ "runtime_executable":"llama-b13368/llama-tts",
+ "runtime_executable_sha256":"83e01265b5bd9bca2b3d1dc5c9032174436f6bdc002a3421bb426946c71bfd58",
+ "model_source":"https://huggingface.co/ggml-org/Kokoro-82M-GGUF",
+ "model_license":"Apache-2.0",
+ "model":"Kokoro-82M-F32.gguf",
+ "model_sha256":"be19298184f1a2577eb20e4689f1e2b315cbf474c39e113f192991fef3c85c6e",
+ "projector":"mmproj-Kokoro-82M-F16.gguf",
+ "projector_sha256":"071d20f53b7c5d64b08a24bff5dfb77c2ea0df843a7c6c2356998a735ec6929d",
+ "runtime_license":"MIT",
+ "network_on_synthesis":false,
+ "owner_required":true
+}

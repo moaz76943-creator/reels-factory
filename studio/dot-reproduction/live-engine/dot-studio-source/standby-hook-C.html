@@ -1,0 +1,77 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65" data-mode="C">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 42% 30%,#6f8190,#25394b 65%,#101923)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#tag{position:absolute;right:85px;top:90px;color:#ebedf1;font:600 25px Arial;letter-spacing:2px}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+R.setPixelRatio(1);R.setSize(W,H,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,W/H,.1,80);
+const pm=new T.PMREMGenerator(R),room=new RoomEnvironment();scene.environment=pm.fromScene(room,.14).texture;room.dispose();pm.dispose();
+scene.add(new T.HemisphereLight(0xe1eaf4,0x31353c,1.5));
+for(const [c,i,p] of [[0xffe4c5,2.4,[-4,5,8]],[0xa9d8ff,2,[3,3,-2]]]){let l=new T.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
+const mat=(c,m=0,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const body=mat(0x253039,.27,.33),edge=mat(0x151a20,.52,.38),metal=mat(0x9ba4ae,.83,.32),plaster=mat(0x474342,.0,.8),plastic=mat(0xc7cbd1,.06,.45),slot=mat(0x192128,.1,.65);
+const signal=new T.MeshStandardMaterial({color:0xff6b40,emissive:0xff3f11,emissiveIntensity:2.6,roughness:.35}),offSignal=mat(0x32180d,.05,.64);
+function mesh(g,geo,m,x=0,y=0,z=0){let a=new T.Mesh(geo,m);a.position.set(x,y,z);g.add(a);return a}
+function box(g,w,h,d,m,x=0,y=0,z=0,rad=.035){return mesh(g,new RoundedBoxGeometry(w,h,d,2,rad),m,x,y,z)}
+function tv(){
+ const g=new T.Group();scene.add(g);
+ box(g,2.55,1.49,.13,edge,0,0,0,.045);
+ const display=new T.MeshPhysicalMaterial({color:0x21323f,metalness:.38,roughness:.19,clearcoat:1,emissive:0x5cacdb,emissiveIntensity:1.2});
+ const glass=box(g,2.42,1.36,.03,display,0,.025,.085,.012);
+ box(g,.15,.34,.18,metal,0,-.90,-.05);box(g,1.05,.06,.52,body,0,-1.08,.08,.025);
+ const led=mesh(g,new T.SphereGeometry(.025,12,8),signal,1.04,-.69,.088);led.scale.z=.45;
+ return {g,display,glass,led};
+}
+function device(){
+ const g=new T.Group();scene.add(g);box(g,1.75,.58,.95,body,0,0,0,.075);
+ box(g,1.64,.46,.045,edge,0,0,.49,.035);
+ for(let i=0;i<8;i++)box(g,.073,.027,.019,slot,-.65+i*.13,.10,.522,.010);
+ const indicator=mesh(g,new T.SphereGeometry(.046,16,10),signal,.60,-.015,.532);indicator.scale.z=.4;
+ box(g,.16,.058,.025,metal,.39,-.12,.52,.015);
+ return {g,indicator};
+}
+function strip(){
+ const g=new T.Group();scene.add(g);box(g,2.1,.38,.74,plastic,0,0,0,.10);box(g,2.02,.10,.70,body,0,-.13,0,.045);
+ for(let j=0;j<3;j++){
+ const x=-.65+j*.51;mesh(g,new T.CylinderGeometry(.19,.19,.018,24),edge,x,.20,0);
+ for(let sign of [-1,1])box(g,.05,.025,.10,slot,x+sign*.067,.216,0,.008)
+ }
+ const sw=new T.Group();g.add(sw);sw.position.set(.77,.20,0);box(sw,.27,.08,.37,body,0,0,0,.025);
+ const light=box(sw,.16,.025,.12,signal,0,.051,.055,.016);
+ return{g,sw,light};
+}
+function shelf(y){const g=new T.Group();scene.add(g);box(g,3.14,.12,1.45,plaster,0,y,0,.045);return g}
+const monitor=tv(),console1=device(),console2=device(),switcher=strip(),topShelf=shelf(-.1),baseShelf=shelf(-1.82);
+const mode=document.documentElement.dataset.mode,clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const q=smooth(t/.42),p=smooth(t/2.65),shut=smooth((t-.2)/.42);
+ for(const o of [monitor.g,console1.g,console2.g,switcher.g,topShelf,baseShelf])o.visible=false;
+ monitor.display.emissiveIntensity=1.25*(1-q);monitor.led.material=signal;console1.indicator.material=signal;console2.indicator.material=offSignal;switcher.light.material=t<.6?signal:offSignal;switcher.sw.rotation.x=.27*(1-2*shut);
+ if(mode==='A'){
+ monitor.g.visible=console1.g.visible=topShelf.visible=baseShelf.visible=true;
+ monitor.g.position.set(0,1.17,0);monitor.g.rotation.y=-.13+.08*p;
+ topShelf.position.y=.08;console1.g.position.set(0,-1.10,.10);console1.g.rotation.y=.18-.12*p;baseShelf.position.y=.41;
+ cam.position.set(.45-.25*p,1.17,7.9-.48*p);cam.lookAt(0,-.01,0)
+ }else if(mode==='B'){
+ monitor.g.visible=console1.g.visible=topShelf.visible=true;
+ monitor.g.position.set(-.25,1.05,-.17);monitor.g.rotation.y=.19;
+ console1.g.position.set(.20,-.83,.25);console1.g.rotation.y=-.26+.13*p;console1.g.scale.setScalar(1.04+.30*p);
+ topShelf.position.y=-1.04;
+ cam.position.set(.73-.42*smooth(t/.75),.6-.65*smooth(t/.75),7.1-.7*p);cam.lookAt(.08,-.43*smooth(t/.75),0)
+ }else{
+ console1.g.visible=console2.g.visible=switcher.g.visible=true;
+ console1.g.position.set(0,1.15,.13);console1.g.rotation.y=.16;console1.g.scale.setScalar(1.10);
+ console2.g.position.set(0,-.02,.12);console2.g.rotation.y=.16;console2.g.scale.setScalar(1.10);
+ switcher.g.position.set(0,-1.36,.20);switcher.g.rotation.x=.33;switcher.g.rotation.y=-.10;
+ console1.indicator.material=t<.6?signal:offSignal;
+ cam.position.set(.5-.3*p,1.1,6.65-.2*p);cam.lookAt(0,.0,0)
+ }
+ R.render(scene,cam);
+});
+</script></body></html>

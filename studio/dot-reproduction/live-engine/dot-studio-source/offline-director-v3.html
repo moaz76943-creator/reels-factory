@@ -1,0 +1,81 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="26" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:1080px;height:1920px;background:#211f20;color:white;font-family:Arial}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden;transform-origin:50% 40%;background:#292524}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hook{opacity:1}#hook .hero{filter:brightness(.64)}
+#title{position:absolute;left:58px;right:58px;top:85px;text-align:center;font:800 68px Arial;text-shadow:0 3px 8px #000;line-height:1.06}
+#compare{position:absolute;top:205px;width:100%;display:flex;justify-content:space-around;font:800 42px Arial;text-shadow:0 2px 6px black}
+#tag{position:absolute;right:55px;top:28px;color:white;font:700 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #000}
+.phone{position:absolute;top:320px;width:468px;height:944px;background:linear-gradient(120deg,#373b3e,#101112 30%,#303437 100%);border:4px solid #1d2020;border-radius:61px;padding:17px;box-shadow:0 25px 38px #000a;transform-origin:50% 55%}
+#p0{left:56px}#p1{left:556px}
+.screen{height:100%;width:100%;background:#f4f0e9;border-radius:45px;position:relative;color:#243a40;overflow:hidden}
+.status{position:absolute;left:25px;right:25px;top:28px;font:800 30px Arial}
+.map{position:absolute;top:135px;width:100%;height:596px;object-fit:cover;object-position:50% 25%}
+.lost{position:absolute;top:135px;width:100%;height:596px;display:flex;align-items:center;justify-content:center;background:#e1dfd7;color:#344348;text-align:center;font:800 42px Arial}
+.label{position:absolute;bottom:24px;left:25px;right:25px;border-radius:18px;text-align:center;font:800 36px Arial;padding:24px 8px;color:white;background:#4c5960}
+#p1 .label{background:#176854}
+#home{background:#c7b199}
+#homeStage{position:absolute;inset:0;transform-origin:76% 35%;}
+#homeDisplay{position:absolute;left:334px;top:111px;width:416px;height:874px;border-radius:48px;background:#f5f3ef;overflow:hidden;color:#253638;font:600 36px Arial}
+#homeDisplay:after{content:"";position:absolute;left:155px;top:10px;background:#101114;width:105px;height:24px;border-radius:14px}
+.uiHead{padding:66px 27px 18px;background:#e5e9e5;font:800 32px Arial}
+.uiRow{margin:21px 23px 0;background:white;border:1px solid #b8c5c3;border-radius:18px;padding:20px;font:700 32px Arial;box-shadow:0 4px 9px #18212410}
+.strong{background:#dff0e8;color:#155948;border-color:#75b29c}
+#homeMap{position:absolute;left:18px;top:175px;width:380px;height:425px;border-radius:22px;object-fit:cover;object-position:50% 20%}
+#homeProgress{position:absolute;left:35px;right:35px;top:640px;height:24px;border-radius:14px;background:#cedad3;overflow:hidden}
+#fill{height:100%;background:#166d54;transform-origin:left center}
+#homeMsg{position:absolute;left:25px;right:25px;top:700px;text-align:center;font:800 35px Arial}
+#homeButton{position:absolute;left:35px;right:35px;top:770px;border-radius:18px;background:#176854;color:white;text-align:center;font:800 33px Arial;padding:20px}
+#airPhoto{transform-origin:50% 25%}#box{position:absolute;left:80px;top:128px;width:920px;height:1010px;border:9px solid #78f6c8;border-radius:20px;box-shadow:0 0 0 2000px #0005,0 8px 22px #1d2d23;transform-origin:50% 40%;box-sizing:border-box}
+#coverage{position:absolute;left:60px;right:60px;top:1180px;text-align:center;font:800 60px Arial;line-height:1.06;text-shadow:0 3px 10px #000}
+#road .hero{transform-origin:50% 26%}
+#roadInset{position:absolute;left:310px;top:365px;width:460px;height:790px;background:linear-gradient(140deg,#414446,#111214 35%,#343535);border-radius:55px;border:4px solid #101511;padding:16px;box-shadow:0 24px 45px #141411aa;transform-origin:center;overflow:hidden}#roadInset img{position:absolute;left:25px;top:95px;width:410px;height:565px;object-fit:cover;object-position:50% 16%;border-radius:20px}#roadInsetStatus{position:absolute;top:24px;left:40px;font:700 32px Arial;color:white}#roadInsetFoot{position:absolute;left:28px;right:28px;bottom:24px;background:#145f4c;color:white;padding:23px;text-align:center;border-radius:17px;font:800 32px Arial}#positionDot{position:absolute;width:38px;height:38px;background:#2b8fff;border:6px solid #fff;border-radius:100%;box-shadow:0 0 24px #277bff;left:65px;top:460px}#roadTag{position:absolute;left:60px;right:60px;top:140px;text-align:center;color:white;font:800 68px Arial;line-height:1.08;text-shadow:0 5px 12px #000}
+#dashPanel{position:absolute;left:294px;top:113px;width:492px;height:1052px;border-radius:56px;background:#f3f0eb;overflow:hidden;font:600 38px Arial;color:#243a40}
+#dashStatus{position:absolute;left:35px;top:39px;font:800 32px Arial}
+#dashMap{position:absolute;left:20px;top:160px;width:452px;height:470px;object-fit:cover;object-position:50% 18%;border-radius:22px}
+#dashBottom{position:absolute;left:31px;right:31px;top:660px}
+.control{margin:11px 0;padding:21px 12px;border-radius:19px;background:white;font:700 33px Arial;display:flex;justify-content:space-between;align-items:center}
+.off{background:#d8dbda;color:#525658}
+.pill{padding:9px 12px;border-radius:12px;background:#64716b;color:white;font:700 24px Arial}
+#modeRows{position:absolute;left:30px;right:30px;top:160px}.mode{margin:25px 0;border-radius:19px;padding:22px;background:white;font:700 35px Arial;box-shadow:0 8px 16px #0002}
+#modeIcon{position:absolute;left:30px;right:30px;top:740px;text-align:center;font:800 35px Arial;line-height:1.1}
+#two .left,#two .right{position:absolute;top:215px;width:450px;height:880px;overflow:hidden;border-radius:28px;border:5px solid #e9e6de;box-shadow:0 16px 36px #0007;background:#ddd}
+#two .left{left:65px}#two .right{right:65px}.region{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}.regionLabel{position:absolute;bottom:32px;left:12px;right:12px;background:#185e4e;color:white;padding:24px 10px;text-align:center;border-radius:15px;font:800 36px Arial}#unavailable{background:#555d60}
+</style></head><body>
+<div id="hook" class="scene"><img class="hero" src="projects/offline_maps_before_trip/work/road.png"><div id="compare"><span>ONLINE ONLY</span><span>SAVED MAP</span></div>
+<div class="phone" id="p0"><div class="screen"><div class="status">4G</div><img class="map" src="projects/offline_maps_before_trip/work/aerial.png"><div class="lost">MAP NOT<br>LOADED</div><div class="label">ONLINE MAP</div></div></div><div class="phone" id="p1"><div class="screen"><div class="status">4G</div><img class="map" src="projects/offline_maps_before_trip/work/aerial.png"><div class="label">MAP SAVED</div></div></div></div>
+<div id="home" class="scene"><div id="homeStage"><img class="hero" src="projects/offline_maps_before_trip/work/home-phone.png"><div id="homeDisplay"><div class="uiHead" id="homeHead">Google Maps (example)</div><div id="homeMenu"><div class="uiRow">Your places</div><div class="uiRow" id="choice">Offline maps</div><div class="uiRow">Settings</div></div><img id="homeMap" src="projects/offline_maps_before_trip/work/aerial.png"><div id="homeProgress"><div id="fill"></div></div><div id="homeMsg"></div><div id="homeButton"></div></div></div></div>
+<div id="aerial" class="scene"><img id="airPhoto" class="hero" src="projects/offline_maps_before_trip/work/aerial.png"><div id="box"></div><div id="coverage"></div></div>
+<div id="road" class="scene"><img class="hero" src="projects/offline_maps_before_trip/work/road.png"><div id="roadTag">DRIVING DIRECTIONS<br>IN SAVED AREA</div><div id="roadInset"><div id="roadInsetStatus">OFFLINE MAP</div><img src="projects/offline_maps_before_trip/work/aerial.png"><div id="positionDot"></div><div id="roadInsetFoot">SAVED AREA</div></div></div>
+<div id="dash" class="scene"><img class="hero" src="projects/offline_maps_before_trip/work/phone.png"><div id="dashPanel"><div id="dashStatus">NO SIGNAL</div><img id="dashMap" src="projects/offline_maps_before_trip/work/aerial.png"><div id="dashBottom"><div class="control" id="traffic">Live traffic <span class="pill">OFFLINE</span></div><div class="control" id="alternate">Other routes <span class="pill">OFFLINE</span></div></div><div id="modeRows"><div class="mode">Walking</div><div class="mode">Cycling</div><div class="mode">Public transit</div></div><div id="modeIcon">CONNECTION NEEDED</div></div></div>
+<div id="two" class="scene"><img class="hero" src="projects/offline_maps_before_trip/work/aerial.png" style="filter:brightness(.50)"><div class="left"><img class="region" src="projects/offline_maps_before_trip/work/aerial.png"><div class="regionLabel">DOWNLOAD<br>AVAILABLE</div></div><div class="right"><img class="region" src="projects/offline_maps_before_trip/work/road.png" style="filter:saturate(.35) brightness(.75)"><div class="regionLabel" id="unavailable">NOT<br>AVAILABLE</div></div></div>
+<div id="title"></div><div id="tag">ILLUSTRATION</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},cl=x=>Math.max(0,Math.min(1,x));
+const show=(el,v)=>el.style.visibility=v?'visible':'hidden',stage=(id)=>{all('.scene').forEach(s=>s.style.opacity=s.id===id?1:0);$('#title').style.top=['home','dash'].includes(id)?'1202px':'85px';},title=s=>$('#title').textContent=s;
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+gm.onFrame(t=>{
+ let p=0,q=0;
+ if(t<1.93){
+  stage('hook');let u=e((t-.06)/.51),v=e((t-.68)/.7),w=e((t-1.72)/.85);all('.status').forEach(x=>x.textContent=u>.45?'NO SIGNAL':'4G');$('.lost').style.opacity=u;$('#p0 .label').textContent=u>.8?'NOT LOADED':'ONLINE MAP';$('#p0').style.transform='translateX('+(-24*v-70*w)+'px) rotateY('+(7*v)+'deg) scale('+(1-.13*v-.08*w)+')';$('#p1').style.transform='translateX('+(-27*v-35*w)+'px) translateY('+(-10*v-18*w)+'px) scale('+(1+.10*v+.03*w)+')';$('#p0').style.opacity=1-.3*w;$('#compare').style.opacity=1-e((t-1.72)/.28);title(u>.75?'SAVED MAP REMAINS':'NO SIGNAL?');
+ }else if(t<4.02){
+  stage('home');p=e((t-1.93)/.64);$('#homeStage').style.transform='scale('+(1.25+.02*p)+') translateY('+(70+12*p)+'px)';show($('#homeMenu'),true);[ '#homeMap','#homeProgress','#homeMsg','#homeButton'].forEach(s=>show($(s),false));$('#homeHead').textContent='Google Maps (example)';$('#choice').classList.toggle('strong',t>2.85);$('#choice').style.transform='translateX('+(8*e((t-2.85)/.32))+'px)';title('BEFORE YOU LEAVE');
+ }else if(t<7.20){
+  stage('home');p=e((t-4.02)/2.80);$('#homeStage').style.transform='scale('+(1.26+.015*p)+') translateY(82px)';show($('#homeMenu'),false);['#homeMap','#homeProgress','#homeMsg','#homeButton'].forEach(s=>show($(s),true));$('#homeHead').textContent='Offline maps';$('#fill').style.transform='scaleX('+p+')';$('#homeMsg').textContent=p>.96?'AREA SAVED':'DOWNLOADING';$('#homeButton').textContent=p>.96?'READY':'CONNECTED';title('DOWNLOAD THE AREA');
+ }else if(t<9.60){
+  stage('aerial');p=e((t-7.20)/1.75);$('#airPhoto').style.transform='scale('+(1.03-.03*p)+')';$('#box').style.transform='scale('+(0.52+.46*p)+') translateY('+(-80+80*p)+'px)';$('#coverage').textContent=p<.53?'PART OF ROUTE':'COVER THE WHOLE ROUTE';title('CHECK COVERAGE');
+ }else if(t<11.05){
+  stage('aerial');p=e((t-9.60)/1.45);$('#airPhoto').style.transform='scale('+(1+.09*p)+')';$('#box').style.transform='scale('+(1+.08*p)+')';$('#coverage').textContent='WHOLE ROUTE SAVED';title('CHECK COVERAGE');
+ }else if(t<13.24){
+  stage('road');p=e((t-11.05)/2.10);$('#road .hero').style.transform='scale('+(1+.19*p)+') translateY('+(-30*p)+'px)';title('');$('#roadTag').textContent='DRIVING DIRECTIONS IN SAVED AREA';let u=e((t-11.05)/.65);$('#roadInset').style.transform='translateY('+(260*(1-u))+'px) rotateY('+(-16*(1-u))+'deg) scale('+(0.76+.24*u)+')';$('#roadInset').style.opacity=u;$('#positionDot').style.transform='translate('+(265*p)+'px,'+(-230*p+48*Math.sin(p*Math.PI))+'px)';
+ }else if(t<16.65){
+  stage('dash');p=e((t-13.24)/1.15);$('#dash').style.transform='scale('+(0.99+.025*p)+')';show($('#dashMap'),true);show($('#dashBottom'),true);show($('#modeRows'),false);show($('#modeIcon'),false);$('#dashMap').style.height='470px';$('#dashStatus').textContent='NO SIGNAL';$('#traffic').classList.toggle('off',t>13.60);$('#traffic').style.transform='translateY('+(-9*e((t-13.6)/.35))+'px)';$('#alternate').classList.toggle('off',t>14.70);$('#alternate').style.transform='translateY('+(-9*e((t-14.7)/.35))+'px)';title('NO LIVE UPDATES');
+ }else if(t<20.65){
+  stage('dash');p=e((t-16.65)/1.7);$('#dash').style.transform='scale('+(1.01+.005*p)+')';show($('#dashMap'),false);show($('#dashBottom'),false);show($('#modeRows'),true);show($('#modeIcon'),true);all('.mode').forEach((a,i)=>{let k=e((t-(16.6+i*.8))/.48);a.classList.toggle('off',k>.5);a.textContent=['Walking','Cycling','Public transit'][i]+(k>.6?' • OFFLINE UNAVAILABLE':'');a.style.transform='translateX('+(8*k)+'px)';a.style.opacity=.99-.10*k;a.style.fontSize=k>.6?'29px':'35px'});$('#modeIcon').style.opacity=e((t-18.7)/.7);title('OTHER MODES NEED INTERNET');
+ }else if(t<23.00){
+  stage('two');p=e((t-20.65)/1.6);$('#two .left').style.transform='scale('+(1+.06*p)+')';$('#two .right').style.transform='scale('+(1-.09*p)+') translateY('+(26*p)+'px)';$('#unavailable').style.opacity=.25+.75*p;title('NOT EVERY AREA');
+ }else{
+  stage('home');p=e((t-23)/1.85);$('#homeStage').style.transform='scale('+(1.28-.025*p)+') translateY(78px)';show($('#homeMenu'),false);['#homeMap','#homeProgress','#homeMsg','#homeButton'].forEach(s=>show($(s),true));$('#homeHead').textContent='Offline maps';$('#fill').style.transform='scaleX('+p+')';$('#homeMsg').textContent=p>.9?'MAP CHECKED':'CHECK FOR UPDATES';$('#homeButton').textContent=p>.9?'READY':'UPDATE';title('CHECK BEFORE LEAVING');
+ }
+});
+</script></body></html>

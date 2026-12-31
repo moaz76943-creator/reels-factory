@@ -1,0 +1,194 @@
+{
+  "id": "oven_recipe_demo",
+  "topic": "Illustrative oven heat-loss template adaptation; test only, do not post duplicate",
+  "source": "https://energysavingtrust.org.uk/top-five-tips-save-energy-kitchen/",
+  "hook": "Stop wasting oven heat",
+  "duration": 26.8666666667,
+  "assets": {
+    "closed": {
+      "path": "projects/oven_window_avoid_repeated_opening/work/oven-closed.png",
+      "sha256": "8d943dd937ff502c4cee531602e90cad1efe8571cf7ff6d4d9b95edfb21b0619",
+      "rights": "original_generated",
+      "review": "owner_rules_checked"
+    },
+    "open": {
+      "path": "projects/oven_window_avoid_repeated_opening/work/oven-open.png",
+      "sha256": "d2cf861b54a21ff060b005a95fbfccfdc036191cf1fae2fc47be6e3f10f6ba1a",
+      "rights": "original_generated",
+      "review": "owner_rules_checked"
+    },
+    "controls": {
+      "path": "projects/oven_window_avoid_repeated_opening/work/oven-controls.png",
+      "sha256": "cb744187c1dffaafb176fa07c45c9cabb92d7e7a7667040fd3524957f475b3a6",
+      "rights": "original_generated",
+      "review": "owner_rules_checked"
+    },
+    "cool-manual": {
+      "path": "projects/oven_window_avoid_repeated_opening/work/oven-cool-manual.png",
+      "sha256": "8e155653da0b753a89cc93d3fa933622e0612d5c1110308eff4be2311264cfb0",
+      "rights": "original_generated",
+      "review": "owner_rules_checked"
+    },
+    "glass-macro": {
+      "path": "projects/oven_window_avoid_repeated_opening/work/oven-glass-macro.png",
+      "sha256": "102f4581dcf449569b6f472f8b2e9dfe58ea74042821a64306e8480c5852a052",
+      "rights": "original_generated",
+      "review": "owner_rules_checked"
+    },
+    "side-open": {
+      "path": "projects/oven_window_avoid_repeated_opening/work/oven-side-open.png",
+      "sha256": "969b74a9c4910c13f1802470d71395859c714362298235d21e0a981036ccb651",
+      "rights": "original_generated",
+      "review": "owner_rules_checked"
+    }
+  },
+  "beats": [
+    {
+      "end": 1.15,
+      "motion": "hinge",
+      "title": "STOP WASTING OVEN HEAT",
+      "a": "closed",
+      "b": "open",
+      "rect": [
+        100,
+        490,
+        877,
+        681
+      ],
+      "heat": true
+    },
+    {
+      "end": 2.5,
+      "motion": "pair",
+      "title": "HEAT ESCAPES",
+      "a": "open",
+      "b": "closed",
+      "left": "HEAT ESCAPES",
+      "right": "HEAT RETAINED"
+    },
+    {
+      "end": 5.48,
+      "motion": "macro",
+      "title": "HOT AIR LEAVES",
+      "a": "side-open",
+      "pan": -32
+    },
+    {
+      "end": 7.22,
+      "motion": "focus",
+      "title": "RECOVER TEMPERATURE",
+      "a": "controls",
+      "rect": [
+        560,
+        365,
+        300,
+        450
+      ]
+    },
+    {
+      "end": 8.78,
+      "motion": "macro",
+      "title": "ENERGY MAY BE NEEDED",
+      "a": "controls",
+      "pan": 36
+    },
+    {
+      "end": 10.78,
+      "motion": "hinge",
+      "title": "AVOID REPEATED CHECKS",
+      "a": "closed",
+      "b": "open",
+      "rect": [
+        100,
+        490,
+        877,
+        681
+      ],
+      "reverse": true,
+      "heat": true
+    },
+    {
+      "end": 13.3,
+      "motion": "focus",
+      "title": "USE THE WINDOW AND LIGHT",
+      "a": "glass-macro",
+      "rect": [
+        200,
+        410,
+        680,
+        730
+      ]
+    },
+    {
+      "end": 15.12,
+      "motion": "macro",
+      "title": "CLEANING THE WINDOW?",
+      "a": "cool-manual",
+      "pan": -32
+    },
+    {
+      "end": 17.56,
+      "motion": "focus",
+      "title": "LET THE OVEN COOL",
+      "a": "cool-manual",
+      "rect": [
+        270,
+        380,
+        540,
+        620
+      ]
+    },
+    {
+      "end": 19.23,
+      "motion": "macro",
+      "title": "FOLLOW THE RECIPE",
+      "a": "cool-manual",
+      "pan": -38
+    },
+    {
+      "end": 20.68,
+      "motion": "hinge",
+      "title": "OPEN WHEN NEEDED",
+      "a": "closed",
+      "b": "open",
+      "rect": [
+        100,
+        490,
+        877,
+        681
+      ],
+      "heat": true
+    },
+    {
+      "end": 23.0,
+      "motion": "pair",
+      "title": "SAVINGS VARY",
+      "a": "open",
+      "b": "closed",
+      "left": "OPEN OFTEN",
+      "right": "WHEN NEEDED"
+    },
+    {
+      "end": 25.12,
+      "motion": "hinge",
+      "title": "SKIP UNNECESSARY OPENINGS",
+      "a": "closed",
+      "pan": 20,
+      "b": "open",
+      "rect": [
+        100,
+        490,
+        877,
+        681
+      ],
+      "reverse": true
+    },
+    {
+      "end": 26.8666666667,
+      "motion": "macro",
+      "title": "KEEP THE HEAT INSIDE",
+      "a": "glass-macro",
+      "pan": 20
+    }
+  ]
+}

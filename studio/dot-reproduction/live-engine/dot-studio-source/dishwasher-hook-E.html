@@ -1,0 +1,28 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#27242a}
+#stage{position:absolute;inset:0;transform-origin:50% 45%}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#full{clip-path:inset(0 100% 0 0)}
+#edge{position:absolute;top:0;bottom:0;width:14px;box-shadow:0 0 20px #fff8;background:linear-gradient(90deg,transparent,#c4b2a199,transparent);opacity:0}
+#closed,#macro{position:absolute;inset:0;visibility:hidden;object-fit:cover;transform-origin:50% 45%}
+#glow{position:absolute;left:905px;top:485px;width:18px;height:18px;border-radius:50%;opacity:0;background:#8ce36e;box-shadow:0 0 20px 10px #a0ff6e80;visibility:hidden}
+#tag{position:absolute;right:85px;top:90px;color:#f4f4f0;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #111}
+</style></head><body><div id="stage"><img id="half" src="./projects/dishwasher_full_load/work/half-load.png"><img id="full" src="./projects/dishwasher_full_load/work/full-load.png"><div id="edge"></div></div><img id="closed" src="./projects/dishwasher_full_load/work/closed-cycle.png"><img id="macro" src="./projects/dishwasher_full_load/work/plate-spacing-macro.png"><div id="glow"></div><div id="tag">ILLUSTRATION</div>
+<script>
+const stage=document.querySelector('#stage'),full=document.querySelector('#full'),edge=document.querySelector('#edge'),closed=document.querySelector('#closed'),macro=document.querySelector('#macro'),glow=document.querySelector('#glow');
+gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const p=c(t/2.65),q=e((t-.12)/.62);
+ full.style.clipPath='inset(0 '+(100*(1-q))+'% 0 0)';
+ edge.style.left=(1080*q-7)+'px';edge.style.opacity=t>.12&&t<.74?1:0;
+ stage.style.transform='scale('+(1.04+.11*p)+') translate('+(-12*p)+'px,'+(-16*p)+'px)';
+ stage.style.visibility=t<1.10?'visible':'hidden';
+ closed.style.visibility=t>=1.10&&t<1.94?'visible':'hidden';
+ macro.style.visibility=t>=1.94?'visible':'hidden';
+ const u=c((t-1.1)/.84);closed.style.transform='scale('+(1+.035*u)+')';
+ glow.style.visibility=t>=1.10&&t<1.94?'visible':'hidden';glow.style.opacity=(t>=1.1&&t<1.94)?(.30+.55*Math.sin(Math.PI*u)):0;
+ macro.style.transform='scale('+(1.04+.10*c((t-1.94)/.71))+') translate('+(-10*p)+'px,0px)';
+});
+</script></body></html>

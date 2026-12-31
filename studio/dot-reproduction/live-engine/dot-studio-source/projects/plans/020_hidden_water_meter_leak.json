@@ -1,0 +1,173 @@
+{
+  "topic_id": "hidden_water_meter_leak",
+  "category": "home_maintenance",
+  "viewer_problem": "Water meter increases even when household water is not intentionally in use",
+  "viewer_action": "If the meter is safely and legally visible, record its reading before and after a two-hour no-use interval; contact utility or plumber if it changes.",
+  "benefit": "Early leak detection can reduce wasted water and unexpected bills.",
+  "caveat": "No opening locked covers, no touching utility valves, no guarantee that a changed meter identifies exact leak location, no meter details or personal readings.",
+  "sources": [
+    {
+      "url": "https://www.epa.gov/watersense/home-maintenance",
+      "supports": "Read water meter during period when no water is used."
+    },
+    {
+      "url": "https://www.epa.gov/watersense/fix-leak-week",
+      "supports": "Compare readings before and after a two-hour period with no water used."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "ordinary home or device problem"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "safe, simple step without specialized tools"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "potential measurable practical benefit, dependent on situation"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "primary official consumer guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "No water used. Meter moves?",
+      "visual_event": "Closed faucet and nearby generic meter rotor still turning in an illustrative model.",
+      "surprise": "A hidden leak can exist without visible tap flow.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "A silent leak can cost you.",
+      "visual_event": "Two closed fixtures, small rotating meter indicator contrasted with still meter.",
+      "surprise": "Invisible loss becomes visible in meter.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Check your meter before the bill.",
+      "visual_event": "A transparent demonstration meter shows continued water flow through a tiny seal gap.",
+      "surprise": "Early detection before large loss.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis; test actual three newly voiced samples and strict hook gate before selection.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.4,
+  "english_script": "No water used. Meter moves? A hidden leak may be wasting water even when every tap appears closed. If your meter is safely accessible and you are allowed to read it, note the reading. Wait two hours without using water, including appliances that refill automatically. Check the reading again. If it has increased, water was used somewhere and a leak may be the cause. Ask your utility or a qualified plumber to investigate.",
+  "arabic_translation": "لا تستخدم الماء، والعداد يتحرك؟ قد يهدِر تسرب خفي المياه حتى عندما تبدو الصنابير كلها مغلقة. إذا كان عدادك متاحاً بأمان ومسموحاً بقراءة قياسه، دوّن القراءة. انتظر ساعتين دون استخدام الماء، بما في ذلك الأجهزة التي تعبئ الماء تلقائياً. ثم افحص القراءة مجدداً. إذا زادت، فقد استُخدم الماء في مكان ما وقد يكون السبب تسرباً. اطلب من شركة المياه أو سباك مؤهل فحص الأمر.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "hidden_water_meter_leak_1",
+      "source_id": "closed_tap_meter",
+      "visual_state": "separate closed fixture and transparent generic meter",
+      "observable_event": "meter indicator turns although closed tap stays still",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "hidden_water_meter_leak_2",
+      "source_id": "internal_gap",
+      "visual_state": "sealed pipe cutaway model",
+      "observable_event": "tiny water trickle crosses illustrative worn seal",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "hidden_water_meter_leak_3",
+      "source_id": "meter_macro",
+      "visual_state": "generic clean meter face with no personally identifying numbers",
+      "observable_event": "rotor motion comes to foreground",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.5,
+      "composition_id": "hidden_water_meter_leak_4",
+      "source_id": "sealed_access",
+      "visual_state": "new exterior photo of a safely visible meter behind clear panel",
+      "observable_event": "camera reveals visible face without opening cover",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 10.5,
+      "end_s": 13.4,
+      "composition_id": "hidden_water_meter_leak_5",
+      "source_id": "first_record",
+      "visual_state": "generic notebook and plain meter representation",
+      "observable_event": "booklet opens; caption indicates initial record, no baked numbers",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 13.4,
+      "end_s": 16.2,
+      "composition_id": "hidden_water_meter_leak_6",
+      "source_id": "no_usage",
+      "visual_state": "closed kitchen fixture and appliance silhouette",
+      "observable_event": "two physical indicators turn off together",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 16.2,
+      "end_s": 19,
+      "composition_id": "hidden_water_meter_leak_7",
+      "source_id": "time_period",
+      "visual_state": "glass timer on a neutral table",
+      "observable_event": "sand flows in illustrative time-lapse while caption states two-hour interval",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 19,
+      "end_s": 21.8,
+      "composition_id": "hidden_water_meter_leak_8",
+      "source_id": "second_read",
+      "visual_state": "two identical illustrative meter rotor positions",
+      "observable_event": "one advances over elapsed-time comparison",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 21.8,
+      "end_s": 24.6,
+      "composition_id": "hidden_water_meter_leak_9",
+      "source_id": "possible_leak",
+      "visual_state": "transparent pipeline cross section",
+      "observable_event": "drop accumulates from concealed joint in model",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 24.6,
+      "end_s": 27.4,
+      "composition_id": "hidden_water_meter_leak_10",
+      "source_id": "contact_utility",
+      "visual_state": "grounded closed service bag, no tools visible",
+      "observable_event": "camera reveals meter and service bag on table",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    }
+  ],
+  "assets": "Original meter and plumbing macro, simplified cutaway model no actual utility branding or exact meter serial. No sharp tools, opened covers, people, plants or other living beings. Any clock animation clearly illustrative.",
+  "foley": "Native Kokoro am_michael only. Actual licensed CC0 physical contact/room sound timed to observable event, no music, -14 LUFS and peak <= -1 dBTP.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

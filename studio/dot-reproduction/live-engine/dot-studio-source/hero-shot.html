@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- DIRECTION: CC0 real scanned carton, cinematic tungsten rim/soft studio, charcoal stage, hero large.
+     0–3s internal asset/lighting audition; this is NOT the completed reel, no human or animal. 
+     Existing Three.js GLTFLoader and HDRLoader plus Givemotion gm.onFrame; no custom renderer.
+     Motion: carton lands, settles while camera moves into torn edge; no measurement claim. -->
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="3">
+<head><meta charset="utf-8"><style>
+body{margin:0;background:#101719;color:#f7efe2;font-family:Inter,sans-serif}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.hook{position:absolute;left:96px;right:96px;top:235px;font-size:98px;font-weight:800;line-height:1.05;text-align:center;letter-spacing:-.05em;text-shadow:0 4px 25px #09090988}
+.sub{position:absolute;left:90px;right:90px;top:1360px;font-size:66px;line-height:1.07;text-align:center;font-weight:700}
+</style>
+<script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js","three/addons/":"./tools/three/package/examples/jsm/"}}</script>
+</head>
+<body><section class="scene"><canvas id="stage"></canvas><div class="hook" data-enter="rise .35">WHY IS PAPER<br>THIS STRONG?</div><div class="sub" data-enter="rise .3 1.7">The answer is inside.</div></section>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#stage'),antialias:true,alpha:false});
+renderer.setPixelRatio(1);renderer.setSize(1080,1920,false);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#121c1d');scene.fog=new THREE.Fog('#121c1d',7,15);
+const camera=new THREE.PerspectiveCamera(44,1080/1920,0.01,40);
+const group=new THREE.Group();scene.add(group);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:'#172527',roughness:.91,metalness:0}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const key=new THREE.DirectionalLight('#ffe1bd',3.4);key.position.set(-3,5,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-0.0003;scene.add(key);
+const fill=new THREE.DirectionalLight('#81b9c9',1.4);fill.position.set(4,2,-3);scene.add(fill);
+const rim=new THREE.DirectionalLight('#ffad60',1.6);rim.position.set(-1,3,-4);scene.add(rim);
+gm.wait(Promise.all([
+new GLTFLoader().loadAsync('./assets/cardboard_box_01/cardboard_box_01_1k.gltf'),
+new RGBELoader().loadAsync('./assets/studio_small_09/studio_small_09_1k.hdr')
+]).then(([gltf,hdr])=>{
+ hdr.mapping=THREE.EquirectangularReflectionMapping;
+ scene.environment=hdr;scene.environmentIntensity=.53;
+ let model=gltf.scene;model.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(model),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3()),s=1.48/Math.max(size.x,size.y,size.z);
+ model.position.set(-center.x,-b.min.y,-center.z);const holder=new THREE.Group();holder.add(model);holder.scale.setScalar(s);group.add(holder);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ gm.log('SCENE_READY',size.toArray());
+ gm.onFrame(t=>{
+   let k=gm.clamp(t/.65),fall=1-k;group.position.y=.6*fall*fall;group.rotation.y=-.62+.85*gm.ease.sineInOut(gm.clamp(t/2.7));group.rotation.z=.10*fall*Math.sin(t*9);
+   const u=gm.ease.sineInOut(gm.clamp(t/3));camera.position.set(2.15-0.6*u,1.8-.35*u,4.45-.6*u);camera.lookAt(0,.48,0);renderer.render(scene,camera);
+ });
+ renderer.render(scene,camera);
+}));
+</script></body></html>

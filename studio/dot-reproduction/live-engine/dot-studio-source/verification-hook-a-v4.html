@@ -1,0 +1,42 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.5" data-variant="A"><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;width:100%;height:100%;background:#14252e}canvas{display:block;width:100%;height:100%}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas id="scene"></canvas><script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,variant=document.documentElement.dataset.variant,renderer=new T.WebGLRenderer({canvas:document.getElementById('scene'),antialias:false});
+renderer.setPixelRatio(Math.min(1,window.devicePixelRatio||1));renderer.setSize(W,H,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;
+const s=new T.Scene();s.background=new T.Color(0x10242d);const h=3.05,cam=new T.OrthographicCamera(-h*W/H/2,h*W/H/2,h/2,-h/2,.1,100);
+s.add(new T.HemisphereLight(0xe2f4ff,0x20343d,2.5));const l1=new T.DirectionalLight(0xffdfac,4.1);l1.position.set(-3,5,4);s.add(l1);const l2=new T.DirectionalLight(0x6cbedc,2.8);l2.position.set(4,3,-4);s.add(l2);
+const mat=(color,roughness,metalness)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const dark=mat(0x10404a,.38,.52),steel=mat(0x9caca8,.38,.75),beige=mat(0x88d6ee,.32,.55),black=mat(0x101a1e,.75,.12),glass=mat(0x2a5b66,.22,.2),ground=mat(0x2d454a,.74,.15);
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,p)=>a+(b-a)*p;
+function b(x,y,z,r,m,parent,px=0,py=0,pz=0){const o=new T.Mesh(new RoundedBoxGeometry(x,y,z,3,r),m);o.position.set(px,py,pz);parent.add(o);return o}
+b(18,.12,18,.02,ground,s,0,-.06,0);
+function phone(x,z,rot){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;s.add(g);b(.76,1.44,.12,.055,steel,g,0,.75,0);b(.70,1.36,.035,.047,black,g,0,.75,.075);b(.64,1.28,.015,.04,glass,g,0,.75,.10);const pulse=b(.43,.18,.025,.06,beige,g,0,1.07,.121);return {g,pulse};}
+function safe(x,z,rot){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=rot;s.add(g);b(1.25,.56,1.03,.10,dark,g,0,.28,0);
+ b(1.16,.08,.92,.05,black,g,0,.46,0);
+ const hinge=new T.Group();hinge.position.set(0,.66,-.48);g.add(hinge);b(1.24,.12,1.02,.075,dark,hinge,0,0,.51);b(.86,.027,.65,.032,steel,hinge,0,.075,.51);const latch=b(.27,.18,.075,.028,steel,g,0,.40,.545);return {g,hinge,latch};}
+const phone1=phone(-.27,-.52,-.10),phone2=phone(.62,-.65,.22),vault=safe(.26,.44,.02);phone2.g.visible=false;
+const token=new T.Group();s.add(token);
+b(.46,.065,.32,.04,beige,token);
+b(.27,.012,.16,.025,black,token,0,.036,0);
+for(let i=0;i<3;i++)b(.044,.014,.048,.008,steel,token,-.09+i*.09,.045,0);
+function lock(x,z){const g=new T.Group();g.position.set(x,0,z);s.add(g);b(.58,.55,.32,.08,dark,g,0,.32,0);let shackle=new T.Mesh(new T.TorusGeometry(.17,.045,10,40,Math.PI),steel);shackle.position.set(0,.6,0);g.add(shackle);return {g,shackle}}
+const locks=[lock(-.40,.32),lock(.42,-.25)];locks.forEach(k=>k.g.visible=false);
+gm.onFrame(t=>{
+ let p=ease(t/.55),q=ease((t-.6)/.8),r=ease((t-1.5)/.8);
+ const target=new T.Vector3(.02,.75,.12);
+ if(variant==='A'){
+ phone1.g.visible=true;phone2.g.visible=false;vault.g.visible=true;locks.forEach(k=>k.g.visible=false);
+ vault.hinge.rotation.x=-1.02*(1-q);vault.latch.position.y=.40+.16*r;token.position.set(mix(-.27,.26,p),mix(1.10,.54,p),mix(-.25,.51,p)+.17*Math.sin(Math.PI*p));token.rotation.set(.5*(1-p),t*.7,0);phone1.pulse.scale.setScalar(1+.12*(1-p));
+ }else if(variant==='B'){
+ phone1.g.visible=false;phone2.g.visible=false;vault.g.visible=false;locks.forEach(k=>k.g.visible=true);
+ locks[0].shackle.position.y=.6+.23*p;locks[1].shackle.position.y=.6;
+ token.position.set(mix(-.40,.42,p),.62+.23*Math.sin(Math.PI*p),mix(.55,-.03,p));token.rotation.z=-Math.PI/2;token.rotation.y=t*.8;
+ locks[1].shackle.position.y=.6+.23*q;
+ }else{
+ phone1.g.visible=true;phone2.g.visible=true;vault.g.visible=false;locks.forEach(k=>k.g.visible=false);
+ token.position.set(-.27,.99+.12*Math.sin(Math.PI*p),-.19);token.rotation.x=.8;token.rotation.y=.7*t;
+ phone2.pulse.scale.setScalar(1+.24*Math.sin(Math.PI*q));phone1.pulse.scale.setScalar(1-.2*q);
+ }
+ let a=mix(.57,.39,r),d=mix(4.5,4.3,q);cam.position.set(target.x+d*Math.sin(a),target.y+2.75,target.z+d*Math.cos(a));cam.lookAt(target);renderer.render(s,cam);
+});
+</script></body></html>

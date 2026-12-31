@@ -1,0 +1,22 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65"><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden;width:100%;height:100%;background:#2e231e}
+#stage{position:absolute;inset:0;transform-origin:50% 40%}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#dirty{z-index:1}
+#sheet{position:absolute;width:940px;height:auto;z-index:2;transform-origin:45% 50%;filter:drop-shadow(0 24px 10px #211c17aa)}
+#tag{position:absolute;z-index:4;right:80px;top:88px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 5px #2d2119}
+</style></head><body><div id="stage"><img class="full" id="clean" src="./projects/dryer_lint_filter/work/lint-clean.png"><img class="full" id="dirty" src="./projects/dryer_lint_filter/work/lint-covered.png"><img id="sheet" src="./projects/dryer_lint_filter/work/lint-sheet.png"></div><div id="tag">ILLUSTRATION</div>
+<script>
+const st=document.querySelector('#stage'),dirty=document.querySelector('#dirty'),sheet=document.querySelector('#sheet');
+gm.wait(Promise.all([...document.images].map(x=>x.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const u=c(t/1.25),q=.5*u+.5*sm(u),p=c(t/2.65);
+ const edge=106-116*q;
+ dirty.style.clipPath='polygon(0 0,'+Math.max(0,edge)+'% 0,'+Math.max(0,edge+9)+'% 100%,0 100%)';
+ sheet.style.opacity=(t<.07?0:1-sm((t-1.15)/.4)).toString();
+ sheet.style.left=(830-1220*q)+'px';sheet.style.top=(320+45*q)+'px';
+ sheet.style.transform='perspective(1100px) rotateZ(8deg) rotateY('+(-70+31*q)+'deg) scaleX('+(.08+.53*Math.sin(Math.PI*u))+')';
+ st.style.transform='scale('+(1.10+.08*p)+') translate('+(-5*p)+'px,'+(5*p)+'px)';
+});
+</script></body></html>

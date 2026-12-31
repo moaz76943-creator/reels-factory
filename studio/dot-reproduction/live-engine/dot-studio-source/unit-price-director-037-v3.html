@@ -1,0 +1,88 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="25.933333333333"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#142d30;color:white;font-family:Arial}
+.scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}.rig{position:absolute;inset:0;transform-origin:50% 48%}.photo{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.box{position:absolute;inset:0;background:url('projects/compare_unit_prices_not_package_sizes/work/carton-pair.png') center/1080px 1920px no-repeat;transform-origin:50% 50%}
+#leftBox{clip-path:polygon(8.5% 39.3%,40.3% 39.3%,41% 41.2%,40.9% 68.7%,8.9% 68.8%,8.4% 66%)}#rightBox{clip-path:polygon(48.7% 30.6%,90.6% 30%,91% 32.4%,90.6% 68.6%,49% 68.7%,48.4% 67%)}
+.bar{position:absolute;width:360px;height:auto;filter:drop-shadow(0 5px 3px #0008);left:91px}.bar.r{left:598px}
+#title{position:absolute;left:65px;right:65px;top:94px;text-align:center;font:800 78px Arial;line-height:1.04;text-shadow:0 3px 9px #000}
+#tag{position:absolute;left:70px;right:70px;top:320px;text-align:center;font:700 36px Arial;letter-spacing:1px;color:#d7f0e9;text-shadow:0 2px 7px #000;padding:0 8px}
+#title.dark{color:#263a35;text-shadow:0 1px 3px #fff5}#tag.dark{color:#253a35;text-shadow:0 1px 3px #fff6;background:#e8e0d5d9;border-radius:8px}
+#labels{position:absolute;top:1180px;left:55px;right:55px;display:flex;justify-content:space-around;font:800 57px Arial;text-align:center;line-height:1.12}
+#labels span{width:450px;text-shadow:0 3px 8px #000}#labels small{font:700 36px Arial;color:#e0f3ed}
+.shelfTag{position:absolute;top:1038px;height:157px;background:linear-gradient(#f8efdd,#e5d9c1);border:2px solid #e5d9c1;box-shadow:0 3px 6px #1117;transform-origin:50% 50%;display:flex;flex-direction:column;justify-content:center;text-align:center;font:800 58px Arial;color:#263b3a;line-height:1.03}
+#sleft{left:84px;width:344px}#sright{left:580px;width:432px}.shelfTag small{font:700 33px Arial;color:#50635f}
+.size{position:absolute;font:800 49px Arial;color:#293c3b;text-align:center;top:795px;width:400px}#sizeL{left:57px}#sizeR{left:570px}
+#lbar,#rbar{position:absolute;width:365px;height:auto;top:645px;filter:drop-shadow(0 9px 6px #0009)}#lbar{left:100px}#rbar{left:620px}
+.digit{position:absolute;top:940px;width:210px;height:78px;display:grid;place-content:center;color:#25352c;font:800 48px monospace}#lgram{left:174px}#rgram{left:702px}
+.cost{position:absolute;top:1125px;left:65px;width:450px;text-align:center;font:800 74px Arial;text-shadow:0 3px 7px #000;line-height:1.03}#rprice{left:590px}.cost small{font:700 35px Arial;color:#e9f2ec}
+#calcDisplay{position:absolute;left:140px;top:785px;width:330px;height:70px;display:flex;align-items:center;justify-content:flex-end;transform:rotate(2deg);color:#243628;font:800 50px monospace;letter-spacing:-2px;white-space:nowrap}
+#calcKeys{position:absolute;left:105px;top:925px;display:grid;grid-template-columns:repeat(5,63px);gap:15px;transform:rotate(3deg);color:#d8d6c8;font:700 28px Arial;pointer-events:none}#calcKeys span{width:63px;height:41px;text-align:center;line-height:41px;opacity:0}
+#countTitle{position:absolute;top:1200px;left:70px;right:70px;text-align:center;font:800 76px Arial;line-height:1.1;text-shadow:0 4px 10px #000}
+.countbar{position:absolute;width:470px;left:295px;filter:drop-shadow(0 7px 5px #0008)}
+#boxCrop{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url('projects/compare_unit_prices_not_package_sizes/work/carton-pair.png') center/1080px 1920px no-repeat}
+#boxCrop.small{clip-path:polygon(8.5% 39.3%,40.3% 39.3%,41% 41.2%,40.9% 68.7%,8.9% 68.8%,8.4% 66%)}#boxCrop.large{clip-path:polygon(48.7% 30.6%,90.6% 30%,91% 32.4%,90.6% 68.6%,49% 68.7%,48.4% 67%)}
+#basketSlide{position:absolute;inset:0;transform-origin:50% 60%;background:url('projects/compare_unit_prices_not_package_sizes/work/basket.png') center/1080px 1920px}
+#basketSlide:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0003,transparent 40%)}
+#callout{position:absolute;left:70px;right:70px;top:1230px;text-align:center;font:800 54px Arial;text-shadow:0 3px 10px #000;line-height:1.1}
+#packHighlight{position:absolute;top:915px;left:337px;width:410px;height:190px;border:5px solid #f6e1a6;outline:2px solid #2b2725a9;border-radius:20px;opacity:0;transform:rotate(-8deg)}
+</style></head><body>
+<div class="scene" id="hook"><div class="rig" id="hookRig"><img class="photo" src="projects/compare_unit_prices_not_package_sizes/work/clean-plate.png"><div id="bars"></div><div class="box" id="leftBox"></div><div class="box" id="rightBox"></div></div><div id="labels"><span id="l"></span><span id="r"></span></div></div>
+<div class="scene" id="shelf"><div class="rig" id="shelfRig"><img class="photo" src="projects/compare_unit_prices_not_package_sizes/work/shelf.png"><div id="sleft" class="shelfTag"></div><div id="sright" class="shelfTag"></div><div id="sizeL" class="size">300 g</div><div id="sizeR" class="size">500 g</div></div></div>
+<div class="scene" id="count"><div class="rig" id="countRig"><img class="photo" src="projects/compare_unit_prices_not_package_sizes/work/clean-plate.png"><div id="countBars"></div><div id="boxCrop"></div></div><div id="countTitle"></div></div>
+<div class="scene" id="scale"><div class="rig" id="scaleRig"><img class="photo" src="projects/compare_unit_prices_not_package_sizes/work/scales.png"><img id="lbar" src="projects/compare_unit_prices_not_package_sizes/work/soap-single.png"><img id="rbar" src="projects/compare_unit_prices_not_package_sizes/work/soap-single.png"><div class="digit" id="lgram"></div><div class="digit" id="rgram"></div></div><div class="cost" id="lprice"></div><div class="cost" id="rprice"></div></div>
+<div class="scene" id="calculator"><div class="rig" id="calcRig"><img class="photo" src="projects/compare_unit_prices_not_package_sizes/work/calculator.png"><div id="calcDisplay"></div><div id="calcKeys"></div></div><div id="callout"></div></div>
+<div class="scene" id="basket"><div id="basketSlide"></div><div id="packHighlight"></div></div>
+<div id="title"></div><div id="tag"></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],cl=x=>Math.max(0,Math.min(1,x)),e=x=>{x=cl(x);return x*x*(3-2*x)};
+const src='projects/compare_unit_prices_not_package_sizes/work/soap-single.png',bars=[],cb=[];
+for(let side=0;side<2;side++)for(let i=0;i<(side?5:3);i++){let img=new Image();img.className='bar'+(side?' r':'');img.src=src;img.style.top=(1035-i*106)+'px';$('#bars').append(img);bars.push({img,side,i})}
+for(let i=0;i<5;i++){let img=new Image();img.className='countbar';img.src=src;img.style.top=(980-i*118)+'px';$('#countBars').append(img);cb.push(img)}
+for(let s of ['7','8','9','÷','×','4','5','6','−','+','1','2','3','.','=','0','00','C','%','']){let x=document.createElement('span');x.textContent=s;$('#calcKeys').append(x)}
+gm.wait(Promise.all([...document.images].map(i=>i.decode()).concat(['carton-pair.png','basket.png'].map(n=>new Promise((r,j)=>{let i=new Image();i.onload=r;i.onerror=j;i.src='projects/compare_unit_prices_not_package_sizes/work/'+n})))));
+const cuts=[0,1.9,3.4,5.0,6.65,8.55,10.45,11.95,13.55,15.35,17.2,19.6,21.1,22.6,24.2,25.933333333333];
+function label(title,tag='',dark=false){$('#title').style.background='transparent';$('#title').style.padding='0';$('#tag').style.background='transparent';$('#title').textContent=title;$('#tag').textContent=tag;$('#title').classList.toggle('dark',dark);$('#tag').classList.toggle('dark',dark);$('#title').style.fontSize='78px';$('#title').style.top='94px';$('#tag').style.top=Math.ceil($('#title').getBoundingClientRect().bottom+18)+'px';$('#tag').style.width='max-content';$('#tag').style.maxWidth='940px';$('#tag').style.left='50%';$('#tag').style.right='auto';$('#tag').style.transform='translateX(-50%)';}
+function show(id){$(id).style.visibility='visible'}
+function hook(t){show('#hook');let p=e(t/.8);$('#leftBox').style.transform='translateX('+(-650*p)+'px) rotate('+(-6*p)+'deg)';$('#rightBox').style.transform='translateX('+(650*p)+'px) rotate('+(6*p)+'deg)';$('#leftBox').style.opacity=$('#rightBox').style.opacity=1-e((t-.55)/.25);bars.forEach(({img,i})=>{img.style.opacity=e((t-.15-i*.04)/.25);img.style.transform='translateY('+(-18*(1-e((t-.14-i*.04)/.42)))+'px)'});$('#hookRig').style.transform='scale('+(1+.09*t/1.9)+') translateY('+(-40*t/1.9)+'px)';$('#l').innerHTML=t<.78?'300 g<br><small>$3 total</small>':'$1.00<br><small>per 100 g</small>';$('#r').innerHTML=t<.78?'500 g<br><small>$5.50 total</small>':'$1.10<br><small>per 100 g</small>';$('#labels').style.top=t<.55?'990px':'1190px';$('#labels').style.visibility=t>.24&&t<.55?'hidden':'visible';all('#labels span').forEach(x=>x.style.textShadow=t<.55?'none':'0 3px 8px #000');all('#labels small').forEach(x=>x.style.color=t<.55?'#394945':'#e0f3ed');$('#l').style.color=t<.55?'#253633':t<.78?'white':'#9ce3ba';$('#r').style.color=t<.55?'#253633':t<.78?'white':'#ffc27b';label('BIGGER CAN COST MORE','ILLUSTRATIVE PRICES');$('#title').style.fontSize='95px';$('#title').style.top='120px';$('#tag').style.top='350px'}
+function shelf(q,mode){show('#shelf');let flip=e(q*1.1);let unit=mode==='unit'||mode==='flip'&&flip>=.5;for(let [id,base,rate] of [['#sleft','$3.00','$1.00'],['#sright','$5.50','$1.10']]){let el=$(id);el.innerHTML=(unit?rate:base)+'<small>'+(unit?'PER 100 g':'TOTAL')+'</small>';el.style.transform=mode==='flip'?'rotateX('+(flip<.5?180*flip:180*(flip-1))+'deg)':'translateY('+(-19*(1-e(q)))+'px)';el.style.borderColor=unit?(id==='#sleft'?'#098079':'#ce8851'):'#e5d9c1'}$('#shelfRig').style.transform='scale('+(1+.20*q)+') translate3d('+(mode==='same'?-43*q:50*q)+'px,'+(-40*q)+'px,0)';}
+function count(q,n,mode){show('#count');$('#boxCrop').className=n===3?'small':'large';let bx=n===3?220:-220;$('#boxCrop').style.transform='translateX('+(bx+(n===3?-1250:1250)*e(q/.85))+'px)';$('#boxCrop').style.opacity=mode==='bars'?0:1;cb.forEach((x,i)=>{x.style.opacity=i<n?1:0;let k=e((q-i*.075)/.70);x.style.transform='translate3d('+((i===0?0:(i%2?650:-650))*(1-k))+'px,'+(-55*(1-k))+'px,0)'});$('#countRig').style.transform='scale('+(1+.12*q)+') translateY('+(-35*q)+'px)';$('#countTitle').style.visibility=mode==='carton'&&q<.58?'hidden':'visible';$('#countTitle').textContent=n===3?'300 g · $3.00':'500 g · $5.50'}
+function scale(q,mode){show('#scale');let p=e(q/.97),r=e((q-.02)/.98);$('#lbar').style.transform='translateY('+(-380*(1-p))+'px)';$('#rbar').style.transform='translateY('+(-380*(1-r))+'px)';$('#lbar').style.opacity=.3+.7*p;$('#rbar').style.opacity=.3+.7*r;$('#lgram').textContent=p>.92?'100 g':'0 g';$('#rgram').textContent=r>.92?'100 g':'0 g';$('#lprice').style.transform=$('#rprice').style.transform='none';$('#lprice').innerHTML=mode==='rate'&&p>.92?'$1.00<small><br>per 100 g</small>':'';$('#rprice').innerHTML=mode==='rate'&&r>.92?'$1.10<small><br>per 100 g</small>':'';$('#lprice').style.color='#9ce3ba';$('#rprice').style.color='#ffc27b';$('#scaleRig').style.transform='scale('+(1+.10*q)+') translateY('+(-40*q)+'px)'}
+function calc(q,n,m){show('#calculator');$('#calcDisplay').style.visibility='visible';$('#calcKeys').style.visibility='visible';$('#callout').style.visibility='visible';let steps=n===3?['3.00','÷ 3','1.00']:['5.50','÷ 5','1.10'];let v=Math.min(2,Math.floor(q*3.2));$('#calcDisplay').textContent=m==='total'?steps[0]:steps[v];all('#calcKeys span').forEach((el,i)=>{el.style.opacity=.8;el.style.background=i===(v===2?14:v===1?3:12)?'#ffffff40':'transparent'});$('#calcRig').style.transform='scale('+(m==='total'?1.02+.15*q:1.15+.25*q)+') translate3d('+(n===3?60*q:-45*q)+'px,'+(-70*q)+'px,0)';$('#callout').textContent=m==='total'?n===3?'$3.00 total':'$5.50 total':n===3?'$1.00 / 100 g':'$1.10 / 100 g'}
+function basket(q){show('#basket');$('#basketSlide').style.transform='scale('+(1+.18*q)+') translate3d('+(-40*q)+'px,'+(-38*q)+'px,0)';$('#packHighlight').style.opacity=0;}
+
+function macro(q){ show('#calculator');$('#calcDisplay').style.visibility='hidden';$('#calcKeys').style.visibility='hidden';$('#callout').style.visibility='hidden';$('#calcRig').style.transform='scale('+(1.45+.18*q)+') translate3d('+(-285-75*q)+'px,'+(-28*q)+'px,0)'; }
+function shelfFocus(q,side){
+ shelf(q,'same');
+ let x=side===3?230:-220;
+ $('#shelfRig').style.transform='scale('+(1.26+.23*q)+') translate3d('+(x+(side===3?-45:45)*q)+'px,'+(-75*q)+'px,0)';
+ let id=side===3?'#sleft':'#sright';$(id).style.transform='translateY('+(-48*(1-e(q)))+'px)';$(id).style.border='5px solid #e1ad54';
+}
+function compareRate(q){
+ scale(q,'rate');
+ $('#lbar').style.transform='translateY('+(-65*(1-q))+'px) translateX('+(-12*(1-q))+'px)';
+ $('#rbar').style.transform='translateY('+(-85*(1-q))+'px) translateX('+(12*(1-q))+'px)';
+ $('#lbar').style.opacity=$('#rbar').style.opacity=1;
+ $('#lgram').textContent=$('#rgram').textContent='100 g';
+ $('#lprice').innerHTML='$1.00<small><br>per 100 g</small>';
+ $('#rprice').innerHTML='$1.10<small><br>per 100 g</small>';
+ $('#lprice').style.transform='scale('+(1+.14*q)+')';$('#rprice').style.transform='scale('+(1-.05*q)+')';
+}
+const modes=[
+(q,t)=>hook(t),
+(q)=>{shelf(q,'same');label('SAME TYPE OF SOAP','ILLUSTRATIVE PRICES')},
+(q)=>{macro(q);label('SAME TYPE OF SOAP','EXAMPLE PRODUCTS')},
+(q)=>{count(q,3,'carton');label('300 GRAMS','SMALL PACK')},
+(q)=>{shelfFocus(q,3);label('THREE DOLLARS','SMALL PACK TOTAL')},
+(q)=>{count(q,5,'carton');label('500 GRAMS','LARGE PACK')},
+(q)=>{shelfFocus(q,5);label('FIVE HUNDRED GRAMS','LARGE PACK')},
+(q)=>{shelfFocus(q,5);label('FIVE DOLLARS FIFTY','LARGE PACK TOTAL')},
+(q)=>{scale(q,'equal');label('COMPARE EQUAL AMOUNTS','100 g ON EACH SCALE')},
+(q)=>{calc(q,3,'unit');label('SMALL PACK','TOTAL PRICE DIVIDED BY 3')},
+(q)=>{calc(q,5,'unit');label('LARGE PACK','TOTAL PRICE DIVIDED BY 5')},
+(q)=>{compareRate(q);label('THE SMALL PACK COSTS LESS','SAME 100 g UNIT')},
+(q)=>{shelf(q,'flip');label('IGNORE THE PACKAGE SIZE','COMPARE UNIT PRICES')},
+(q)=>{scale(q,'rate');label('CHECK THE WEIGHT UNIT','BOTH PRICES PER 100 g')},
+(q)=>{basket(q);label('CHOOSE ONLY WHAT YOU NEED','CHECK BEFORE BUYING');$('#title').style.background='#263a35d9';$('#title').style.borderRadius='12px';$('#title').style.padding='8px';$('#tag').style.background='#263a35d9'}
+];
+gm.onFrame(t=>{all('.scene').forEach(x=>x.style.visibility='hidden');let i=cuts.findIndex((c,j)=>j>0&&t<c)-1;if(i<0)i=modes.length-1;let q=cl((t-cuts[i])/(cuts[i+1]-cuts[i]));modes[i](q,t);if($('#shelf').style.visibility==='visible'){ $('#title').style.background='#193730e6';$('#title').style.borderRadius='10px';$('#tag').style.background='#193730e6';}});
+</script></body></html>

@@ -1,0 +1,15 @@
+Chromium 141.0.7390.0
+givemotion: 1080x1920 30fps 2.00s (60 frames) → evidence/oven-proof-A.mp4 [mp4, 2 workers, beginframe]
+    2%  1/60 frames  0.7 fps  eta 79s
+   10%  6/60 frames  2.5 fps  eta 22s
+   17%  10/60 frames  2.9 fps  eta 17s
+   30%  18/60 frames  3.9 fps  eta 11s
+   42%  25/60 frames  4.4 fps  eta 8s
+   52%  31/60 frames  4.6 fps  eta 6s
+   67%  40/60 frames  5.2 fps  eta 4s
+   85%  51/60 frames  5.6 fps  eta 2s
+   90%  54/60 frames  5.2 fps  eta 1s
+   93%  56/60 frames  4.8 fps  eta 1s
+   98%  59/60 frames  4.5 fps  eta 0s
+  100%  60/60 frames  4.5 fps  eta 0s
+done in 23.2s (2.6 fps, 0 static frames reused) → evidence/oven-proof-A.mp4

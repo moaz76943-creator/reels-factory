@@ -1,0 +1,34 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="3"><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden;background:#cfbda6}canvas{display:block}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js","three/addons/":"./tools/three/package/examples/jsm/"}}</script></head><body><canvas id="stage"></canvas><script type="module">
+import * as T from "three";import {RGBELoader} from "three/addons/loaders/RGBELoader.js";
+const scene=new T.Scene();scene.background=new T.Color(0xcfbda6);scene.fog=new T.Fog(0xcfbda6,12,40);
+const r=new T.WebGLRenderer({canvas:document.querySelector("#stage"),antialias:false});r.setSize(1080,1920,false);r.setPixelRatio(1);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.85;
+const camera=new T.PerspectiveCamera(38,1080/1920,.1,60);
+const floor=new T.Mesh(new T.PlaneGeometry(150,150),new T.MeshStandardMaterial({color:0xc8aa87,roughness:.92}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+scene.add(new T.HemisphereLight(0xffead2,0x7d6a59,.65));const key=new T.DirectionalLight(0xfff1dd,1.4);key.position.set(-2,4,4);scene.add(key);
+const pmrem=new T.PMREMGenerator(r),clamp=x=>Math.max(0,Math.min(1,x)),s=x=>{x=clamp(x);return x*x*(3-2*x)};
+gm.wait(Promise.all([new RGBELoader().loadAsync('assets/studio_small_09/studio_small_09_1k.hdr'),new T.TextureLoader().loadAsync('projects/foil_two_sides/work/texture.png')]).then(([hdr,tex])=>{
+ scene.environment=pmrem.fromEquirectangular(hdr).texture;scene.environmentIntensity=1.5;hdr.dispose();pmrem.dispose();tex.colorSpace=T.SRGBColorSpace;
+ const bright=new T.MeshStandardMaterial({color:0xe6e5e2,metalness:.95,roughness:.13,side:T.DoubleSide,map:tex});
+ const matte=new T.MeshStandardMaterial({color:0xbabbb8,metalness:.83,roughness:.58,side:T.DoubleSide,map:tex});
+ const lower=new T.Mesh(new T.PlaneGeometry(3.0,2.4,48,36),matte);scene.add(lower);
+ const upperGeom=new T.PlaneGeometry(3.0,2.4,48,36);
+ const front=bright.clone(),back=matte.clone();front.side=T.FrontSide;back.side=T.BackSide;
+ const upper=new T.Group();upper.add(new T.Mesh(upperGeom,front),new T.Mesh(upperGeom,back));scene.add(upper);
+ function baseSheet(g,y,peel){
+  let a=g.attributes.position;const u=g.attributes.uv;
+  for(let i=0;i<a.count;i++){
+   const x=(u.getX(i)-.5)*3,z=(u.getY(i)-.5)*2.4;
+   const theta=clamp((x+1.5)/3)*peel;
+   // Smooth continuous flexible sheet, curl visible; separate outer vs inner surfaces.
+   const radius=peel<.001?10000:3/peel;
+   const xx=-1.5+radius*Math.sin(theta),yy=y+radius*(1-Math.cos(theta));
+   const wr=.018*Math.sin(14*x+3*z)*Math.sin(z*10)+.013*Math.sin(27*x+z*4);
+   a.setXYZ(i,peel<.001?x:xx,yy+wr,z);
+  }a.needsUpdate=true;g.computeVertexNormals();
+ }
+ gm.onFrame(t=>{const p=s((t-.12)/1.5);baseSheet(lower.geometry,.065,0);baseSheet(upperGeom,.090,2.7*p);
+  camera.position.set(1.7-1.0*p,3.4-.6*p,7.6-.4*p);camera.lookAt(0,.8,0);r.render(scene,camera);
+ });
+}));
+gm.log("Photo texture on flexible foil, bright outer and dull inner surfaces, qualitative.");
+</script></body></html>

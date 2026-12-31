@@ -1,0 +1,181 @@
+{
+  "topic_id": "kettle_right_amount",
+  "category": "money_energy",
+  "viewer_problem": "Heating extra water every time uses unnecessary energy.",
+  "viewer_action": "Fill a kettle only for the amount required while always respecting its minimum and maximum fill marks and manual.",
+  "benefit": "Less water to heat can reduce the energy and time needed for that use.",
+  "caveat": "Do not heat empty, below minimum, above maximum, open lid while hot, or show unsafe handling. Use illustrative water levels, no fixed savings or fabricated measured times.",
+  "sources": [
+    {
+      "url": "https://energysavingtrust.org.uk/top-five-tips-save-energy-kitchen/",
+      "supports": "Heating unnecessary water uses more time and energy; fill kettle only as needed."
+    },
+    {
+      "url": "https://energysavingtrust.org.uk/campaign/energysaversweek/",
+      "supports": "Measure out the amount needed without overfilling."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "regular practical household or device issue"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "simple no purchase action with clear safety limits"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "concrete conditional resource or security benefit"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "official energy advice body or primary agency guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Stop heating water you never use.",
+      "visual_event": "Two matching closed kettle models with visibly different safe water volumes; heating animation begins together.",
+      "surprise": "Extra water means extra heating.",
+      "event_start_s": 0,
+      "event_visible_s": 1.25
+    },
+    {
+      "id": "B",
+      "line": "One cup? Why heat a litre?",
+      "visual_event": "One cup sits beside overly-full transparent kettle and a correctly filled model.",
+      "surprise": "A large excess of hot water is not needed.",
+      "event_start_s": 0,
+      "event_visible_s": 1.25
+    },
+    {
+      "id": "C",
+      "line": "Your kettle can waste energy.",
+      "visual_event": "Unused warm water remains in a closed model after only one serving is represented.",
+      "surprise": "Energy used on water not needed.",
+      "event_start_s": 0,
+      "event_visible_s": 1.25
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis only, test 3 distinct actual voiced openings, strict local gate.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.1,
+  "english_script": "Stop heating water you never use. More water takes more energy to warm to the same temperature. So match the amount in your kettle to what you need. Check its minimum and maximum fill marks, and follow the manufacturer's instructions. Never run it empty or below the minimum. For a single cup, heat only a safe amount. The exact savings depend on your kettle and habits.",
+  "arabic_translation": "توقف عن تسخين ماء لن تستخدمه. تسخين كمية أكبر من الماء إلى درجة الحرارة نفسها يحتاج إلى طاقة أكبر. لذلك اجعل كمية الماء في الغلاية مناسبة لحاجتك. تحقق من علامتي الحد الأدنى والأقصى للتعبئة، واتبع تعليمات الشركة المصنعة. لا تشغّل الغلاية فارغة أو تحت الحد الأدنى. لكوب واحد، سخّن كمية آمنة فقط. يعتمد مقدار التوفير على غلايتك وعاداتك.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "kettle_right_amount_1",
+      "source_id": "closed kettle comparison",
+      "visual_state": "two identical safe levels",
+      "observable_event": "larger water thermal volume lights as both start",
+      "event_type": "comparison",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "kettle_right_amount_2",
+      "source_id": "macro water surface",
+      "visual_state": "different optical water levels",
+      "observable_event": "level rises behind transparent sealed indicator",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.3,
+      "composition_id": "kettle_right_amount_3",
+      "source_id": "thermal mass",
+      "visual_state": "enclosed kettle water illustration",
+      "observable_event": "same temperature target reached at differing times, illustrative",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 7.3,
+      "end_s": 10,
+      "composition_id": "kettle_right_amount_4",
+      "source_id": "cup serving",
+      "visual_state": "empty mug on counter",
+      "observable_event": "safe measured amount represented next to mug",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 10,
+      "end_s": 12.7,
+      "composition_id": "kettle_right_amount_5",
+      "source_id": "kettle body",
+      "visual_state": "physical minimum maximum zone marks, no numbers",
+      "observable_event": "fill level remains between two actual safe marks, no simulated universal volume",
+      "event_type": "material_detail",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 12.7,
+      "end_s": 15.4,
+      "composition_id": "kettle_right_amount_6",
+      "source_id": "manual",
+      "visual_state": "closed kettle and booklet",
+      "observable_event": "booklet cover opens to represent instructions",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 15.4,
+      "end_s": 18.1,
+      "composition_id": "kettle_right_amount_7",
+      "source_id": "empty warning",
+      "visual_state": "empty unplugged kettle shown unpowered",
+      "observable_event": "power remains dark, no heating empty",
+      "event_type": "comparison",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 18.1,
+      "end_s": 20.9,
+      "composition_id": "kettle_right_amount_8",
+      "source_id": "safe portion",
+      "visual_state": "glass kettle within allowed level",
+      "observable_event": "lid shuts before heat indicator activates",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 20.9,
+      "end_s": 23.7,
+      "composition_id": "kettle_right_amount_9",
+      "source_id": "energy condition",
+      "visual_state": "two closed volumes on counter",
+      "observable_event": "extra thermal volume fades from illustrative comparison",
+      "event_type": "result",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27.1,
+      "composition_id": "kettle_right_amount_10",
+      "source_id": "payoff",
+      "visual_state": "single mug and correctly filled kettle",
+      "observable_event": "kettle heating stops, no hot pouring or timing promise",
+      "event_type": "result",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    }
+  ],
+  "asset_plan": "Original photoreal closed kettle/empty cup and mild illustrative heated water under closed lid; no people, hands, steam reaching skin, sharp tools, food/organisms, text. Levels physically checked; no actual electricity or boil timer numbers.",
+  "audio_plan": {
+    "voice": "Kokoro-82M am_michael, verified local native path",
+    "foley": "CC0 physical contact only at visibly synchronized events; no music",
+    "music": "0%",
+    "rights": "source asset SHA and CC0 provenance required"
+  },
+  "output": "9:16 1080x1920 30fps, 94px transparent word-sync captions, mobile <4.85MB",
+  "status": "PLAN_ONLY_ASSETS_REQUIRED",
+  "dedup_scope": "Distinct from Dot local project topics; shared published registry unavailable, no global uniqueness claim",
+  "visual_constraints": "No humans, faces, hands, animals, living elements, unsafe objects, baked text, flat diagrams, arrows, logos, or protected media."
+}

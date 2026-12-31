@@ -1,0 +1,12 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#151921}#top,#bottom{position:absolute;left:0;width:100%;height:960px;overflow:hidden;background:#282c30}
+#top{top:0}#bottom{top:960px}img{position:absolute;inset:-120px 0 auto;width:1080px;height:1210px;object-fit:cover;object-position:center 41%}
+#bucket{position:absolute;inset:950px 0 auto;height:20px;background:#b4ab9c;border-radius:4px}
+#tag{position:absolute;right:85px;top:90px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #111}</style></head><body>
+<div id="top"><img id="half" src="./projects/dishwasher_full_load/work/half-load.png"></div><div id="bottom"><img id="full" src="./projects/dishwasher_full_load/work/full-load.png"></div><div id="bucket"></div><div id="tag">ILLUSTRATION</div>
+<script>
+const topBox=document.querySelector('#top'),bottom=document.querySelector('#bottom'),half=document.querySelector('#half'),full=document.querySelector('#full'),line=document.querySelector('#bucket');gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{const p=c(t/2.65),q=e((t-.12)/.7);topBox.style.transform='translateY('+(-135*q)+'px)';bottom.style.transform='translateY('+(-135*q)+'px)';line.style.transform='translateY('+(-135*q)+'px)';bottom.style.height=(960+135*q)+'px';half.style.transform='scale('+(1+.08*p)+')';full.style.transform='scale('+(1+.14*p)+')';});
+</script></body></html>

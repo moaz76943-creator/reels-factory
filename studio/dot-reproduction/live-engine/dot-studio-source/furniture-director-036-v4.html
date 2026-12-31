@@ -1,0 +1,62 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="25.3666666667" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#2e2620;font-family:Arial}
+.scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}.rig{position:absolute;inset:0;transform-origin:50% 48%}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#title{position:absolute;top:77px;left:60px;right:60px;text-align:center;font:800 74px Arial;line-height:1.05;color:#30271f;text-shadow:0 1px 3px #fff4}
+#tag{position:absolute;top:235px;left:70px;right:70px;text-align:center;font:700 39px Arial;color:#534235;line-height:1.1}
+#title.light,#tag.light{color:white;text-shadow:0 3px 7px #100d0b,0 0 4px #100d0b}
+#smallNote{position:absolute;top:1150px;left:70px;right:70px;text-align:center;font:800 51px Arial;color:white;text-shadow:0 3px 8px #000}
+#box{position:absolute;inset:0;background:url('projects/measure_delivery_route_before_ordering_furniture/work/carton-door.png') center/1080px 1920px no-repeat;clip-path:polygon(1.6% 21.8%,4.8% 20.6%,54.3% 20.6%,55% 22%,55% 79.6%,2.5% 79.9%);filter:drop-shadow(0px 13px 6px #0006);transform-origin:28% 80%}
+#tapeRig{transform-origin:55% 38%}
+.measure{position:absolute;transform-origin:0 50%;height:42px;display:none;filter:drop-shadow(1px 6px 4px #0008)}.strip{position:absolute;left:0;top:9px;height:24px;width:100%;transform-origin:left center;border-radius:4px;background:repeating-linear-gradient(90deg,#a87913 0px,#a87913 2px,#f6d14c 3px,#f6d14c 24px);border-top:2px solid #ffe89a;border-bottom:3px solid #ca971f;}
+.cap{position:absolute;right:-8px;top:3px;width:20px;height:37px;background:linear-gradient(135deg,#f1eee6,#676259);border-radius:5px;box-shadow:0 3px 4px #0008}
+.case{position:absolute;left:-64px;top:-27px;width:80px;height:84px;border-radius:23px;background:linear-gradient(135deg,#ffe77b,#eab526 55%,#ac7913);border:3px solid #b78415;box-shadow:0 7px 10px #0006;}
+#packageW{left:27px;top:840px;width:559px}#packageW .case{left:-8px}#doorW{left:674px;top:947px;width:318px}#doorH{left:965px;top:345px;width:1100px;transform:rotate(90deg)}
+#hallW{left:649px;top:1045px;width:342px}#stairW{left:605px;top:1050px;width:390px;transform:rotate(-4deg)}
+#elevW{left:169px;top:1035px;width:726px}#elevDepth{left:565px;top:1515px;width:238px;transform:rotate(-101deg) skewX(-7deg)}
+#compare{position:absolute;inset:0;visibility:hidden;background:#2e2924}.card{position:absolute;top:345px;width:510px;height:906px;overflow:hidden;border-radius:15px;border:5px solid #5e5146;background:#201c18}.card img{width:100%;height:100%;object-fit:cover}.card.left{left:10px}.card.right{right:10px}
+#compareName{position:absolute;top:1258px;left:20px;right:20px;display:flex;justify-content:space-around;color:white;font:800 42px Arial;text-shadow:0 3px 6px #000}
+#phoneScreen{position:absolute;left:120px;top:375px;width:285px;height:540px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#263638;font:800 38px Arial;gap:23px}
+#phoneScreen span{display:block;padding:10px 4px;opacity:0;line-height:1.15}
+#phoneScreen small{font:600 24px Arial}
+</style></head><body>
+<div class="scene" id="door"><div class="rig" id="doorRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/door-clean.png"><div id="box"></div><div class="measure" id="packageW"><div class="strip"></div><div class="cap"></div><div class="case"></div></div><div class="measure" id="doorW"><div class="strip"></div><div class="cap"></div><div class="case"></div></div><div class="measure" id="doorH"><div class="strip"></div><div class="cap"></div><div class="case"></div></div></div></div>
+<div class="scene" id="sofa"><div class="rig" id="sofaRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/sofa-door.png"></div></div>
+<div class="scene" id="tape"><div class="rig" id="tapeRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/tape-carton.png"></div></div>
+<div class="scene" id="hall"><div class="rig" id="hallRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/corner.png"><div class="measure" id="hallW"><div class="strip"></div><div class="cap"></div><div class="case"></div></div></div></div>
+<div class="scene" id="stairs"><div class="rig" id="stairsRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/stairs.png"><div class="measure" id="stairW"><div class="strip"></div><div class="cap"></div><div class="case"></div></div></div></div>
+<div class="scene" id="elev"><div class="rig" id="elevRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/elevator.png"><div class="measure" id="elevW"><div class="strip"></div><div class="cap"></div><div class="case"></div></div><div class="measure" id="elevDepth"><div class="strip"></div><div class="cap"></div><div class="case"></div></div></div></div>
+<div class="scene" id="phone"><div class="rig" id="phoneRig"><img class="photo" src="projects/measure_delivery_route_before_ordering_furniture/work/phone-carton.png"><div id="phoneScreen"><small>BEFORE ORDERING</small><span>PACKAGE SIZE</span><span>DELIVERY ROUTE</span><span>ASK THE STORE</span></div></div></div>
+<div id="compare"><div class="card left"><img id="cmpLeft" src="projects/measure_delivery_route_before_ordering_furniture/work/carton-door.png"></div><div class="card right"><img id="cmpRight" src="projects/measure_delivery_route_before_ordering_furniture/work/door-clean.png"></div><div id="compareName"><span>PACKAGE</span><span>ENTRANCE</span></div></div>
+<div id="title"></div><div id="tag"></div><div id="smallNote"></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],cl=x=>Math.max(0,Math.min(1,x)),e=x=>{x=cl(x);return x*x*(3-2*x)};
+gm.wait(Promise.all([...document.images].map(i=>i.decode()).concat([new Promise((r,j)=>{let i=new Image();i.onload=r;i.onerror=j;i.src='projects/measure_delivery_route_before_ordering_furniture/work/carton-door.png'})])));
+function label(main,tag='',light=false,note=''){$('#title').textContent=main;$('#tag').textContent=tag;$('#tag').style.top=main.length<25?'200px':'253px';$('#tag').style.background=light?'transparent':'#f5e9dbd9';$('#tag').style.borderRadius='10px';$('#tag').style.padding='6px 12px';$('#tag').style.width='max-content';$('#tag').style.maxWidth='940px';$('#tag').style.left='50%';$('#tag').style.right='auto';$('#tag').style.transform='translateX(-50%)';$('#title').classList.toggle('light',light);$('#tag').classList.toggle('light',light);$('#smallNote').textContent=note;}
+function show(id){$(id).style.visibility='visible'}
+function moveRig(id,p,scale=.10,x=0,y=0){$(id).style.transform='scale('+(1+scale*p)+') translate3d('+(x*p)+'px,'+(y*p)+'px,0)'}
+function tape(id,p){let m=$(id);m.style.display='block';m.querySelector('.strip').style.transform='scaleX('+Math.max(.06,p)+')';let cap=m.querySelector('.cap');cap.style.left=(100*p)+'%';cap.style.right='auto';}
+function door(q,mode){show('#door');$('#box').style.visibility=mode==='move'||mode==='return'||mode==='package'?'visible':'hidden';let x=mode==='move'?420*e(q/.86):mode==='return'?435*(1-e(q)):0;$('#box').style.transform='translateX('+x+'px)';if(mode==='package')moveRig('#doorRig',q,.19,30,-30);else moveRig('#doorRig',q,mode==='move'?.10:.09,-15,-10);if(mode==='package')tape('#packageW',cl(q*1.02));if(mode==='width')tape('#doorW',cl(q*1.05));if(mode==='height')tape('#doorH',cl(q*1.05));}
+function compare(q){show('#compare');$('.card.left').style.transform='translateY('+(-100+155*q)+'px) scale('+(0.91+.12*q)+')';$('.card.right').style.transform='translateY('+(100-155*q)+'px) scale('+(0.91+.10*q)+')';}
+function phone(q,mode){show('#phone');moveRig('#phoneRig',q,.21,60,-30);all('#phoneScreen span').forEach((x,i)=>{let v=e((q-i*.28)/.40);x.style.opacity=mode===2?1:v;x.style.transform='translateY('+(31*(1-v))+'px)';});}
+const cuts=[0, 1.23, 1.92, 3.24, 4.98, 6.42, 8.22, 9.52, 10.45, 11.75, 13.32, 14.42, 15.58, 16.51, 18.7, 20.46, 23.75, 25.3666666667];
+const modes=[
+(q)=>{door(q,'move');label('MEASURE THE DOORWAY FIRST','ILLUSTRATIVE COMPARISON',false,q>.55?'TOO WIDE':'')},
+(q)=>{show('#tape');moveRig('#tapeRig',q,.08);label('MEASURE THE DOORWAY FIRST','CHECK THE PACKAGE AND OPENING',true)},
+(q)=>{show('#sofa');moveRig('#sofaRig',q,.12,-30);label('FITS THE ROOM?','NOT NECESSARILY THE ENTRANCE',true)},
+(q)=>{door(q,'return');label('CAN IT GET INSIDE?','CHECK THE CLEAR OPENING')},
+(q)=>{show('#tape');moveRig('#tapeRig',q,.14,-35);label('CHECK PACKAGE DIMENSIONS','BEFORE ORDERING',true)},
+(q)=>{door(q,'package');label('PACKAGE DIMENSIONS','VERIFY ACTUAL WIDTH AND HEIGHT')},
+(q)=>{door(q,'width');label('MEASURE CLEAR WIDTH','BETWEEN OBSTRUCTIONS')},
+(q)=>{door(q,'height');label('MEASURE CLEAR HEIGHT','ENTIRE OPENING')},
+(q)=>{show('#hall');moveRig('#hallRig',q,.10,-60);tape('#hallW',e(q));label('CHECK THE HALLWAY','NARROW PASSAGES',true)},
+(q)=>{show('#hall');moveRig('#hallRig',q,.18,-65,-30);label('TIGHT CORNERS','CHECK TURNING SPACE',true)},
+(q)=>{show('#stairs');moveRig('#stairsRig',q,.095,-30,-10);tape('#stairW',e(q));label('STAIRS AND LANDINGS','CHECK ALL OBSTRUCTIONS')},
+(q)=>{show('#elev');moveRig('#elevRig',q,.09);tape('#elevW',e(q));label('ELEVATOR DOOR','MEASURE CLEAR WIDTH',true)},
+(q)=>{show('#elev');moveRig('#elevRig',q,.16,0,-60);tape('#elevDepth',q);label('ELEVATOR INTERIOR','CHECK CABIN SPACE',true)},
+(q)=>{compare(q);label('COMPARE THE FULL ROUTE','ILLUSTRATIVE COMPARISON',true)},
+(q)=>{door(q,'package');label('CHECK THE PACKAGE','AGAINST EVERY CLEAR OPENING')},
+(q)=>{phone(q,0);label('IF UNSURE, ASK','BEFORE PLACING YOUR ORDER',true)},
+(q)=>{show('#sofa');moveRig('#sofaRig',q,.09,-10);label('CHECK BEFORE YOU BUY','ASK THE DELIVERY TEAM',true)}
+];
+gm.onFrame(t=>{all('.scene').forEach(s=>s.style.visibility='hidden');$('#compare').style.visibility='hidden';all('.measure').forEach(m=>m.style.display='none');let i=cuts.findIndex((v,i)=>i>0&&t<v)-1;if(i<0)i=modes.length-1;let q=cl((t-cuts[i])/(cuts[i+1]-cuts[i]));modes[i](q);});
+</script></body></html>

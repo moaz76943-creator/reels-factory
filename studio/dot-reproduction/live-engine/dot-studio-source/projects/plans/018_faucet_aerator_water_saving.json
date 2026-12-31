@@ -1,0 +1,181 @@
+{
+  "topic_id": "bathroom_faucet_aerator",
+  "category": "home_maintenance",
+  "viewer_problem": "Unnecessarily high bathroom faucet flow for repeated washing",
+  "viewer_action": "When replacing a bathroom faucet or aerator, look for a compatible certified water-efficient model; compare flow ratings and intended use.",
+  "benefit": "Can lower water use for time-based bathroom tasks without claiming savings for fixed-volume filling.",
+  "caveat": "Rated flow varies by pressure and product. Not all faucets accept the same aerator, savings vary with use. No claims about drinking water, health, or exact local bills.",
+  "sources": [
+    {
+      "url": "https://www.epa.gov/watersense/bathroom-faucets",
+      "supports": "WaterSense labeled bathroom faucets and aerators reduce water use while meeting performance criteria."
+    },
+    {
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017K3D.TXT",
+      "supports": "Aerator introduces air; efficiency depends on pressure and fixed-volume use."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Frequently used household faucet"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "Check compatible rating when replacement is needed"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Potential recurring water savings without larger appliance purchase"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "EPA official program and technical documentation"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "This tiny part can save water every day.",
+      "visual_event": "Two full-scale faucet end models fill identical clear tubes at visibly different rates",
+      "surprise": "The tiny hidden insert controls flow",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "B",
+      "line": "More flow does not always mean better washing.",
+      "visual_event": "Two streams side-by-side, lower-rate aerated stream remains broad",
+      "surprise": "Apparent stream volume and actual water rate differ",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "C",
+      "line": "Look inside the tip of your bathroom tap.",
+      "visual_event": "Chrome spout opens in a volumetric cutaway revealing a small aerator",
+      "surprise": "Small internal geometry changes the stream",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "D",
+      "line": "Same time. Less water.",
+      "visual_event": "Two grounded chrome faucets flow simultaneously from frame 0 with visibly unequal fill levels by 0.75 sec, fuller-looking lower stream has less water. Clearly marked illustration.",
+      "surprise": "Visually wide stream can use less actual water during the same time.",
+      "event_start_s": 0.0,
+      "event_visible_s": 0.75
+    }
+  ],
+  "selected_hook": "D",
+  "hook_selection_reason": "Actual voiced local proof D: benefit complete at 1.76 sec, physical comparison visible .75s, strict editorial 17/20. A slower than 2s, B cropped, C no clear saving.",
+  "benefit_clear_by_s": 1.76,
+  "duration_s": 26.0,
+  "english_script": "Same time. Less water. A bathroom faucet aerator controls how much water flows through the tap. Some designs mix air into the stream, so it can look fuller without using as much water. When replacing an aerator or faucet, look for a compatible water-efficient model. Compare the rated flow before buying. For tasks like filling a glass, you still need the same amount of water. Real savings depend on how long you run the tap.",
+  "arabic_translation": "نفس الوقت، ماء أقل. يتحكم مُهوّي صنبور الحمام في كمية الماء التي تتدفق منه. تمزج بعض التصميمات الهواء مع تيار الماء، فيبدو ممتلئاً أكثر دون استخدام الكمية نفسها من الماء. عند استبدال المهوّي أو الصنبور، ابحث عن موديل متوافق وموفّر للماء. قارن معدل التدفق المدرج قبل الشراء. أما عند ملء كأس مثلاً، فلا تزال تحتاج كمية الماء نفسها. ويعتمد التوفير الفعلي على مدة تشغيل الصنبور.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "faucet_reel_1",
+      "source_id": "equal_time_comparison",
+      "visual_state": "two grounded simulated faucets and cups",
+      "observable_event": "simultaneous streams visibly unequal cup fill",
+      "event_type": "comparison",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.6,
+      "composition_id": "faucet_reel_2",
+      "source_id": "original_detached_insert",
+      "visual_state": "real source photo showing faucet tip and detached aerator",
+      "observable_event": "camera reveals separate component in saucer",
+      "event_type": "material_detail",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 4.6,
+      "end_s": 6.5,
+      "composition_id": "faucet_reel_3",
+      "source_id": "collar_macro",
+      "visual_state": "volumetric ring and mesh insert",
+      "observable_event": "hollow ring separates to expose filter plate",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 6.5,
+      "end_s": 9.5,
+      "composition_id": "faucet_reel_4",
+      "source_id": "air_water_macro",
+      "visual_state": "model of mixed stream beneath aerator",
+      "observable_event": "smaller bubbles visibly travel with widened stream",
+      "event_type": "physical_change",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 9.5,
+      "end_s": 11.5,
+      "composition_id": "faucet_reel_5",
+      "source_id": "original_aerated_flow",
+      "visual_state": "new real-world photo of sparkling stream flowing into glass",
+      "observable_event": "closer view exposes actual aerated water texture",
+      "event_type": "material_detail",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 11.5,
+      "end_s": 14.3,
+      "composition_id": "faucet_reel_6",
+      "source_id": "matching_fittings",
+      "visual_state": "wrong-size ring and correct-size ring",
+      "observable_event": "correct ring aligns with seating fixture while wrong stays outside",
+      "event_type": "comparison",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 14.3,
+      "end_s": 17.1,
+      "composition_id": "faucet_reel_7",
+      "source_id": "original_fitting_pair",
+      "visual_state": "new source photo of two threaded insert diameters",
+      "observable_event": "correct size compared to tap opening",
+      "event_type": "material_detail",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 17.1,
+      "end_s": 19.1,
+      "composition_id": "faucet_reel_8",
+      "source_id": "ring_comparison",
+      "visual_state": "isolated collars distinct size",
+      "observable_event": "distinct physical sizes, actual flow ratings mentioned by voice only",
+      "event_type": "comparison",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 19.1,
+      "end_s": 22.5,
+      "composition_id": "faucet_reel_9",
+      "source_id": "fixed_volume",
+      "visual_state": "two matched faucet assemblies fill equal target amount",
+      "observable_event": "one finishes before other; both end at same amount",
+      "event_type": "physical_change",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    },
+    {
+      "start_s": 22.5,
+      "end_s": 26,
+      "composition_id": "faucet_reel_10",
+      "source_id": "turn_off",
+      "visual_state": "single mounted faucet with lever and cup",
+      "observable_event": "lever rotates and flow turns off",
+      "event_type": "physical_change",
+      "evidence_probe": "inspect actual decoded action and timing; no quantitative claim from illustration"
+    }
+  ],
+  "assets": "Three accepted original generated photo assets faucet-product-v2, faucet-running, faucet-fittings; first faucet-product rejected for plant; actual chrome 3D models and illustrative fluid movement.",
+  "foley": "Native Kokoro am_michael, CC0 water/Foley physical cues timed to visible flow or contact, zero music. -14 LUFS and TP<=-1.",
+  "status": "ACTUAL_HOOK_D_PASS_NATIVE_VOICE_AND_CAPTIONS_READY_FULL_PREVIEW_V2_RENDERING"
+}

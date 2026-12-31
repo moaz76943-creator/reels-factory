@@ -1,0 +1,13 @@
+Chromium 141.0.7390.0
+givemotion: 1080x1920 30fps 2.00s (60 frames) → jobs/demo-native/hook.mp4 [mp4, 2 workers, beginframe]
+    2%  1/60 frames  0.7 fps  eta 84s
+    8%  5/60 frames  2.0 fps  eta 28s
+   17%  10/60 frames  2.8 fps  eta 18s
+   27%  16/60 frames  3.4 fps  eta 13s
+   43%  26/60 frames  4.5 fps  eta 8s
+   60%  36/60 frames  5.3 fps  eta 5s
+   73%  44/60 frames  5.6 fps  eta 3s
+   90%  54/60 frames  6.1 fps  eta 1s
+   98%  59/60 frames  5.5 fps  eta 0s
+  100%  60/60 frames  5.3 fps  eta 0s
+done in 19.1s (3.1 fps, 0 static frames reused) → jobs/demo-native/hook.mp4

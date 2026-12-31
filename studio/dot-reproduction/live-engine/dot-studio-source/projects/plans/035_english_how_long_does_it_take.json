@@ -1,0 +1,183 @@
+{
+  "topic_id": "english_how_long_does_it_take",
+  "category": "learning",
+  "viewer_problem": "Learners often need to ask how much time an activity requires.",
+  "viewer_action": "Ask How long does it take? and answer It takes plus the duration.",
+  "benefit": "A useful reusable English question/answer for planning and services.",
+  "caveat": "Example durations are hypothetical, not travel or timing advice. No people/animals/sharp objects. Original example sentences, not copied source examples. Keep 6 lesson stages, separate editable on-screen text. Badge LEARN ENGLISH DAILY top-left and SUBSCRIBE • FOLLOW at end.",
+  "sources": [
+    {
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/take",
+      "supports": "Take can express duration."
+    },
+    {
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives",
+      "supports": "Wh question structure with how and do."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common conversation"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "easy reusable sentence pattern"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "active practice"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "primary grammar reference and original examples"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Ask how long it takes.",
+      "visual_event": "two timers showing unexpected different durations, question appears in editable text",
+      "surprise": "one useful question fits both",
+      "event_start_s": 0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Need to know the time?",
+      "visual_event": "clock turns quickly and timer changes to example duration",
+      "surprise": "time required versus current time",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    },
+    {
+      "id": "C",
+      "line": "Use this question every day.",
+      "visual_event": "mechanical timer starts and editable question assembles in sync",
+      "surprise": "one flexible expression",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Specific action and direct benefit, validate actual legibility and voice.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 26,
+  "english_script": "Ask how long it takes. Listen: How long does it take? It takes ten minutes. Notice: after does, use take, not takes. In the answer, say it takes, then the time. Your turn. Ask: how long does it take? Answer: it takes fifteen minutes. You can use this for a trip or a download. Remember: how long does it take?",
+  "arabic_translation": "اسأل قديش بياخد وقت. اسمع: How long does it take? يعني قديش بياخد وقت؟ It takes ten minutes يعني بياخد عشر دقايق. لاحظ بعد does نستعمل take بدون s. وبالجواب منقول it takes وبعدها المدة. دورك: اسأل، وبعدين جاوب بياخد خمسطعش دقيقة. بتقدر تستخدم هالسؤال للرحلة أو التنزيل. تذكر السؤال: How long does it take?",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "english_1",
+      "source_id": "hook",
+      "visual_state": "analog clock face and a realistic generic queue timer",
+      "observable_event": "timer rapidly changes and the spoken question appears as separate text",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Listen"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "english_2",
+      "source_id": "listen",
+      "visual_state": "close digital timer with moving seconds",
+      "observable_event": "question appears word by word in spoken order",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Listen"
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.0,
+      "composition_id": "english_3",
+      "source_id": "see",
+      "visual_state": "different timer stops at illustrative ten minutes",
+      "observable_event": "answer appears aligned to measure; example not actual elapsed time",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "See"
+    },
+    {
+      "start_s": 7,
+      "end_s": 9.5,
+      "composition_id": "english_4",
+      "source_id": "build1",
+      "visual_state": "3D physical letter-free blank rounded tiles",
+      "observable_event": "tiles arrive and only separate editable labels appear as pattern",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Build"
+    },
+    {
+      "start_s": 9.5,
+      "end_s": 12,
+      "composition_id": "english_5",
+      "source_id": "build2",
+      "visual_state": "timer display on a neutral desk with 15-minute example",
+      "observable_event": "answer template fills with alternative duration",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Build"
+    },
+    {
+      "start_s": 12,
+      "end_s": 14.5,
+      "composition_id": "english_6",
+      "source_id": "yourturn1",
+      "visual_state": "mechanical timer dials from 10 to 15",
+      "observable_event": "show prompt, keep spoken practice interval with natural physical Foley",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Your turn"
+    },
+    {
+      "start_s": 14.5,
+      "end_s": 17.2,
+      "composition_id": "english_7",
+      "source_id": "yourturn2",
+      "visual_state": "new timer completes and reveals spoken answer",
+      "observable_event": "show correct answer after practice prompt",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Your turn"
+    },
+    {
+      "start_s": 17.2,
+      "end_s": 20,
+      "composition_id": "english_8",
+      "source_id": "elsewhere1",
+      "visual_state": "imaginary train platform departure board without human or brand",
+      "observable_event": "generic time board changes to 20 minutes, lesson label appears separately",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Use elsewhere"
+    },
+    {
+      "start_s": 20,
+      "end_s": 23,
+      "composition_id": "english_9",
+      "source_id": "elsewhere2",
+      "visual_state": "neutral laptop rendering a generic progress timer",
+      "observable_event": "time elapsed grows, apply identical question structure without personal account",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Use elsewhere"
+    },
+    {
+      "start_s": 23,
+      "end_s": 26,
+      "composition_id": "english_10",
+      "source_id": "remember",
+      "visual_state": "two clock types with question and answer as separate caption layers",
+      "observable_event": "repeat core pattern, turn timer and badge end",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual moving object and readable separate text; no baked text, no people; example not factual duration.",
+      "lesson_stage": "Remember"
+    }
+  ],
+  "asset_plan": "Original 3D rounded clock/timer models and realistic device photos, mechanical CC0 Foley with natural tick only nonmusical, native Kokoro am_michael, captions transparent, lesson badge and end button. Avoid silence greater than .45 s, maintain practice via brief spoken prompts.",
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "New local lesson absent from all prior reel topics; do not conflict with Muse or actual publication registry which is not available."
+}

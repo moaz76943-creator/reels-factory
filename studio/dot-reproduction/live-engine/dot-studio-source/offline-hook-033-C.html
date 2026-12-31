@@ -1,0 +1,40 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.8"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;background:#19191b;width:1080px;height:1920px;overflow:hidden}
+.layer{position:absolute;inset:0;transform-origin:50% 45%}
+.hero{width:100%;height:100%;object-fit:cover}
+#phone{transform-origin:50% 32%}
+#display{position:absolute;left:294px;top:113px;width:492px;height:1052px;border-radius:56px;background:#f3f0eb;overflow:hidden;font:600 38px Arial;color:#243a40}
+#signal{position:absolute;top:39px;left:35px;width:422px;font:700 32px Arial;display:flex;align-items:center;justify-content:space-between}
+#bars{display:flex;gap:6px;align-items:flex-end;height:36px}
+#bars i{display:block;width:13px;background:#137270;border-radius:2px}
+#mapPhoto{position:absolute;left:20px;top:174px;width:452px;height:675px;object-fit:cover;object-position:50% 20%;border-radius:22px}
+#badge{position:absolute;left:31px;top:877px;width:430px;height:111px;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;background:#175e50;color:white;font:800 38px Arial;box-shadow:0 7px 12px #0003}
+#title{position:absolute;left:75px;top:1248px;width:930px;text-align:center;font:800 66px Arial;color:white;text-shadow:0 4px 12px #0009;line-height:1.05}
+#tag{position:absolute;right:55px;top:35px;color:white;font:700 24px Arial;letter-spacing:2px;text-shadow:0 2px 6px #000}
+#pop{position:absolute;left:41px;top:110px;color:#263434;font:800 36px Arial}
+#aerial,#road{visibility:hidden}
+</style></head><body>
+<div id="road" class="layer"><img class="hero" src="projects/offline_maps_before_trip/work/road.png"></div>
+<div id="aerial" class="layer"><img class="hero" src="projects/offline_maps_before_trip/work/aerial.png"></div>
+<div id="phone" class="layer"><img class="hero" src="projects/offline_maps_before_trip/work/phone.png"><div id="display"><div id="signal"><span id="status">4G</span><span id="bars"><i style="height:10px"></i><i style="height:19px"></i><i style="height:27px"></i><i style="height:36px"></i></span></div><div id="pop">Saved area (example)</div><img id="mapPhoto" src="projects/offline_maps_before_trip/work/aerial.png"><div id="badge">MAP SAVED</div></div></div>
+<div id="title">NO SIGNAL?</div><div id="tag">ILLUSTRATION</div>
+<script>
+const mode='C',phone=document.querySelector('#phone'),road=document.querySelector('#road'),aerial=document.querySelector('#aerial'),status=document.querySelector('#status'),bars=[...document.querySelectorAll('#bars i')],title=document.querySelector('#title'),badge=document.querySelector('#badge'),map=document.querySelector('#mapPhoto');const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+gm.onFrame(t=>{
+ let delay=mode==='C'?.36:0, u=ease((t-delay-.05)/.65), b=ease((t-.08)/.70);
+ road.style.visibility=mode==='C'&&t<delay?'visible':'hidden';
+ aerial.style.visibility=mode==='B'&&t<.36?'visible':'hidden';
+ phone.style.visibility=(mode==='C'&&t<delay)||(mode==='B'&&t<.36)?'hidden':'visible';
+ road.style.transform='scale('+(1+.12*ease(t/.36))+')';
+ aerial.style.transform='scale('+(1+.10*ease(t/.36))+')';
+ phone.style.transform=mode==='B'?'scale('+(1.16-.16*ease((t-.36)/.75))+')':'scale('+(1+.04*u)+')';
+ status.textContent=u>.5?'NO SIGNAL':'4G';
+ for(let i=0;i<4;i++)bars[i].style.background=u<1-i*.2?'#137270':'#a0a5a5';
+ badge.style.transform='scale('+(0.96+.04*u)+')';
+ badge.textContent=mode==='B'&&t<.79?'DOWNLOADING…':'MAP SAVED';
+ badge.style.background=mode==='B'&&t<.79?'#344d59':'#175e50';
+ map.style.filter=mode==='B'&&t<.79?'saturate(.6)':'none';
+ title.textContent=mode==='A'?(t<.65?'NO SIGNAL?':'MAP STILL SAVED'):mode==='B'?(t<.79?'SAVE BEFORE YOU GO':'MAP STILL SAVED'):(t<delay?'NO INTERNET?':'MAP WORKS OFFLINE');
+});
+</script></body></html>

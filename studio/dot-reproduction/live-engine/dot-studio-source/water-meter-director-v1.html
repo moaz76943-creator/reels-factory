@@ -1,0 +1,150 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.3" data-mode="A">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 48% 36%,#536777,#172735 64%,#0d1820)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:2}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1;transform-origin:center}
+#tag{position:absolute;z-index:3;right:85px;top:90px;color:#e6eaf0;font:600 25px Arial;letter-spacing:2px}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><img class="photo" id="meterPhoto" src="projects/hidden_water_meter_leak/work/meter-photo-v2.png"><img class="photo" id="tapPhoto" src="projects/hidden_water_meter_leak/work/tap-closed.png"><img class="photo" id="appliancePhoto" src="projects/hidden_water_meter_leak/work/appliance-auto.png"><img class="photo" id="clockPhoto" src="projects/hidden_water_meter_leak/work/clock-notebook.png"><img class="photo" id="jointPhoto" src="projects/hidden_water_meter_leak/work/leak-joint.png"><img class="photo" id="phonePhoto" src="projects/hidden_water_meter_leak/work/phone-call.png"><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+const W=1080,H=1920,r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+r.setPixelRatio(1);r.setSize(W,H,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.95;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(33,W/H,.1,100);
+const pm=new T.PMREMGenerator(r),room=new RoomEnvironment();s.environment=pm.fromScene(room,.13).texture;room.dispose();pm.dispose();
+s.add(new T.HemisphereLight(0xe1efff,0x23303c,1.25));for(const [c,i,p] of [[0xffe2bb,2.1,[-3,5,6]],[0x91d3ff,1.3,[3,2,-2]]]){let l=new T.DirectionalLight(c,i);l.position.set(...p);s.add(l)}
+const brass=new T.MeshStandardMaterial({color:0xa67743,metalness:.80,roughness:.36,envMapIntensity:.74}),chrome=new T.MeshStandardMaterial({color:0xa5b8c3,metalness:.93,roughness:.28,envMapIntensity:.78}),dark=new T.MeshStandardMaterial({color:0x263d4c,metalness:.18,roughness:.68}),dial=new T.MeshStandardMaterial({color:0xe7e7de,roughness:.72,metalness:0}),blue=new T.MeshStandardMaterial({color:0x17458a,roughness:.5,emissive:0x07132f,emissiveIntensity:.06}),water=new T.MeshStandardMaterial({color:0x64cbe6,roughness:.2,transparent:true,opacity:.65,depthWrite:false});
+function mesh(g,geo,m,x=0,y=0,z=0){const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
+function cyl(g,r1,r2,h,m,x=0,y=0,z=0,axis="y"){let o=mesh(g,new T.CylinderGeometry(r1,r2,h,48),m,x,y,z);if(axis==="z")o.rotation.x=Math.PI/2;if(axis==="x")o.rotation.z=Math.PI/2;return o}
+function ring(g,rad,tube,m,y,z){return mesh(g,new T.TorusGeometry(rad,tube,10,64),m,0,y,z)}
+function makeMeter(){
+ const g=new T.Group();s.add(g);
+ cyl(g,.48,.62,.42,brass,0,0,-.14,"z");
+ cyl(g,.565,.565,.15,chrome,0,0,.14,"z");
+ cyl(g,.50,.50,.05,dial,0,0,.25,"z");
+ ring(g,.533,.043,brass,0,.293);
+ for(const sign of [-1,1]){
+  cyl(g,.18,.18,.52,brass,sign*.78,0,-.10,"x");
+  let nut=mesh(g,new T.CylinderGeometry(.25,.25,.24,6),chrome,sign*.63,0,-.10);nut.rotation.z=Math.PI/2;
+ }
+ for(let i=0;i<18;i++){
+  let a=(i/17)*Math.PI*1.45+Math.PI*.27;
+  const tick=mesh(g,new T.BoxGeometry(.014,i%6===0?.095:.055,.015),dark,.37*Math.sin(a),-.10+.31*Math.cos(a),.29);
+  tick.rotation.z=-a;
+ }
+ const register=new T.Group();g.add(register);
+ mesh(register,new T.BoxGeometry(.68,.22,.027),dark,0,.23,.29);
+ const rollers=[];
+ for(let i=0;i<6;i++){
+  const wheel=cyl(register,.055,.055,.086,dial,-.25+i*.10,.23,.31,"x");
+  rollers.push(wheel);
+  mesh(wheel,new T.BoxGeometry(.066,.012,.004),dark,0,.057,.011);
+ }
+ const indicator=new T.Group();g.add(indicator);indicator.position.set(0,-.17,.315);
+ ring(g,.22,.014,dark,-.17,.306);
+ for(let i=0;i<5;i++){
+  let a=i*Math.PI*2/5;
+  const blade=mesh(indicator,new T.CapsuleGeometry(.037,.15,4,12),i===0?new T.MeshStandardMaterial({color:0x1d8fce,roughness:.45,metalness:.02}):blue,.105*Math.sin(a),.105*Math.cos(a),0);blade.rotation.z=-a;
+ }
+ cyl(indicator,.07,.07,.045,chrome,0,0,.016,"z");mesh(indicator,new T.SphereGeometry(.024,10,8),dial,0,.17,.042);
+ const glass=new T.MeshPhysicalMaterial({color:0xc3e6ee,transparent:true,opacity:.15,roughness:.18,metalness:.0,depthWrite:false});
+ cyl(g,.515,.515,.024,glass,0,0,.33,"z");
+ return{g,indicator,rollers};
+}
+function makeTap(){
+ const g=new T.Group();s.add(g);
+ const sink=mesh(g,new T.BoxGeometry(2.1,.09,.95),dial,0,-.72,0);
+ cyl(g,.20,.23,.66,chrome,-.60,-.34,0);
+ const curve=new T.CatmullRomCurve3([new T.Vector3(-.60,-.01,0),new T.Vector3(-.60,.42,0),new T.Vector3(-.40,.69,0),new T.Vector3(.13,.69,0),new T.Vector3(.31,.48,0),new T.Vector3(.31,.28,0)]);
+ mesh(g,new T.TubeGeometry(curve,32,.105,12,false),chrome);
+ const lever=new T.Group();g.add(lever);lever.position.set(-.60,.00,0);cyl(lever,.12,.12,.14,chrome,0,0,0);
+ mesh(lever,new T.BoxGeometry(.42,.07,.12),chrome,.20,.08,0);
+ const stream=mesh(g,new T.CylinderGeometry(.035,.028,.76,16),water,.31,-.12,0);
+ const droplets=new T.InstancedMesh(new T.SphereGeometry(.022,8,6),water,20);g.add(droplets);
+ const dummy=new T.Object3D();
+ return{g,lever,stream,droplets,dummy};
+}
+const moving=makeMeter(),still=makeMeter(),tap=makeTap();
+const leak=new T.Group();s.add(leak);
+cyl(leak,.19,.19,1.30,brass,0,.34,0,"x");
+ring(leak,.19,.045,chrome,.34,0);
+const leakDrops=new T.InstancedMesh(new T.SphereGeometry(.037,10,8),water,13);leak.add(leakDrops);const dummy=new T.Object3D();
+const clamp=x=>Math.max(0,Math.min(1,x)),mode=document.documentElement.dataset.mode;
+
+const boxMat=new T.MeshStandardMaterial({color:0x65717b,metalness:.52,roughness:.44});
+const locked=new T.Group();s.add(locked);
+mesh(locked,new T.BoxGeometry(1.8,1.4,.20),boxMat,0,0,-.1);
+mesh(locked,new T.BoxGeometry(1.64,1.23,.12),dark,0,0,.05);
+mesh(locked,new T.BoxGeometry(.26,.21,.09),chrome,.49,.05,.15);
+const shackle=mesh(locked,new T.TorusGeometry(.15,.040,12,48,Math.PI),chrome,.49,.25,.25);shackle.rotation.z=0;
+const lockBody=mesh(locked,new T.BoxGeometry(.43,.38,.28),brass,.49,.06,.27);
+cyl(locked,.035,.035,.012,dark,.49,.06,.418,"z");
+const clock=new T.Group();s.add(clock);
+cyl(clock,.67,.7,.13,chrome,0,0,0,"z");cyl(clock,.61,.61,.035,dial,0,0,.083,"z");ring(clock,.63,.035,chrome,0,.11);
+for(let i=0;i<12;i++){let a=i*Math.PI/6;const tick=mesh(clock,new T.BoxGeometry(.018,.075,.016),dark,.55*Math.sin(a),.55*Math.cos(a),.115);tick.rotation.z=-a;}
+const hour=new T.Group(),minute=new T.Group();clock.add(hour,minute);hour.position.z=.13;minute.position.z=.155;
+mesh(hour,new T.CapsuleGeometry(.025,.24,4,10),dark,0,.12,0);mesh(minute,new T.CapsuleGeometry(.018,.40,4,10),dark,0,.20,0);
+cyl(clock,.043,.043,.029,chrome,0,0,.17,"z");
+const book=new T.Group();s.add(book);
+mesh(book,new T.BoxGeometry(1.08,.68,.075),dark,0,0,0);
+mesh(book,new T.BoxGeometry(.99,.60,.06),dial,0,0,.047);
+const page=mesh(book,new T.BoxGeometry(.47,.56,.025),dial,.23,0,.092);page.rotation.y=-.03;
+const marker=mesh(book,new T.CapsuleGeometry(.026,.43,4,10),blue,.52,-.13,.13);marker.rotation.z=.45;
+const photos=[...document.querySelectorAll('img.photo')];gm.wait(Promise.all(photos.map(x=>x.decode())));
+const tag=document.getElementById('tag');
+function photo(e,p,z=.12,dy=0,dx=0){e.style.opacity='1';e.style.transform='scale('+(1.03+z*p)+') translate('+dx*p+'px,'+dy*p+'px)';tag.style.opacity='0'}
+function reset(){
+ for(const e of photos){e.style.opacity='0';e.style.transform='scale(1.03)'}
+ tag.style.opacity='1';
+ for(const g of [moving.g,still.g,tap.g,leak,locked,clock,book])g.visible=false;
+ for(const o of [moving,still,tap]){o.g.position.set(0,0,0);o.g.rotation.set(0,0,0);o.g.scale.setScalar(1);}
+ moving.indicator.rotation.z=0;still.indicator.rotation.z=0;
+}
+function hero(t){
+ moving.g.visible=tap.g.visible=true;let p=clamp(t/2.7),q=clamp(t/.36);
+ moving.indicator.rotation.z=-t*3.1;moving.rollers[5].rotation.x=Math.PI/2+t*.85;
+ moving.g.position.set(0,1.02,0);moving.g.scale.setScalar(1.22);moving.g.rotation.y=.18-.12*p;
+ tap.g.position.set(0,-1.25,0);tap.g.rotation.y=-.20+.14*p;tap.lever.rotation.y=-.85*(1-q);
+ tap.stream.visible=tap.droplets.visible=t<.36;tap.stream.scale.x=tap.stream.scale.z=1-q;
+ for(let i=0;i<20;i++){let u=(i/20+t*2)%1;tap.dummy.position.set(.31+.006*Math.sin(i),.28-.73*u,0);tap.dummy.updateMatrix();tap.droplets.setMatrixAt(i,tap.dummy.matrix)}tap.droplets.instanceMatrix.needsUpdate=true;
+ cam.position.set(.40-.22*p,.9,7.45-.40*p);cam.lookAt(0,.0,0);
+}
+function meterMacro(t,p){
+ moving.g.visible=true;moving.g.rotation.y=.29-.22*p;moving.indicator.rotation.z=-t*3.1;
+ moving.rollers[5].rotation.x=Math.PI/2+t*.85;
+ cam.position.set(.38-.2*p,.30,4.2-.25*p);cam.lookAt(0,.0,.05);
+}
+function compare(t,p){
+ moving.g.visible=still.g.visible=true;moving.g.position.set(0,.94,0);still.g.position.set(0,-.94,0);
+ moving.g.scale.setScalar(1.12);still.g.scale.setScalar(1.12);moving.g.rotation.y=still.g.rotation.y=.19-.12*p;
+ moving.indicator.rotation.z=-t*3.1;still.indicator.rotation.z=0;
+ moving.rollers[5].rotation.x=Math.PI/2+t*.8;cam.position.set(.4-.18*p,.4,6.75-.2*p);cam.lookAt(0,0,0);
+}
+function passage(t,p){
+ clock.visible=book.visible=true;clock.position.set(0,.6,0);book.position.set(0,-.78,0);
+ hour.rotation.z=-Math.PI/3*p;minute.rotation.z=-Math.PI*4*p;
+ clock.rotation.y=.20-.14*p;book.rotation.y=-.16+.10*p;
+ page.rotation.y=-.10-.22*Math.sin(Math.PI*p);
+ cam.position.set(.5-.20*p,.35,5.25-.3*p);cam.lookAt(0,0,0);
+}
+function leakScene(t,p){
+ leak.visible=true;leak.rotation.set(0,.22-.18*p,0);leak.position.set(0,.45,0);leak.scale.setScalar(1.35);
+ for(let i=0;i<13;i++){let u=(i/13+t*.85)%1;dummy.position.set(.12+.006*Math.sin(i),.18-u*.95,.03);dummy.scale.setScalar(.6+.55*u);dummy.updateMatrix();leakDrops.setMatrixAt(i,dummy.matrix)}leakDrops.instanceMatrix.needsUpdate=true;
+ cam.position.set(.45-.2*p,.2,4.75-.35*p);cam.lookAt(0,0,0);
+}
+gm.onFrame(t=>{
+ reset();let p;
+ if(t<2.0){hero(t);}
+ else if(t<4.3){p=clamp((t-2)/2.3);photo(jointPhoto,p,.12,-45,5);}
+ else if(t<5.65){p=clamp((t-4.3)/1.35);photo(tapPhoto,p,.12,-28,10);}
+ else if(t<8.8){p=clamp((t-5.65)/3.15);photo(meterPhoto,p,.12,-30,0);}
+ else if(t<9.7){p=clamp((t-8.8)/.9);meterMacro(t-8.8,p);}
+ else if(t<11.72){p=clamp((t-9.7)/2.02);locked.visible=true;locked.rotation.y=-.34+.31*p;cam.position.set(.9-.35*p,.38,4.9-.35*p);cam.lookAt(.1,.0,0);}
+ else if(t<14.45){p=clamp((t-11.72)/2.73);passage(t-11.72,p);}
+ else if(t<17.25){p=clamp((t-14.45)/2.8);photo(appliancePhoto,p,.11,-45,0);}
+ else if(t<18.26){p=clamp((t-17.25)/1.01);photo(clockPhoto,p,.12,-30,0);}
+ else if(t<21.25){p=clamp((t-18.26)/2.99);compare(t-18.26,p);}
+ else if(t<23.0){p=clamp((t-21.25)/1.75);leakScene(t-21.25,p);}
+ else{p=clamp((t-23)/3.3);photo(phonePhoto,p,.12,-40,0);}
+ r.render(s,cam);
+});
+</script></body></html>

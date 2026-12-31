@@ -1,0 +1,76 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.8"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;margin:0;background:#d8c2a8}
+#stage{position:absolute;inset:0;transform-origin:50% 48%}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity,mask-image}
+#base{opacity:1;object-fit:fill}#paper{object-fit:fill;clip-path:polygon(72.05% 39%,94% 40.6%,92.8% 45.45%,72.05% 43.55%);transform-origin:83% 42%}
+#effect{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#illustration{position:absolute;top:106px;left:0;right:0;text-align:center;color:#fff;font:700 38px Mont,Arial,sans-serif;text-shadow:0 2px 6px #1a2529;opacity:0}
+@font-face{font-family:Mont;src:url(assets/fonts/Montserrat_700Bold.ttf)}
+#sheen{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 52% 46%,rgba(255,255,255,.26),transparent 37%);mix-blend-mode:screen}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><div id="stage">
+<img class="photo" id="base" src="projects/fridge_door_seal/work/fridge-wide-empty.png">
+<img class="photo" id="paper" src="projects/fridge_door_seal/work/fridge-wide-v2.png">
+<img class="photo" id="macro" src="projects/fridge_door_seal/work/gasket-macro-v2.png">
+<img class="photo" id="open" src="projects/fridge_door_seal/work/open-gap.png">
+<img class="photo" id="interior" src="projects/fridge_door_seal/work/fridge-interior.png">
+<img class="photo" id="cutaway" src="projects/fridge_door_seal/work/cutaway.png">
+<img class="photo" id="compare" src="projects/fridge_door_seal/work/gasket-compare.png">
+<img class="photo" id="closed" src="projects/fridge_door_seal/work/closed-seal.png">
+<canvas id="effect"></canvas><div id="sheen"></div>
+</div><div id="illustration">ILLUSTRATION</div>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from "./tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js";
+const $=id=>document.getElementById(id),ids=['paper','macro','open','interior','cutaway','compare','closed'],stage=$('stage'),can=$('effect'),caption=$('illustration');
+gm.wait(Promise.all([...document.images].map(x=>x.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)},m=(a,b,p)=>a+(b-a)*p;
+function base(id){for(let k of ids){$(k).style.opacity=k===id?1:0;$(k).style.transform='none';}stage.style.transform='none';can.style.opacity=0;caption.style.opacity=0;$('sheen').style.opacity=0;}
+function camera(z,x=0,y=0){stage.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
+const renderer=new T.WebGLRenderer({canvas:can,alpha:true,antialias:false});
+renderer.setSize(1080,1920,false);renderer.setPixelRatio(1);renderer.setClearColor(0,0);
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+const scene=new T.Scene(),ortho=new T.OrthographicCamera(0,1080,0,-1920,.1,2000);ortho.position.z=600;
+scene.add(new T.HemisphereLight(0xfff7dc,0x8b8177,2.3));let light=new T.DirectionalLight(0xffffff,3);light.position.set(60,100,140);scene.add(light);
+const paperMat=new T.MeshStandardMaterial({color:0xffcf68,roughness:.86,metalness:0});
+const strip=new T.Mesh(new RoundedBoxGeometry(240,100,2,2,1),paperMat);scene.add(strip);
+const airMat=new T.MeshBasicMaterial({color:0xffb063,transparent:true,opacity:.27,depthWrite:false});
+const beads=Array.from({length:20},(_,i)=>{const p=new T.Mesh(new T.SphereGeometry(6+(i%3)*2,10,7),airMat.clone());scene.add(p);return p});
+const sealMat=new T.MeshStandardMaterial({color:0x303335,roughness:.92});
+const slabMat=new T.MeshStandardMaterial({color:0xecebe6,roughness:.48,metalness:.12});
+const gasket=new T.Mesh(new RoundedBoxGeometry(96,500,25,3,10),sealMat);scene.add(gasket);
+const slab=new T.Mesh(new RoundedBoxGeometry(270,650,65,3,18),slabMat);scene.add(slab);
+function fx(mode,t){
+ can.style.opacity=1;caption.style.opacity=mode==='air'||mode==='work'||mode==='squeeze'?1:0;
+ strip.visible=['insert','squeeze','pull','touch'].includes(mode);
+ gasket.visible=slab.visible=mode==='squeeze';
+ beads.forEach(b=>b.visible=mode==='air'||mode==='work');
+ if(mode==='air'){
+   beads.forEach((b,i)=>{let p=(t*.65+i*.095)%1;b.position.set(m(790,425,p)+30*Math.sin(i*1.7+p*7),-m(480+i*42,590+i*36,p),10);b.material.opacity=Math.sin(Math.PI*p)*.38});
+ }else if(mode==='work'){
+   beads.forEach((b,i)=>{let p=(t*.52+i*.13)%1,ang=p*Math.PI*2+i*.3;b.position.set(500+185*Math.cos(ang),-970+450*Math.sin(ang),10);b.material.opacity=.18+Math.sin(Math.PI*p)*.22;b.material.color.set(i<10?0xffb063:0x88d3ff)});
+ }else if(mode==='insert'){
+   let p=e(t/.9);strip.position.set(m(1010,620,p),-970,20);strip.rotation.set(0,-.48,-.10);strip.scale.setScalar(1);
+ }else if(mode==='squeeze'){
+   let p=e(t/.75);slab.position.set(m(950,850,p),-1000,15);gasket.position.set(705,-1000,25);gasket.scale.set(m(1,.65,p),1,1);strip.position.set(675,-1000,80);strip.rotation.set(0,-.35,.03);strip.scale.setScalar(1);
+ }else if(mode==='pull'){
+   let p=e(t/.8);strip.position.set(m(395,70,p),-950-90*p*p,30);strip.rotation.set(0,-.10,-.28*p);strip.scale.setScalar(1);
+ }else if(mode==='touch'){
+   let p=e(t/1.1);strip.position.set(m(665,620,p),-885,30);strip.rotation.set(0,-.32,-.1);strip.scale.setScalar(.72);
+ }
+ renderer.render(scene,ortho);
+}
+gm.onFrame(t=>{
+ if(t<2.0){base('paper');let sl=e((t-.08)/.28),f=c((t-.35)/1.07),l=e((t-1.42)/.42);$('paper').style.transform='translate('+(45*sl-95*l)+'px,'+(980*f*f+42*l)+'px) rotate('+(65*f-65*l)+'deg) scaleY('+(1-.65*l)+')';camera(1+.04*e(t/2.0));return;}
+ if(t<4.45){base('macro');let p=e((t-2)/2.45);camera(m(1.04,1.24,p),m(-12,-100,p),m(35,-70,p));$('sheen').style.opacity=m(.1,.55,p);$('sheen').style.transform='translateY('+m(-400,420,p)+'px)';return;}
+ if(t<6.65){base('open');let p=e((t-4.45)/2.2);camera(m(1.08,1.2,p),m(-34,38,p),-30);fx('air',t-4.45);return;}
+ if(t<8.8){base('interior');let p=e((t-6.65)/2.15);camera(m(1.12,1.24,p),m(38,-60,p),m(-24,45,p));fx('air',t-6.65+.8);return;}
+ if(t<11.8){base('cutaway');let p=e((t-8.8)/3);camera(m(1.03,1.2,p),m(0,-64,p),m(15,-60,p));fx('work',t-8.8);return;}
+ if(t<14.0){base('open');let p=c((t-11.8)/2.2);camera(m(1.15,1.06,p),m(-22,20,p),0);fx('insert',t-11.8);return;}
+ if(t<16.55){base('macro');let p=e((t-14)/2.55);camera(m(1.3,1.10,p),m(84,-60,p),m(-64,30,p));fx('squeeze',t-14);return;}
+ if(t<18.5){base('closed');let p=c((t-16.55)/1.95);camera(m(1.11,1.25,p),m(35,-78,p),m(-45,20,p));fx('pull',t-16.55);return;}
+ if(t<21.15){base('compare');let p=c((t-18.5)/2.65);camera(m(1.12,1.25,p),m(-45,55,p),m(30,-30,p));$('sheen').style.opacity=.8;$('sheen').style.transform='translateX('+m(240,-230,p)+'px)';return;}
+ if(t<24.1){base('macro');let p=c((t-21.15)/2.95);camera(m(1.12,1.02,p),m(30,-25,p),m(20,-10,p));fx('touch',t-21.15);return;}
+ base('closed');let p=e((t-24.1)/2.7);camera(m(1.18,1.02,p),m(30,0,p),m(-60,0,p));$('sheen').style.opacity=m(.65,.25,p);$('sheen').style.transform='translateY('+m(-400,450,p)+'px)';
+});
+</script></body></html>

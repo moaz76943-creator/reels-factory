@@ -1,0 +1,55 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '<REFERENCE_RUN>/factory-export-v3/mobile.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:26.88, start: 0.000000, bitrate: 1269 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 720x1280 [SAR 1:1 DAR 9:16], 1133 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 126 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/mobile.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:26.88, start: 0.000000, bitrate: 1271 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 720x1280 [SAR 1:1 DAR 9:16], 1136 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+  Stream #1:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 126 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 (h264) -> ssim
+  Stream #1:0 (h264) -> ssim
+  ssim:default -> Stream #0:0 (wrapped_avframe)
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: wrapped_avframe, yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 720x1280 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn
+      Metadata:
+        encoder         : Lavc61.19.101 wrapped_avframe
+  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 pcm_s16le
+frame=   23 fps= 23 q=-0.0 size=N/A time=00:00:00.76 bitrate=N/A speed=0.766x    frame=   72 fps= 48 q=-0.0 size=N/A time=00:00:02.43 bitrate=N/A speed=1.62x    frame=  137 fps= 68 q=-0.0 size=N/A time=00:00:04.60 bitrate=N/A speed= 2.3x    frame=  220 fps= 88 q=-0.0 size=N/A time=00:00:07.33 bitrate=N/A speed=2.93x    frame=  300 fps=100 q=-0.0 size=N/A time=00:00:10.00 bitrate=N/A speed=3.33x    frame=  371 fps=106 q=-0.0 size=N/A time=00:00:12.36 bitrate=N/A speed=3.53x    frame=  471 fps=116 q=-0.0 size=N/A time=00:00:15.70 bitrate=N/A speed=3.88x    frame=  582 fps=128 q=-0.0 size=N/A time=00:00:19.40 bitrate=N/A speed=4.26x    frame=  683 fps=135 q=-0.0 size=N/A time=00:00:22.76 bitrate=N/A speed=4.51x    frame=  791 fps=143 q=-0.0 size=N/A time=00:00:26.36 bitrate=N/A speed=4.75x    [Parsed_ssim_0 @ 0x7ff040004340] SSIM Y:0.991102 (20.506838) U:0.995756 (23.722229) V:0.995938 (23.913101) All:0.992683 (21.356916)
+[out#0/null @ 0x55ea132e5d40] video:346KiB audio:5040KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  806 fps=144 q=-0.0 Lsize=N/A time=00:00:26.86 bitrate=N/A speed= 4.8x    

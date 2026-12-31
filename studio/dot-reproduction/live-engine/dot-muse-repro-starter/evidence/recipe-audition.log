@@ -1,0 +1,3 @@
+LOCK PASS; pinned visual engine/tools and reference bytes match
+COMPILED <DOT_WORKSPACE>/muse-repro-starter/compiled-oven_recipe_demo.html (review-only, source/motion rules checked; actual visual/audio QA still required)
++ <DOT_WORKSPACE>/dot-reels-studio/tools/renderer-runtime/run.sh node <DOT_WORKSPACE>/dot-reels-studio/tools/givemotion/package/src/cli.js render <DOT_WORKSPACE>/muse-repro-starter/compiled-oven_recipe_demo.html -o <DOT_WORKSPACE>/muse-repro-starter/jobs/demo-native/hook.mp4 --fps 30 --scale 1 --quality high --workers 2 --capture beginframe --muted --no-cache --frames 0-60

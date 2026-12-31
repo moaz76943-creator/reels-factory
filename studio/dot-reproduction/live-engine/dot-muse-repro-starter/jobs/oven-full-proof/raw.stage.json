@@ -1,0 +1,134 @@
+{
+  "pass": true,
+  "recipe": {
+    "sha256": "c86910f1e5924fafb48ccfed29f320b1c3b078b20df55a6819ef33543a46d28c",
+    "schema": 1,
+    "stage": "raw",
+    "files": {
+      "engine/stage_recipe.py": "003c4df8b0ca66d7315b3daff433120ba3cf973253462398be0e7a76b5d00e23",
+      "engine/review_export.py": "2aa3595299451c2bc2519fa10c8b8ffb1f713797e28e90e6c5ffadc24b322a22",
+      "engine/segment_repair.py": "22df925aff8410aa1c5ca5af398f90e6a79402feb84c8ca7449b90a14e98bb3d",
+      "qa/preview_gate.py": "bddf902190e15ea991c93162770708513cfbcd1022f817f75f82ab1c644634a6",
+      "qa/shared_decode.py": "45ba401848b952dd0186f1912d4923f9d70e595a4226816b752edd4c2658accd",
+      "qa/scene_pulse.py": "657df7b1c734e109299d5c94dfe9b49f4368c5321da15f048ae9d3cae558e17b",
+      "qa/motion_guard.py": "0cfb6601600d48935a588b99e7568a03d0ba18a1390bab3adbdd95009828ae26",
+      "qa/ssim_guard.py": "20107ea57d606011d1c571317131062771180c8ce5f19c8895a1773e1ac8dc1b",
+      "qa/blank_frame_guard.py": "246dec34201cb93c933a5b212388738e7cadfcb0e482a65de8d24c3d84630f04"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "executables": {
+        "ffmpeg": {
+          "sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+          "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with gcc 14 (Debian 14.2.0-19)\nconfiguration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      59. 39.100 / 59. 39.100\nlibavcodec     61. 19.101 / 61. 19.101\nlibavformat    61.  7.103 / 61.  7.103\nlibavdevice    61.  3.100 / 61.  3.100\nlibavfilter    10.  5.100 / 10.  5.100\nlibswscale      8.  3.100 /  8.  3.100\nlibswresample   5.  3.100 /  5.  3.100\nlibpostproc    58.  3.100 / 58.  3.100\n"
+        },
+        "ffprobe": {
+          "sha256": "026397cbb06826b42acfaf121526b77b4b08645ef4dd394a43ac0d0b8233f5b1",
+          "version": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers\nbuilt with gcc 14 (Debian 14.2.0-19)\nconfiguration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      59. 39.100 / 59. 39.100\nlibavcodec     61. 19.101 / 61. 19.101\nlibavformat    61.  7.103 / 61.  7.103\nlibavdevice    61.  3.100 / 61.  3.100\nlibavfilter    10.  5.100 / 10.  5.100\nlibswscale      8.  3.100 /  8.  3.100\nlibswresample   5.  3.100 /  5.  3.100\nlibpostproc    58.  3.100 / 58.  3.100\n"
+        }
+      },
+      "packages": {
+        "numpy": "2.6.0",
+        "scipy": "1.17.0"
+      }
+    }
+  },
+  "input_sha256": {
+    "<REFERENCE_RUN>/visual-master-v3.mp4": "f71814474159b8d1305fcec652d9accd185dba12d3658834580c737baea8c3dc"
+  },
+  "output_sha256": {
+    "<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/raw-visual.json": "0e0eba930602e4da618d1901b7347f8e4327c9bae97c85ff50f850bb66365db8"
+  },
+  "seconds": 16.937,
+  "result": {
+    "pass": true,
+    "metrics": {
+      "pulse": {
+        "duration_s": 27.0,
+        "pulses": 47,
+        "pulse_times_s": [
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.5,
+          7.0,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.5,
+          13.0,
+          13.5,
+          14.0,
+          14.5,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          17.0,
+          17.5,
+          18.0,
+          18.5,
+          19.0,
+          19.5,
+          20.0,
+          20.5,
+          21.0,
+          21.5,
+          22.0,
+          22.5,
+          23.0,
+          23.5,
+          24.0,
+          24.5,
+          25.0,
+          25.5,
+          26.0,
+          26.5
+        ],
+        "longest_gap_s": 2.0,
+        "longest_gap_window_s": [
+          7.0,
+          9.0
+        ],
+        "mean_diff": 21.83,
+        "defects": [],
+        "pass": true
+      },
+      "motion": {
+        "duration_s": 26.9,
+        "flashes_total": 8,
+        "worst_flashes_per_s": 1,
+        "stutter_cycles": 0,
+        "stutter_windows": [],
+        "defects": [],
+        "pass": true
+      },
+      "freeze": {
+        "windows": 261,
+        "max_ssim": 0.805135,
+        "threshold": 0.992,
+        "lag_s": 0.8,
+        "freeze_windows": [],
+        "pass": true
+      },
+      "blank": {
+        "frames": 806,
+        "blank_frames": [],
+        "pass": true
+      }
+    },
+    "scope": "decoded audition only; not final or creative approval",
+    "seconds": 14.53
+  }
+}

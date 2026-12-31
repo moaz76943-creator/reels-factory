@@ -1,0 +1,18 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="2.65" data-fps="30"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#242727}canvas{position:absolute;inset:0}#tag{position:absolute;top:90px;right:80px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 4px #222}.measure{position:absolute;left:0;width:100%;text-align:center;font:700 54px Arial;color:#fff;text-shadow:0 3px 10px #122;letter-spacing:.5px}#top{top:760px}#bottom{top:1510px}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas></canvas><div id="tag">SAMPLE • ILLUSTRATION</div><div class="measure" id="top"></div><div class="measure" id="bottom"></div><script type="module">
+import * as T from 'three';import {configureResolution} from './engine/render_resolution.mjs';
+const mode='C',r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:false});configureResolution(r,1080,1920,window.devicePixelRatio);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(36,1080/1920,.1,100);s.background=new T.Color(0x33464b);cam.position.set(.4,.3,9.8);cam.lookAt(0,0,0);
+const h=new T.HemisphereLight(0xfff3de,0x232f38,1.8);s.add(h);const l=new T.DirectionalLight(0xffe3c6,3);l.position.set(-4,6,6);s.add(l);const l2=new T.DirectionalLight(0xbceaff,2);l2.position.set(4,-2,4);s.add(l2);
+const m=(c)=>new T.MeshStandardMaterial({color:c,roughness:.8});const box=(x,y,z,c)=>new T.Mesh(new T.BoxGeometry(x,y,z),m(c));const floor=box(9,12,.12,0x345357);floor.position.z=-.36;s.add(floor);
+const stack=(n,palette)=>{const g=new T.Group();for(let i=0;i<n;i++){const a=box(1.85,1.05,.045,palette[i%palette.length]);a.position.z=.048*i;g.add(a)}return g};
+const white=[0xf4eddd,0xf4eddd,0xf4eddd,0xf4eddd],pal=[0x5f95a6,0xc7a870,0x40697d];
+const topA=stack(38,white),topB=stack(4,white),bottomA=stack(12,pal),bottomB=stack(12,pal);s.add(topA,topB,bottomA,bottomB);
+const e=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+gm.onFrame(t=>{let p=e((t-.03)/1.10);cam.position.x=.4-.25*p;cam.lookAt(0,0,0);
+if(mode==='A'){topA.position.set(-1.22,1.33,0);topA.rotation.set(-.2,.08,-.04);topB.position.set(1.22,1.33,0);topB.rotation.set(-.2,-.12,0);topB.scale.set(1,1,.6+.4*p);
+bottomA.position.set(-1.22,-1.05,0); bottomB.position.set(1.22,-1.05,0);bottomA.rotation.x=-.20;bottomB.rotation.x=-.20;bottomB.scale.z=1-.0383*p;document.querySelector('#top').textContent=t>.55?'73,000 B → 1,056 B':'TEXT FILE';document.querySelector('#bottom').textContent=t>.7?'127,682 B → 122,791 B':'JPEG PHOTO';}
+else{topA.visible=false;topB.visible=false;bottomA.position.set(-1.10,.40,0);bottomB.position.set(1.10,.40,0);bottomA.rotation.set(-.35,.25,-.10);bottomB.rotation.set(-.35,-.25,.10);bottomB.scale.z=1-.0383*p;let q=e((t-.8)/.9);cam.position.z=9.8-.50*q;cam.lookAt(0,.2,0);document.querySelector('#top').textContent='JPEG SAMPLE';document.querySelector('#bottom').textContent=t>.65?'127,682 B → 122,791 B':'SAME PHOTO';}
+r.render(s,cam)});
+</script></body></html>

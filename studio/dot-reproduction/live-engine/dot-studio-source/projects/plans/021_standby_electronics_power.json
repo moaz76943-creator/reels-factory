@@ -1,0 +1,173 @@
+{
+  "topic_id": "standby_electronics_power",
+  "category": "money_energy",
+  "viewer_problem": "Some nonessential electronics draw standby energy after ordinary shutdown",
+  "viewer_action": "Check device manual and safely use a rated switchable strip or built-in power setting on nonessential electronics after shutdown.",
+  "benefit": "May reduce standby waste where safe and compatible.",
+  "caveat": "No exact savings, no electrical modification, power meter only illustrative; do not unplug network, medical, refrigeration, alarm, recording or critical equipment; avoid unsuitable high-load appliances.",
+  "sources": [
+    {
+      "url": "https://www.energy.gov/cmei/femp/measuring-standby-power",
+      "supports": "Some electronics consume power when apparently off."
+    },
+    {
+      "url": "https://www.energystar.gov/products/recent_program_updates/low-no-cost-tips",
+      "supports": "Switchable power strip may safely disconnect nonessential computer peripherals after use; devices vary."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "ordinary home or device problem"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "safe, simple step without specialized tools"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "potential measurable practical benefit, dependent on situation"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "primary official consumer guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Off isn’t always zero.",
+      "visual_event": "Dark unbranded entertainment screen and safe power meter illustration showing remaining activity, then switch stops it.",
+      "surprise": "Device appears inactive but may still consume electricity.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "The screen is dark. Power remains.",
+      "visual_event": "Dark monitor and enclosed standby meter side by side.",
+      "surprise": "Off-looking behavior is not always complete disconnect.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Your electronics can still draw power.",
+      "visual_event": "Two nonessential devices with identical dark screens but one fully disconnected.",
+      "surprise": "Different power states with same appearance.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis; test actual three newly voiced samples and strict hook gate before selection.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.4,
+  "english_script": "Off isn’t always zero. Some electronics keep drawing a little electricity when they look switched off. The amount depends on the device and its settings. For nonessential equipment, check the manufacturer’s guidance and choose a safe, correctly rated switchable power strip or a built-in energy-saving mode after shutting down properly. Never disconnect equipment that needs continuous power. Savings vary, but reducing unnecessary standby consumption can help.",
+  "arabic_translation": "الإطفاء لا يعني دائماً صفراً. قد تستمر بعض الأجهزة الإلكترونية في استهلاك قدر قليل من الكهرباء حتى عندما تبدو مطفأة. وتعتمد الكمية على الجهاز وإعداداته. بالنسبة للمعدات غير الضرورية، راجع إرشادات الشركة المصنعة واختر مشترك كهرباء آمناً ومناسباً للقدرة وله مفتاح، أو وضع توفير الطاقة المدمج، بعد إيقاف الجهاز بشكل سليم. لا تفصل أي جهاز يحتاج إلى طاقة مستمرة. يختلف مقدار التوفير، لكن خفض الاستهلاك غير الضروري أثناء الاستعداد قد يساعد.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "standby_electronics_power_1",
+      "source_id": "dark_device_meter",
+      "visual_state": "dark TV with enclosed illustrative meter",
+      "observable_event": "activity indicator continues after screen goes dark",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "standby_electronics_power_2",
+      "source_id": "standby_device",
+      "visual_state": "neutral nonessential device macro",
+      "observable_event": "status light remains while display goes black",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "standby_electronics_power_3",
+      "source_id": "meter_cutaway",
+      "visual_state": "sealed consumer power monitor illustration",
+      "observable_event": "rotor moving slowly then holds, not actual watt measurement",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.5,
+      "composition_id": "standby_electronics_power_4",
+      "source_id": "two_devices",
+      "visual_state": "two generic peripheral devices",
+      "observable_event": "different indicators demonstrate different standby states",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 10.5,
+      "end_s": 13.4,
+      "composition_id": "standby_electronics_power_5",
+      "source_id": "manual",
+      "visual_state": "manual and closed device on table",
+      "observable_event": "booklet page turns, no writing baked",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 13.4,
+      "end_s": 16.2,
+      "composition_id": "standby_electronics_power_6",
+      "source_id": "safe_strip",
+      "visual_state": "closed rated switchable strip on desk",
+      "observable_event": "one device powers off via visible enclosed switch; no live pins or wiring",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 16.2,
+      "end_s": 19,
+      "composition_id": "standby_electronics_power_7",
+      "source_id": "built_in_mode",
+      "visual_state": "generic monitor controls represented as 3D knob",
+      "observable_event": "safe device mode shifts to lower activity",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 19,
+      "end_s": 21.8,
+      "composition_id": "standby_electronics_power_8",
+      "source_id": "continuous_power",
+      "visual_state": "fridge and router model in separate scene",
+      "observable_event": "always-on status remains unchanged; no disconnection",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 21.8,
+      "end_s": 24.6,
+      "composition_id": "standby_electronics_power_9",
+      "source_id": "variable_use",
+      "visual_state": "two plain closed consumer meters",
+      "observable_event": "one small activity and one resting, without invented numbers",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 24.6,
+      "end_s": 27.4,
+      "composition_id": "standby_electronics_power_10",
+      "source_id": "closing_desk",
+      "visual_state": "new original tidy switched-off work area",
+      "observable_event": "only the nonessential display’s standby glow fades",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    }
+  ],
+  "assets": "Original nonessential TV/monitor and safe enclosed switchable power strip photos; no visible socket internals, live wires, high voltage, dangerous objects, people, plants, logos or text baked. Any meter visual labeled ILLUSTRATION.",
+  "foley": "Native Kokoro am_michael only. Actual licensed CC0 physical contact/room sound timed to observable event, no music, -14 LUFS and peak <= -1 dBTP.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

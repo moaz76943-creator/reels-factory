@@ -1,0 +1,181 @@
+{
+  "topic_id": "automatic_security_updates",
+  "category": "practical_technology",
+  "viewer_problem": "Postponed security updates leave known software problems unfixed.",
+  "viewer_action": "Use the device or app’s built-in official update settings, enable automatic updates where available, and install important updates promptly.",
+  "benefit": "Fixes known security weaknesses and reduces exposure; not complete protection.",
+  "caveat": "Do not open unsolicited update links, show private data, or claim guarantees. Managed devices may require an administrator; use built-in settings or vendor official store. No fake exact UI or logos.",
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-Software-Updates-Tip-Sheet.pdf#page=1",
+      "supports": "CISA recommends install software updates promptly and enable automatic updates where available."
+    },
+    {
+      "url": "https://www.cisa.gov/sites/default/files/2024-02/CISA%20Community%20Bulletin%20January%202024.pdf#page=3",
+      "supports": "Software security patches address known risks; be cautious about unsolicited links."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "regular practical household or device issue"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "simple no purchase action with clear safety limits"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "concrete conditional resource or security benefit"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "official energy advice body or primary agency guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Updates fix known security gaps.",
+      "visual_event": "A layered physical enclosure has a visible gap; a carefully fitted tile moves into position before 1.5s.",
+      "surprise": "A small update can repair a known gap.",
+      "event_start_s": 0,
+      "event_visible_s": 1.25
+    },
+    {
+      "id": "B",
+      "line": "Stop postponing security updates.",
+      "visual_event": "Unbranded phone with an illustrated pending update screen transitions to completed while another stays pending.",
+      "surprise": "Avoid repeated delay.",
+      "event_start_s": 0,
+      "event_visible_s": 1.25
+    },
+    {
+      "id": "C",
+      "line": "Make security updates automatic.",
+      "visual_event": "Physical phone screen illustrates an update toggle changing while a laptop finishes independently.",
+      "surprise": "Convenience can reduce forgotten updates.",
+      "event_start_s": 0,
+      "event_visible_s": 1.25
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis only, test 3 distinct actual voiced openings, strict local gate.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.1,
+  "english_script": "Updates fix known security gaps. When you put off important software updates, those known problems may remain. Open the device's own settings and turn on automatic updates where available. Check updates for your browser and other apps too. Use the official settings or app store, not unexpected message links. If an update needs your attention, install it promptly. Updates help protect you, but they are not complete protection.",
+  "arabic_translation": "التحديثات تصلح ثغرات أمنية معروفة. عندما تؤجل تحديثات البرامج المهمة، قد تبقى تلك المشكلات بلا إصلاح. افتح إعدادات جهازك نفسه وفعّل التحديثات التلقائية حيثما أمكن. تحقق من تحديثات متصفحك والتطبيقات الأخرى أيضاً. استخدم الإعدادات الرسمية أو متجر التطبيقات بدلاً من روابط الرسائل غير المتوقعة. إذا احتاج تحديث إلى تدخلك، ثبّته بسرعة. تساعد التحديثات في حمايتك، لكنها ليست حماية كاملة.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "automatic_security_updates_1",
+      "source_id": "physical gap model",
+      "visual_state": "three dimensional enclosed device layer",
+      "observable_event": "fitted tile closes known visible gap, illustration label",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "automatic_security_updates_2",
+      "source_id": "pending phone",
+      "visual_state": "phone on table with neutral pending abstract screen",
+      "observable_event": "pending physical status cycles then pauses",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.3,
+      "composition_id": "automatic_security_updates_3",
+      "source_id": "official settings",
+      "visual_state": "unbranded device settings interface without text",
+      "observable_event": "settings surface scrolls to illustrative control",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 7.3,
+      "end_s": 10,
+      "composition_id": "automatic_security_updates_4",
+      "source_id": "automatic toggle",
+      "visual_state": "macro phone UI illustrative",
+      "observable_event": "toggle slides on within device screen, not exact platform UI",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 10,
+      "end_s": 12.7,
+      "composition_id": "automatic_security_updates_5",
+      "source_id": "browser",
+      "visual_state": "laptop and browser-like neutral panel within screen",
+      "observable_event": "app window transitions to completed state",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 12.7,
+      "end_s": 15.4,
+      "composition_id": "automatic_security_updates_6",
+      "source_id": "official source",
+      "visual_state": "phone official on-device store concept",
+      "observable_event": "installer panel remains within native device not message",
+      "event_type": "comparison",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 15.4,
+      "end_s": 18.1,
+      "composition_id": "automatic_security_updates_7",
+      "source_id": "unexpected link",
+      "visual_state": "separate message-like neutral card no text",
+      "observable_event": "card closes unselected while device settings remains",
+      "event_type": "comparison",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 18.1,
+      "end_s": 20.9,
+      "composition_id": "automatic_security_updates_8",
+      "source_id": "update progress",
+      "visual_state": "physical phone on charger",
+      "observable_event": "progress fills, illustration not guaranteed duration",
+      "event_type": "physical_change",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 20.9,
+      "end_s": 23.7,
+      "composition_id": "automatic_security_updates_9",
+      "source_id": "managed caveat",
+      "visual_state": "two independent devices one stays pending",
+      "observable_event": "one requires attention, no bypass",
+      "event_type": "comparison",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27.1,
+      "composition_id": "automatic_security_updates_10",
+      "source_id": "payoff",
+      "visual_state": "physical laptop closed and separate phone safe status",
+      "observable_event": "fitted protective layer settles with no absolute lock promise",
+      "event_type": "result",
+      "evidence_probe": "Review actual frames for this physical state change, visual clarity, and no fabricated measurement."
+    }
+  ],
+  "asset_plan": "Original realistic laptop and phone photos, actual animated screen surfaces and original physical metaphor, no people, faces, hands, logos, private information or real account details; 3D and original photo anchors. Do not copy any agency video or music.",
+  "audio_plan": {
+    "voice": "Kokoro-82M am_michael, verified local native path",
+    "foley": "CC0 physical contact only at visibly synchronized events; no music",
+    "music": "0%",
+    "rights": "source asset SHA and CC0 provenance required"
+  },
+  "output": "9:16 1080x1920 30fps, 94px transparent word-sync captions, mobile <4.85MB",
+  "status": "PLAN_ONLY_ASSETS_REQUIRED",
+  "dedup_scope": "Distinct from Dot local project topics; shared published registry unavailable, no global uniqueness claim",
+  "visual_constraints": "No humans, faces, hands, animals, living elements, unsafe objects, baked text, flat diagrams, arrows, logos, or protected media."
+}

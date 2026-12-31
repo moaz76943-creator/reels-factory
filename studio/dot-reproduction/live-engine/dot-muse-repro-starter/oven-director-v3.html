@@ -1,0 +1,82 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="26.8666666667" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#151514;font-family:Arial}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage{position:absolute;inset:0;perspective:4800px;perspective-origin:50% 45%;transform-origin:50% 47%}
+.cavity{clip-path:polygon(9.3% 25.25%,90.5% 25.25%,90.5% 60.7%,9.3% 60.7%)}
+.door{position:absolute;left:9.3%;top:25.5%;width:81.2%;height:35.5%;background:url('projects/oven_window_avoid_repeated_opening/work/oven-closed.png') no-repeat;background-size:1080px 1920px;background-position:-100.44px -489.60px;transform-origin:center bottom;transform-style:preserve-3d;backface-visibility:visible;box-shadow:0 11px 20px #0004}
+.heat{position:absolute;left:18%;top:27%;width:64%;height:42%;filter:blur(15px);opacity:0;background:radial-gradient(ellipse at 48% 72%,#ffe0a977 0%,#f3bf6550 40%,#ffffff00 73%);transform-origin:50% 70%;mix-blend-mode:screen;pointer-events:none}
+#closedComparison{visibility:hidden}
+#single{visibility:visible}
+#compareL,#compareR{position:absolute;top:250px;width:524px;height:931px;border:5px solid #252522;border-radius:16px;overflow:hidden;background:#151514}
+#compareL{left:9px}#compareR{right:9px}
+#compareL .stage,#compareR .stage{width:1080px;height:1920px;transform:scale(.477);transform-origin:0 0}
+#title{position:absolute;top:115px;left:60px;right:60px;text-align:center;font:800 62px Arial;color:#fff;text-shadow:0 4px 12px #000e,0 1px 3px #000,0 -1px 2px #000;line-height:1.06}
+#labels{position:absolute;left:45px;right:45px;top:1195px;display:flex;justify-content:space-around;text-shadow:0 3px 9px #000;color:white;font:800 44px Arial}
+#tag{position:absolute;top:35px;right:60px;color:white;font:700 24px Arial;text-shadow:0 2px 5px #000}
+#warmFlow{position:absolute;left:23%;top:23%;width:54%;height:42%;pointer-events:none;overflow:visible;opacity:0;mix-blend-mode:screen}#warmFlow i{position:absolute;bottom:4%;width:32%;height:62%;border-radius:55%;background:radial-gradient(ellipse,#e7b86e50 0%,#f5ca8639 32%,#eac38206 72%);filter:blur(14px)}#warmFlow i:nth-child(1){left:10%}#warmFlow i:nth-child(2){left:34%;height:80%}#warmFlow i:nth-child(3){left:58%}#darkGlass{position:absolute;left:19%;top:31%;width:61%;height:24%;background:#0f0e0a;opacity:0;mix-blend-mode:multiply;pointer-events:none}
+
+.scene2{position:absolute;inset:0;visibility:hidden;overflow:hidden;transform-origin:52% 42%;background:#211e1a}
+#controlStage,#manualStage{position:absolute;inset:0;transform-origin:65% 33%}
+#controlStage img,#manualStage img{width:100%;height:100%;object-fit:cover}
+#controlGlow{position:absolute;width:65px;height:65px;left:65%;top:25%;border-radius:50%;background:radial-gradient(circle,#ffce6d8a 0%,#ffc46c55 30%,#ffb00000 70%);opacity:0;mix-blend-mode:screen}
+#controlShade{position:absolute;width:73px;height:73px;left:65%;top:25%;border-radius:50%;background:radial-gradient(circle,#111e 0%,#1118 40%,transparent 74%);opacity:0}
+#manualStage{transform-origin:65% 48%}
+#manualTag{position:absolute;left:120px;right:90px;top:1255px;text-align:center;color:white;font:800 51px Arial;text-shadow:0 3px 9px #000}
+#timerStage{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+#timerBody{position:absolute;left:354px;top:210px;width:368px;height:368px;border-radius:50%;background:linear-gradient(135deg,#ebe4d8,#aba498 80%,#ece7d7);border:13px solid #46413c;box-shadow:0 20px 24px #0007;transform-origin:center}
+#timerDial{position:absolute;left:36px;top:36px;width:270px;height:270px;border-radius:50%;border:8px solid #d1cbbd;background:#413d37;box-shadow:inset 0 8px 20px #0007}
+#timerKnob{position:absolute;left:112px;top:112px;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#fff,#8a8174);border:3px solid #dad4c5;box-shadow:0 7px 12px #0008}
+#timerKnob:before{content:"";position:absolute;left:55px;top:12px;width:10px;height:35px;background:#34302a;border-radius:8px}
+#timerBadge{position:absolute;left:137px;right:137px;top:1240px;padding:22px;text-align:center;font:800 48px Arial;color:white;background:#272726b9;border-radius:18px}
+#temperatureNote{position:absolute;left:60px;right:60px;top:1180px;text-align:center;font:800 56px Arial;color:white;text-shadow:0 3px 10px #000}
+#sideStage,#glassStage{position:absolute;inset:0;transform-origin:53% 33%;}#detailHeat{position:absolute;left:19%;top:22%;width:64%;height:48%;mix-blend-mode:screen;pointer-events:none;}#detailHeat i{position:absolute;bottom:6%;width:30%;height:76%;border-radius:65%;background:radial-gradient(ellipse,#edd4a45f,#f7c17e33 40%,transparent 72%);filter:blur(18px);}#detailHeat i:nth-child(1){left:10%}#detailHeat i:nth-child(2){left:35%}#detailHeat i:nth-child(3){left:58%}#glassDark{position:absolute;inset:18% 6% 28% 5%;background:#0a0b0a;mix-blend-mode:multiply;opacity:0}#pairNote{position:absolute;left:60px;right:60px;top:1280px;text-align:center;font:800 45px Arial;color:white;text-shadow:0 2px 7px #000}
+</style></head><body>
+<div id="single" class="stage"><img class="full base" src="projects/oven_window_avoid_repeated_opening/work/oven-closed.png"><img class="full cavity" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png"><div class="door"></div><img class="full open" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png" style="opacity:0"><div class="heat"></div><div id="warmFlow"><i></i><i></i><i></i></div><div id="darkGlass"></div></div>
+<div id="closedComparison"><div id="compareL"><div class="stage"><img class="full base" src="projects/oven_window_avoid_repeated_opening/work/oven-closed.png"><img class="full cavity" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png"><div class="door"></div><img class="full open" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png" style="opacity:0"><div class="heat"></div></div></div><div id="compareR"><div class="stage"><img class="full" src="projects/oven_window_avoid_repeated_opening/work/oven-closed.png"></div></div></div>
+<div id="sideDetail" class="scene2"><div id="sideStage"><img class="full" src="projects/oven_window_avoid_repeated_opening/work/oven-side-open.png"><div id="detailHeat"><i></i><i></i><i></i></div></div></div><div id="glassDetail" class="scene2"><div id="glassStage"><img class="full" src="projects/oven_window_avoid_repeated_opening/work/oven-glass-macro.png"><div id="glassDark"></div></div></div><div id="controls" class="scene2"><div id="controlStage"><img src="projects/oven_window_avoid_repeated_opening/work/oven-controls.png"><div id="controlShade"></div><div id="controlGlow"></div></div><div id="temperatureNote"></div></div>
+<div id="manual" class="scene2"><div id="manualStage"><img src="projects/oven_window_avoid_repeated_opening/work/oven-cool-manual.png"></div><div id="manualTag"></div></div>
+<div id="timerStage" class="scene2"><img class="full" src="projects/oven_window_avoid_repeated_opening/work/oven-cool-manual.png" style="filter:brightness(.65)"><div id="timerBody"><div id="timerDial"></div><div id="timerKnob"></div></div><div id="timerBadge">FOLLOW THE RECIPE</div></div>
+<div id="pairNote"></div><div id="title"></div><div id="labels"><span id="leftlabel"></span><span id="rightlabel"></span></div><div id="tag">ILLUSTRATION</div>
+<script>
+const mode='E',$=s=>document.querySelector(s),es=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+function animateDoor(r,t,closing=false){let u=es((t-.03)/.73);if(closing)u=1-u;let door=r.querySelector('.door'),c=r.querySelector('.cavity'),o=r.querySelector('.open'),h=r.querySelector('.heat');door.style.transform='perspective(6000px) rotateX('+(-110*u)+'deg)';door.style.opacity=u>.92?0:1;c.style.opacity=u>.02?1:0;o.style.opacity=u>.92?1:0;h.style.opacity=(closing?1-u:u)*.9;h.style.transform='translateY('+(-150*es((t-.3)/1.2))+'px) scale('+(1+.35*es(t/1.8))+')';}
+const all=x=>[...document.querySelectorAll(x)],cl=x=>Math.max(0,Math.min(1,x));
+const setVis=(el,v)=>{el.style.visibility=v?'visible':'hidden';el.style.opacity=v?1:0;};
+function clear(){
+ setVis($('#single'),false);setVis($('#closedComparison'),false);setVis($('#labels'),false);all('.scene2').forEach(el=>setVis(el,false));
+ $('#single').style.transform='none';$('#darkGlass').style.opacity=0;$('#warmFlow').style.opacity=0;$('#pairNote').textContent='';$('#title').textContent='';
+}
+function single(t,kind,p){
+ setVis($('#single'),true);const root=$('#single');animateDoor(root,t,kind==='close');
+ if(kind==='closed')animateDoor(root,0);
+ if(kind==='open')animateDoor(root,1.1);
+ root.style.transform='scale('+(1+.08*p)+')';
+ if(kind==='closed')$('#warmFlow').style.opacity=0;
+ else {const u=es(t/.75);$('#warmFlow').style.opacity=u;all('#warmFlow i').forEach((el,i)=>{let q=cl((t-i*.07)/1.7);el.style.transform='translate3d('+((i-1)*95*q)+'px,'+(-360*q)+'px,0) scale('+(0.6+.8*q)+')';el.style.opacity=(1-.5*q)*u;});}
+}
+function pair(t,labels,p){setVis($('#closedComparison'),true);setVis($('#labels'),true);animateDoor($('#compareL'),t);$('#compareL').style.transform='translateY('+(-46*p)+'px) scale('+(1+.035*p)+')';$('#compareR').style.transform='translateY('+(46*p)+'px) scale('+(1-.045*p)+')';$('#leftlabel').textContent=labels[0];$('#rightlabel').textContent=labels[1];}
+function ctrl(p,on,label){
+ setVis($('#controls'),true);$('#controlStage').style.transform='scale('+(1.01+.14*p)+') translateX('+(-25*p)+'px)';$('#controlShade').style.opacity=1-on;$('#controlGlow').style.opacity=.14+.86*on;$('#temperatureNote').textContent=label;
+}
+function side(p){setVis($('#sideDetail'),true);$('#sideStage').style.transform='scale('+(1.02+.15*p)+') translateX('+(-32*p)+'px)';all('#detailHeat i').forEach((el,i)=>{let q=cl(p*1.3-i*.09);el.style.transform='translate3d('+((i-1)*95*q)+'px,'+(-420*q)+'px,0) scale('+(0.5+q)+')';el.style.opacity=1-.52*q;});}
+function glass(p,lit){setVis($('#glassDetail'),true);$('#glassStage').style.transform='scale('+(1+.16*p)+') translateX('+(22*p)+'px)';$('#glassDark').style.opacity=.82*(1-lit);}
+function book(p,label){setVis($('#manual'),true);$('#manualStage').style.transform='scale('+(1.02+.19*p)+') translateY('+(-32*p)+'px)';$('#manualTag').textContent=label;}
+gm.onFrame(t=>{
+ clear();let p=0;
+ if(t<1.15){p=cl(t/1.15);single(t,'moving',p);$('#title').textContent=t<.7?'STOP WASTING OVEN HEAT':'WARM AIR ESCAPES';}
+ else if(t<2.5){p=cl((t-1.15)/1.35);pair(1.0+p*.6,['HEAT ESCAPES','HEAT RETAINED'],p);$('#title').textContent='HEAT ESCAPES';}
+ else if(t<5.48){p=cl((t-2.5)/2.98);side(p);$('#title').textContent='HOT AIR LEAVES';}
+ else if(t<7.22){p=cl((t-5.48)/1.74);ctrl(p,es(p*1.5),'MAY NEED EXTRA ENERGY');}
+ else if(t<8.78){p=cl((t-7.22)/1.56);ctrl(p,.55+.45*es(p),'RECOVER THE TEMPERATURE');$('#controlStage').style.transform='scale('+(1.22-.12*p)+') translateX('+(36*p)+'px)';}
+ else if(t<10.78){p=cl((t-8.78)/2.0);single(p<.5?p*1.5:(p-.5)*1.5,p<.5?'moving':'close',p);$('#title').textContent='AVOID REPEATED CHECKS';}
+ else if(t<13.30){p=cl((t-10.78)/2.52);glass(p,es(p*1.7));$('#title').textContent='USE THE WINDOW AND LIGHT';}
+ else if(t<15.12){p=cl((t-13.30)/1.82);book(p,'FOLLOW THE MANUAL');$('#title').textContent='CLEANING THE WINDOW?';}
+ else if(t<17.56){p=cl((t-15.12)/2.44);setVis($('#timerStage'),true);$('#timerStage').querySelector('img').style.filter='brightness(.78)';$('#timerBody').style.transform='scale('+(0.88+.36*p)+') translateY('+(-55*p)+'px)';$('#timerKnob').style.transform='rotate('+(240-225*p)+'deg)';$('#timerStage').querySelector('img').style.transform='scale('+(1+.095*p)+') translateY('+(-28*p)+'px)';$('#timerBadge').textContent='WAIT UNTIL COOL';$('#title').textContent='LET THE OVEN COOL';}
+ else if(t<19.23){p=cl((t-17.56)/1.67);book(p,'FOLLOW YOUR RECIPE');$('#manualStage').style.transform='scale('+(1.18+.14*p)+') translateX('+(-38*p)+'px)';$('#title').textContent='OPEN WHEN NEEDED';}
+ else if(t<20.68){p=cl((t-19.23)/1.45);single((t-19.23),'moving',p);$('#title').textContent='OPEN WHEN NEEDED';}
+ else if(t<23.00){p=cl((t-20.68)/2.32);pair(.2+.7*es(p),['OPEN MORE OFTEN','OPEN WHEN NEEDED'],p);$('#compareL').style.transform='translateY('+(-65*p)+'px) scale('+(1+.07*p)+')';$('#compareR').style.transform='translateY('+(65*p)+'px) scale('+(1-.06*p)+')';$('#title').textContent='SAVINGS VARY';}
+ else if(t<25.12){p=cl((t-23)/2.12);single((t-23),'close',p);$('#warmFlow').style.opacity=.38*(1-p);$('#title').textContent='SKIP UNNECESSARY OPENINGS';}
+ else{p=cl((t-25.12)/1.7466667);glass(1-p,1);$('#title').textContent='KEEP THE HEAT INSIDE';}
+});
+</script></body></html>

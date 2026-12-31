@@ -1,0 +1,173 @@
+{
+  "topic_id": "double_sided_printing",
+  "category": "money_energy",
+  "viewer_problem": "Printing single-sided uses more physical sheets than necessary for many multipage documents.",
+  "viewer_action": "When paper is necessary, check the print dialog for two-sided/duplex printing; check preview and printer support.",
+  "benefit": "An even four-page document fits on two sheets rather than four if printed on both sides.",
+  "caveat": "Some forms, paper types and printers need one-sided printing; no universal savings, toner or energy claim. Printed paper represented by original abstract geometric colored patches, without text, brands, hands, or actual electronic interface labels.",
+  "sources": [
+    {
+      "url": "https://www.energystar.gov/products/imaging_equipment",
+      "supports": "Double-sided printing reduces physical pages needed; certified imaging equipment includes automatic duplexing."
+    },
+    {
+      "url": "https://www.epa.gov/sites/default/files/2013-09/documents/fec_automatic_duplexing.pdf#page=1",
+      "supports": "Look for two-sided/duplex settings in printer properties or manual; not all printers have support."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 4,
+      "reason": "Relevant to students and people who print multipage documents"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "One explicit print-setting choice"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Four-page example uses two rather than four sheets by arithmetic, not a universal cost promise"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ENERGY STAR and EPA advice"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Use half the paper.",
+      "visual_event": "Two printers race; four distinct pages arrive as four sheets on left, two double-sided sheets flip revealing the same abstract markings on right.",
+      "surprise": "Same four pages can take two sheets",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.4
+    },
+    {
+      "id": "B",
+      "line": "Print both sides, save paper.",
+      "visual_event": "Two blank sheets turn over exposing distinct original marks on both sides instead of two separate single-sided sheets.",
+      "surprise": "A second page fits on the back you normally leave blank",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "C",
+      "line": "Four pages. Only two sheets.",
+      "visual_event": "Paper stack physically splits and each of two sheets rotates to show contrasting mark on reverse, while the four-sheet stack stays separate.",
+      "surprise": "Same four pages, two visible sheets",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "C",
+  "hook_selection_reason": "Specific conditional numerical illustration not universal. Verify exact 4 printed sides and 2 physical sheets in actual hook. Audition all three actual native voice/videos before selecting.",
+  "benefit_clear_by_s": 2.0,
+  "duration_s": 27.0,
+  "english_script": "Four pages. Only two sheets. Printing on both sides can reduce how much paper you use. A four-page document can fit on two sheets instead of four. When you need to print, open the print settings. Look for two-sided printing, sometimes called duplex. Check the preview and whether your printer supports it. Use one-sided printing if the document or paper requires it. A small setting can make a real difference.",
+  "arabic_translation": "أربع صفحات. ورقتان فقط. يمكن للطباعة على الوجهين أن تقلل كمية الورق التي تستخدمها. يمكن طباعة مستند من أربع صفحات على ورقتين بدلًا من أربع. حين تحتاج إلى الطباعة، افتح إعدادات الطباعة. ابحث عن الطباعة على الوجهين، التي تسمى أحيانًا «دوبلكس». افحص المعاينة وتأكد مما إذا كانت طابعتك تدعمها. استخدم الطباعة على وجه واحد إذا كان المستند أو نوع الورق يتطلب ذلك. قد يُحدث إعداد بسيط فرقًا حقيقيًا.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "double_sided_printing_1",
+      "source_id": "double_sided_printing_original_1",
+      "visual_state": "side-by-side physical four single vs two double sheets",
+      "observable_event": "four abstract page markings distributed on two flipping sheets",
+      "event_type": "comparison",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "double_sided_printing_2",
+      "source_id": "double_sided_printing_original_2",
+      "visual_state": "macro printer output slot with blank sheet",
+      "observable_event": "sheet exits on smooth rollers, no internal exposed mechanics",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "double_sided_printing_3",
+      "source_id": "double_sided_printing_original_3",
+      "visual_state": "low-angle four-sheet fan on dark desktop",
+      "observable_event": "each page separates with a different neutral abstract shape",
+      "event_type": "physical_change",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.3,
+      "composition_id": "double_sided_printing_4",
+      "source_id": "double_sided_printing_original_4",
+      "visual_state": "two sheets held by rounded internal illustrative guide",
+      "observable_event": "each rotates to reveal two distinct faces",
+      "event_type": "result",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 10.3,
+      "end_s": 13.1,
+      "composition_id": "double_sided_printing_5",
+      "source_id": "double_sided_printing_original_5",
+      "visual_state": "generic printer device beside plain laptop with nontext generic interface control",
+      "observable_event": "one setting toggles visually using a physical rounded switch metaphor",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 13.1,
+      "end_s": 15.9,
+      "composition_id": "double_sided_printing_6",
+      "source_id": "double_sided_printing_original_6",
+      "visual_state": "detailed paper path model enclosed in smooth transparent housing",
+      "observable_event": "sheet reverses direction through safe generic guide and turns",
+      "event_type": "physical_change",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 15.9,
+      "end_s": 18.7,
+      "composition_id": "double_sided_printing_7",
+      "source_id": "double_sided_printing_original_7",
+      "visual_state": "two sheets in perspective beside original abstract preview thumbnails",
+      "observable_event": "order matches four printed sides, no UI text baked in",
+      "event_type": "comparison",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 18.7,
+      "end_s": 21.5,
+      "composition_id": "double_sided_printing_8",
+      "source_id": "double_sided_printing_original_8",
+      "visual_state": "single thick card and separate ordinary paper",
+      "observable_event": "thick card stays on one-sided tray while paper routed to double-sided stack",
+      "event_type": "comparison",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 21.5,
+      "end_s": 24.4,
+      "composition_id": "double_sided_printing_9",
+      "source_id": "double_sided_printing_original_9",
+      "visual_state": "two neat physical stacks on office counter",
+      "observable_event": "four sheets and two sheets descend into separate positions for clear comparison",
+      "event_type": "result",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    },
+    {
+      "start_s": 24.4,
+      "end_s": 27,
+      "composition_id": "double_sided_printing_10",
+      "source_id": "double_sided_printing_original_10",
+      "visual_state": "closed powered-idle generic printer with two sheets in tray",
+      "observable_event": "final stack settles, camera tracks actual edges",
+      "event_type": "result",
+      "evidence_probe": "Actual decoded action and exact physical sheet count, safe illustrative generic device, no baked text or fake savings."
+    }
+  ],
+  "assets": "Original imagegen photoreal printer/desk views and actual 3D thin paper surfaces with unique original abstract patches (no words). No user identity/logo/hands/sharp tools. Actual 3D paper bending/rotation and safe generic enclosed mechanism, no actual manufacturer design assertion. Distinct shots rather than repeated front printer photographs.",
+  "foley": "Native exact Kokoro am_michael only; CC0 quiet paper movement and physical device contact tied to visible action. Verify asset provenance and SHA; no music. -14 LUFS target, TP<=-1.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

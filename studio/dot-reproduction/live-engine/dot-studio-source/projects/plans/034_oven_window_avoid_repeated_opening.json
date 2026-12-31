@@ -1,0 +1,173 @@
+{
+  "topic_id": "oven_window_avoid_repeated_opening",
+  "category": "money_energy",
+  "viewer_problem": "Repeatedly opening an oven just to check progress lets hot air escape.",
+  "viewer_action": "When practical use the window and light while checking progress; open when recipe requires.",
+  "benefit": "Can reduce needless loss of heat and energy; exact amount varies.",
+  "caveat": "Not a food-safety test; do not advise modifying, touching, or testing a heated oven, never use oven to heat room, avoid human/food/living beings or exposed hot elements. All heat visualization simulated, no quantified savings.",
+  "sources": [
+    {
+      "url": "https://energysavingtrust.org.uk/top-five-tips-save-energy-kitchen/",
+      "supports": "Energy Saving Trust guidance on checking via window rather than repeated openings, to reduce hot air loss."
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2015/06/f22/residential_ovens_nopr.pdf#page=74",
+      "supports": "DOE residential oven analysis notes extra openings to inspect contents can increase energy usage; no fixed percentage asserted."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Common kitchen habit"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Use existing window and light when available"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Reduce unnecessary heat loss"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Authoritative guidance; visual model qualitative, not experiment"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Stop wasting oven heat.",
+      "visual_event": "Matched oven doors, one opens and heat haze spills out while other remains closed",
+      "surprise": "Just opening the door releases heat",
+      "event_start_s": 0.05,
+      "event_visible_s": 0.95
+    },
+    {
+      "id": "B",
+      "line": "Check dinner without opening.",
+      "visual_event": "Closed dark oven window lights up and reveals neutral dish inside",
+      "surprise": "See contents without releasing hot air",
+      "event_start_s": 0.12,
+      "event_visible_s": 1.1
+    },
+    {
+      "id": "C",
+      "line": "Keep the oven heat inside.",
+      "visual_event": "Open cavity visible warmth dissipates before door closes and warmth rebuilds",
+      "surprise": "The heat lost must be replaced",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.45
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Direct benefit and causal contrast; audition all three, reject unrealistic glowing heat or static labels.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 26,
+  "english_script": "Stop wasting oven heat. Every time you open the door to check progress, some hot air escapes. The oven may need extra energy to recover its temperature. Instead of constantly opening the door, use the window and oven light when available. Follow the recipe, and open when you actually need to. The amount of energy saved varies, but skipping unnecessary door openings keeps more heat inside.",
+  "arabic_translation": "لا تضيّع حرارة الفرن! كل مرة بتفتح الباب بس عشان تتفرج على اللي جواته، جزء من الهوا الساخن بطلع، وممكن يحتاج الفرن طاقة زيادة ليرجع لحرارته. بدل الفتح كل شوي، استخدم الزجاج والضو الداخلي إذا موجودين. التزم بالوصفة وافتح الباب لما تحتاج فعلاً. كمية التوفير بتختلف، لكن تقليل الفتحات غير الضرورية بخلي الحرارة جوّا الفرن.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "oven_1",
+      "source_id": "paired_oven",
+      "visual_state": "two matched ovens same modeled initial temperature; one door opens, other stays sealed",
+      "observable_event": "realistic heat-haze layer visibly escapes open cavity while closed window retains stable interior",
+      "event_type": "comparison",
+      "evidence_probe": "No flames, glowing exposed coils, food/person, numeric temperature comparison or universal savings; mark simulation."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.5,
+      "composition_id": "oven_2",
+      "source_id": "door_macro",
+      "visual_state": "rounded oven door hinged moving outward in conceptual 3D",
+      "observable_event": "door opens on hinge, warm air emerges and mixes with cooler room",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Hinge angle physically consistent; no sharp edges or hand."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7,
+      "composition_id": "oven_3",
+      "source_id": "air_detail",
+      "visual_state": "macro visible air-distortion over opening",
+      "observable_event": "heat distortion clears from cavity as plume spreads away",
+      "event_type": "material_detail",
+      "evidence_probe": "Qualitative illustrative effect, not measured thermal imaging."
+    },
+    {
+      "start_s": 7,
+      "end_s": 9.5,
+      "composition_id": "oven_4",
+      "source_id": "recover",
+      "visual_state": "closed oven with simulated thermostat and warm interior",
+      "observable_event": "controller indicator activates as cavity reheats",
+      "event_type": "physical_change",
+      "evidence_probe": "Generic indicator, not brand-specific timing or energy measurement."
+    },
+    {
+      "start_s": 9.5,
+      "end_s": 12,
+      "composition_id": "oven_5",
+      "source_id": "repeat_cost",
+      "visual_state": "three sequential short opening events in unique temporal sequence",
+      "observable_event": "each door movement triggers new escape; no fixed temperature or amount",
+      "event_type": "comparison",
+      "evidence_probe": "No repeated identical frames; no fake numerical claim."
+    },
+    {
+      "start_s": 12,
+      "end_s": 14.5,
+      "composition_id": "oven_6",
+      "source_id": "window",
+      "visual_state": "closed front oven window with dark interior and switchable light",
+      "observable_event": "oven light turns on and enclosed neutral ceramic dish becomes visible",
+      "event_type": "physical_change",
+      "evidence_probe": "Avoid literal food or unsafe contact, no hand."
+    },
+    {
+      "start_s": 14.5,
+      "end_s": 17.3,
+      "composition_id": "oven_7",
+      "source_id": "closeup_glass",
+      "visual_state": "close clean glass and enclosed rounded dish",
+      "observable_event": "camera sees inside while door remains closed; interior light changes",
+      "event_type": "material_detail",
+      "evidence_probe": "Physically plausible window reflection; avoid motion solely zoom."
+    },
+    {
+      "start_s": 17.3,
+      "end_s": 20,
+      "composition_id": "oven_8",
+      "source_id": "timer",
+      "visual_state": "generic oven timer with separately added readable label",
+      "observable_event": "timer counts down and lights completion indicator",
+      "event_type": "physical_change",
+      "evidence_probe": "No advice to rely solely on timer for doneness."
+    },
+    {
+      "start_s": 20,
+      "end_s": 23,
+      "composition_id": "oven_9",
+      "source_id": "necessary_open",
+      "visual_state": "closed door and generic completion indicator",
+      "observable_event": "one necessary modeled door opening after cooking sequence instead of repeated peeking",
+      "event_type": "comparison",
+      "evidence_probe": "No claim against opening when recipe/food safety calls for it."
+    },
+    {
+      "start_s": 23,
+      "end_s": 26,
+      "composition_id": "oven_10",
+      "source_id": "final",
+      "visual_state": "closed door, lamp on, qualitative retained heat",
+      "observable_event": "return to closed-door view and simple takeaway as light shifts",
+      "event_type": "result",
+      "evidence_probe": "No exact savings amount or promise."
+    }
+  ],
+  "asset_plan": "Original matched 3D oven model and real-look studio shots; CC0 textures/licenses recorded before production; custom hinge animation and non-numeric heat-haze. CC0 gentle mechanical latch Foley tied to actual hinge. Kokoro am_michael only. No music.",
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "No existing oven-window project or plan locally. Distinct from kettle, refrigerator seal and dryer lint; actual Muse and published registry unavailable."
+}

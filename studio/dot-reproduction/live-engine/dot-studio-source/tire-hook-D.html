@@ -1,0 +1,25 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111820}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tire{transform-origin:50% 58%}
+#door{transform-origin:61% 49%;visibility:hidden}
+#frame{position:absolute;left:580px;top:828px;width:149px;height:220px;border:4px solid #efcc99;border-radius:12px;box-shadow:0 0 0 8px #efcc9920,0 0 25px #efcc9950;opacity:0;transform-origin:center}
+#tag{position:absolute;right:85px;top:90px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style></head><body>
+<img id="tire" src="./projects/cold_tire_pressure/work/parked-tire.png">
+<div id="doorStage" style="position:absolute;inset:0"><img id="door" src="./projects/cold_tire_pressure/work/door-jamb.png"><div id="frame"></div></div>
+<div id="tag">ILLUSTRATION</div>
+<script>
+const tire=document.querySelector('#tire'),door=document.querySelector('#door'),stage=document.querySelector('#doorStage'),frame=document.querySelector('#frame');
+gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const p=e(t/.62),q=e((t-.60)/1.55);
+ tire.style.transform='scale('+(1.04+.28*p)+') translate('+(-32*p)+'px,'+(-16*p)+'px)';
+ stage.style.transform='scale('+(1.0+.65*q)+')';
+ stage.style.transformOrigin='61% 49%';
+ door.style.visibility=t<.63?'hidden':'visible';tire.style.visibility=t<.63?'visible':'hidden';
+ frame.style.opacity=.9*e((t-.79)/.24);frame.style.transform='scale('+(1.17-.17*e((t-.79)/.32))+')';
+});
+</script></body></html>

@@ -1,0 +1,181 @@
+{
+  "topic_id": "dishwasher_full_load",
+  "category": "money_energy",
+  "viewer_problem": "Repeated dishwasher cycles for small batches may use more resources",
+  "viewer_action": "Wait for a full load when practical, load as directed, without overcrowding.",
+  "benefit": "Fewer cycles for the same amount of dishes can reduce water and energy use.",
+  "caveat": "Dishwasher cycles and sensing differ; do not guarantee identical consumption or fixed savings. No sanitation claims or sharp utensils.",
+  "sources": [
+    {
+      "url": "https://www.energystar.gov/products/dishwashers",
+      "supports": "ENERGY STAR recommends running full loads because many units use roughly similar water and energy per cycle"
+    },
+    {
+      "url": "https://www.energystar.gov/products/recent_program_updates/low-no-cost-tips",
+      "supports": "Run when full and use air-dry option where appropriate"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common real everyday problem"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "specific safe step without unnecessary purchase"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "plausible practical benefit with stated limits"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "official primary consumer guidance verified"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Half full? Still a cycle.",
+      "visual_event": "Two identical dishwasher cutaways start spraying with sparse vs full racks; both use a cycle, no exact consumption metric.",
+      "surprise": "Small loads can mean additional cycles.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "One full load beats two.",
+      "visual_event": "Two half racks merge into one correctly loaded rack without overcrowding.",
+      "surprise": "Fewer cycles may save resources.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Wait until it is full.",
+      "visual_event": "A dishwasher rack visibly fills with ordinary plates, then closes.",
+      "surprise": "The simple no-cost action is batching.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Editorial hypothesis only; three distinct actual voiced hook samples and strict observed gate required before selection.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.2,
+  "english_script": "Half full? Still a cycle. Many dishwashers use roughly similar water and energy in a cycle whether the rack is half empty or full, though some machines adjust their use. Waiting for a full load when practical can mean fewer cycles for the same dishes. Load the racks as the manufacturer recommends. Leave room for water to circulate rather than squeezing dishes together. One well-loaded cycle can make better use of water and energy.",
+  "arabic_translation": "نصف ممتلئة؟ ما زالت دورة غسيل. تستهلك كثير من غسالات الصحون كمية متقاربة من الماء والطاقة في الدورة سواء كانت الرفوف نصف فارغة أو ممتلئة، مع أن بعض الأجهزة تعدّل استهلاكها. قد يؤدي انتظار حمولة كاملة عندما يكون ذلك عملياً إلى دورات أقل لغسل الصحون نفسها. رتّب الصحون بحسب توصيات الشركة المصنعة، واترك مجالاً لدوران الماء بدلاً من حشر الصحون معاً. يمكن لدورة محمّلة بشكل صحيح أن تستفيد من الماء والطاقة بصورة أفضل.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "dishwasher_full_load_1",
+      "source_id": "twin_washer",
+      "visual_state": "two split-view dishwasher cutaways sparse and full",
+      "observable_event": "both start an illustrative spray cycle",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.5,
+      "composition_id": "dishwasher_full_load_2",
+      "source_id": "door_macro",
+      "visual_state": "ordinary dishwasher rack begins opening",
+      "observable_event": "half rack slides forward with empty slots visible",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7.2,
+      "composition_id": "dishwasher_full_load_3",
+      "source_id": "full_rack",
+      "visual_state": "ceramic plates and cups on larger rack",
+      "observable_event": "remaining slots receive dishes with spacing",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.8,
+      "composition_id": "dishwasher_full_load_4",
+      "source_id": "cycle_mechanism",
+      "visual_state": "sealed dishwasher interior spray arm",
+      "observable_event": "gentle rotational water circulation around plates",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.4,
+      "composition_id": "dishwasher_full_load_5",
+      "source_id": "cycle_compare",
+      "visual_state": "separate two small rack runs vs one full rack",
+      "observable_event": "separate phases align into single planned load, not quantitative",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 12.4,
+      "end_s": 15.0,
+      "composition_id": "dishwasher_full_load_6",
+      "source_id": "load_photo",
+      "visual_state": "actual photo of correctly spaced plain ceramic plates",
+      "observable_event": "rack moves into appliance via 3D composite",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 15.0,
+      "end_s": 17.7,
+      "composition_id": "dishwasher_full_load_7",
+      "source_id": "manual",
+      "visual_state": "blank booklet near clean appliance",
+      "observable_event": "booklet opens and page turns, no written instructions fabricated",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 17.7,
+      "end_s": 20.4,
+      "composition_id": "dishwasher_full_load_8",
+      "source_id": "circulation",
+      "visual_state": "cutaway spaced plates",
+      "observable_event": "water paths physically circulate with visible clearance",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 20.4,
+      "end_s": 23.7,
+      "composition_id": "dishwasher_full_load_9",
+      "source_id": "overcrowded",
+      "visual_state": "two rack states no sharp utensils",
+      "observable_event": "overfilled rack remains visually distinct while spaced rack shown as preferred",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27.2,
+      "composition_id": "dishwasher_full_load_10",
+      "source_id": "final",
+      "visual_state": "closed well-loaded appliance",
+      "observable_event": "one cycle begins, resource saving conditional, no exact measurements",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    }
+  ],
+  "asset_plan": "Original appliance photos with ordinary round plates/cups only; no knives or forks, humans, plants, text. Use realistic safe water illustration and sealed appliance models.",
+  "audio_plan": {
+    "voice": "Kokoro-82M am_michael, local native verified",
+    "foley": "CC0 ceramic contact and water droplets synchronized to loading and circulation; no music.",
+    "music": "0%",
+    "rights": "CC0 physically motivated source hashes required; not generated music"
+  },
+  "output": "9:16, 1080x1920 30fps master, 94px transparent safe caption, mobile copy <4.85MB",
+  "status": "PLAN_ONLY_ASSETS_REQUIRED",
+  "dedup_scope": "Distinct from existing Dot local topics, Muse/publisher live registry not accessible; do not claim global dedup verified.",
+  "visual_constraints": "No humans, faces, hands, animals, living plants, outside greenery, sharp/dangerous items, logos, baked-in text, flat diagrams/arrows. Motion via real 3D objects and source-licensed photo anchors, no fake measurements."
+}

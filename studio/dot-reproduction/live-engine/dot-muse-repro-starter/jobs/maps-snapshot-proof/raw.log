@@ -1,0 +1,11 @@
+Chromium 141.0.7390.0
+givemotion: 1080x1920 30fps 2.00s (60 frames) → jobs/maps-snapshot-proof/raw.mp4 [mp4, 2 workers, beginframe]
+    2%  1/60 frames  1.0 fps  eta 62s
+   15%  9/60 frames  4.3 fps  eta 12s
+   28%  17/60 frames  5.4 fps  eta 8s
+   48%  29/60 frames  6.8 fps  eta 5s
+   63%  38/60 frames  7.1 fps  eta 3s
+   82%  49/60 frames  7.7 fps  eta 1s
+   95%  57/60 frames  7.4 fps  eta 0s
+  100%  60/60 frames  6.9 fps  eta 0s
+done in 13.3s (4.5 fps, 0 static frames reused) → jobs/maps-snapshot-proof/raw.mp4

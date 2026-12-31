@@ -1,0 +1,83 @@
+{
+  "name": "givemotion",
+  "version": "0.1.9",
+  "description": "Make videos with AI, free and open source (MIT). Lets AI agents like Claude Code, Codex and Cursor make motion graphics: the agent builds the video, checks its own frames and renders an MP4. Same input, same video; a change touches only what you asked for.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Leonardo Grigorio (https://github.com/leonardogrig)",
+  "homepage": "https://givemotion.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/givemotion/givemotion.git"
+  },
+  "bugs": "https://github.com/givemotion/givemotion/issues",
+  "bin": {
+    "givemotion": "src/cli.js"
+  },
+  "main": "src/api.js",
+  "types": "./src/types/api.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types/api.d.ts",
+      "default": "./src/api.js"
+    },
+    "./runtime": "./src/runtime/runtime.js",
+    "./preset.css": "./src/runtime/preset.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "blocks",
+    "templates",
+    "skills",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md",
+    "llms.txt",
+    "AGENTS.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "tsc -p . && node --test --test-concurrency=1 test/unit.test.js test/e2e.test.js test/features.test.js",
+    "typecheck": "tsc -p .",
+    "bench": "node src/cli.js bench",
+    "independence": "node test/policy/independence.mjs"
+  },
+  "keywords": [
+    "video",
+    "html-to-video",
+    "animation",
+    "motion-graphics",
+    "ai",
+    "agents",
+    "claude",
+    "render",
+    "mp4",
+    "ffmpeg",
+    "headless-chrome",
+    "ai-video",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "codex",
+    "agent-skills",
+    "motion-design",
+    "video-generation",
+    "programmatic-video",
+    "explainer-video",
+    "social-video",
+    "captions",
+    "data-visualization",
+    "open-source",
+    "free",
+    "mit"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

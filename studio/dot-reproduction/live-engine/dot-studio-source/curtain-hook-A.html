@@ -1,0 +1,47 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65">
+<head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17202a}canvas{position:absolute;inset:0}#tag{position:absolute;right:85px;top:90px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {panelMesh} from './engine/curtain_pleats.mjs';
+const R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:false,antialias:false});R.setSize(1080,1920,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(34,1080/1920,.1,50),pm=new T.PMREMGenerator(R),room=new RoomEnvironment();
+s.environment=pm.fromScene(room,.24).texture;room.dispose();pm.dispose();s.background=new T.Color(0x23303a);
+s.add(new T.HemisphereLight(0xe6eaf2,0x504232,.85));
+for(const [c,int,p] of [[0xffd5aa,1.65,[-5,3,5]],[0x8fc7ff,.9,[3,3,2]]]){const l=new T.DirectionalLight(c,int);l.position.set(...p);s.add(l)}
+const mat=(c,m=0,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const wall=mat(0x847f75,.02,.89),trim=mat(0xb3b7b7,.22,.42),metal=mat(0x77726a,.65,.5),glass=mat(0x2b4d71,.32,.20),floor=mat(0x51483e,.05,.91);
+const cloth=new T.MeshStandardMaterial({color:0xc8b8a0,roughness:.94,metalness:0,side:T.DoubleSide});
+cloth.onBeforeCompile=shader=>{
+ shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vFabric;').replace('#include <uv_vertex>','#include <uv_vertex>\nvFabric = uv;');
+ shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vFabric;').replace('#include <color_fragment>','#include <color_fragment>\nfloat weave=sin(vFabric.x*1884.9556)*sin(vFabric.y*1507.9645); diffuseColor.rgb *= 0.985+0.015*weave;');
+};
+function mesh(g,geo,m,x=0,y=0,z=0){const p=new T.Mesh(geo,m);p.position.set(x,y,z);g.add(p);return p}
+function box(g,w,h,d,m,x=0,y=0,z=0,r=.035){return mesh(g,new RoundedBoxGeometry(w,h,d,2,r),m,x,y,z)}
+const frame=new T.Group();s.add(frame);
+box(s,6.0,5.3,.22,wall,0,0,-.62,.04);box(s,5.8,.14,3.0,floor,0,-2.13,0,.04);
+box(frame,2.57,2.68,.10,glass,0,.16,-.43,.035);
+for(const x of [-1.31,1.31])box(frame,.12,2.80,.18,trim,x,.16,-.35,.025);
+for(const y of [-1.24,1.56])box(frame,2.73,.12,.18,trim,0,y,-.35,.025);
+box(frame,.065,2.62,.12,trim,0,.16,-.31,.015);
+box(frame,2.62,.055,.12,trim,0,.20,-.31,.014);
+box(frame,2.82,.085,.25,trim,0,-1.32,-.30,.025);
+const rod=mesh(s,new T.CylinderGeometry(.047,.047,2.96,32),metal,0,1.81,.29);rod.rotation.z=Math.PI/2;
+for(const x of [-1.53,1.53])mesh(s,new T.SphereGeometry(.072,20,16),metal,x,1.81,.29);
+const panel1=new T.Mesh(new T.BufferGeometry(),cloth),panel2=new T.Mesh(new T.BufferGeometry(),cloth);s.add(panel1,panel2);
+function updatePanel(panel,width,railX,side){
+ const data=panelMesh({width,height:2.95,clothLength:1.96,folds:5,cols:80,rows:24,railX,railY:1.75,side});
+ if(!panel.geometry.attributes.position){panel.geometry.setAttribute('position',new T.BufferAttribute(data.positions,3));panel.geometry.setAttribute('uv',new T.BufferAttribute(data.uv,2));panel.geometry.setIndex(new T.BufferAttribute(data.indices,1));}
+ else{panel.geometry.attributes.position.array.set(data.positions);panel.geometry.attributes.position.needsUpdate=true}
+ panel.geometry.computeVertexNormals();panel.geometry.computeBoundingSphere();panel.position.z=.25;
+}
+const clamps=[...Array(2)].map(()=>[...Array(6)].map(()=>{const t=mesh(s,new T.TorusGeometry(.057,.012,8,24),metal,0,1.80,.29);return t}));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const p=c(t/2.65),q=e((t-.08)/1.05),width=.33+1.03*q;
+ updatePanel(panel1,width,-1.38,1);updatePanel(panel2,width,1.38,-1);
+ for(let i=0;i<6;i++){clamps[0][i].position.x=-1.38+width*i/5;clamps[1][i].position.x=1.38-width*i/5}
+ cam.position.set(.35-.22*p,.7,7.8-.55*p);cam.lookAt(0,.10,0);R.render(s,cam);
+});
+</script></body></html>

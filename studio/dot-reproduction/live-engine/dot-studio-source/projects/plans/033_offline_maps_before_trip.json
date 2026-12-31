@@ -1,0 +1,172 @@
+{
+  "topic_id": "offline_maps_before_trip",
+  "category": "practical_technology",
+  "viewer_problem": "Internet connection may vanish during travel, leaving online navigation unavailable.",
+  "viewer_action": "Download the supported route area over a reliable connection before leaving and verify that the entire intended route is covered; update before the trip.",
+  "benefit": "A previously saved Google Maps area can support driving directions offline when the entire route is within the downloaded area.",
+  "caveat": "Availability varies by place. Google Maps offline does not provide live traffic or alternate driving routes, transit/walking/cycling directions. This is general planning, not real turn-by-turn advice or GPS guarantee; no personal locations, no actual driving, no humans or arrows.",
+  "sources": [
+    {
+      "url": "https://support.google.com/maps/answer/6291838?hl=en",
+      "supports": "Download a selected area before a trip; entire route must lie within saved map; offline limitations."
+    },
+    {
+      "url": "https://support.google.com/maps/answer/6291838?co=GENIE.PlatformiOS&hl=en",
+      "supports": "Same service supports selected areas on iOS; coverage and feature limitations."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Avoid being without navigation when signal drops"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Download area in advance and verify coverage"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Retain offline driving route in supported area"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Official service documentation, mock interface illustration not actual navigation test"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "No signal? Keep your map.",
+      "visual_event": "Generic phone loses signal while route remains saved, cut to recognizable 3D road model",
+      "surprise": "Map remains when connection vanishes",
+      "event_start_s": 0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Download maps before you leave.",
+      "visual_event": "3D region shrinks into realistic phone screen, saved status shown before connection drops",
+      "surprise": "Navigation prepared in advance",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.4
+    },
+    {
+      "id": "C",
+      "line": "Save maps for dead zones.",
+      "visual_event": "Two phones show area unavailable versus saved region using mock UI",
+      "surprise": "Same circumstances, one remains useful",
+      "event_start_s": 0.12,
+      "event_visible_s": 1.25
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Explicit signal-loss consequence and retained map; actual 3D road and phone must be recognizable, not flat diagram.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 26,
+  "english_script": "No signal? Keep your map. Before a trip, download the area in Google Maps while you still have a connection. Make sure the entire driving route is inside the saved area. Offline maps can still guide you on supported routes, but live traffic and alternate routes will not be available. Walking, cycling, and transit directions also need internet in Google Maps. Check the download before leaving and keep it updated.",
+  "arabic_translation": "انقطع الإنترنت؟ خريطة الطريق ممكن تضل معك. قبل الرحلة، نزّل المنطقة على خرائط Google والإنترنت متوفر. تأكد إن الطريق اللي رح تسوق فيه كله داخل المنطقة المحمّلة. الخرائط المحفوظة بتقدر تساعدك في القيادة بالمناطق المدعومة، بس معلومات الزحمة والطرق البديلة ما رح تظهر بدون إنترنت. كمان اتجاهات المشي والدراجات والمواصلات تحتاج اتصال في خرائط Google. تأكد من التحميل قبل ما تطلع وحدّث الخريطة.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "offline_1",
+      "source_id": "offline_route",
+      "visual_state": "model road and a phone, network indicator vanishes",
+      "observable_event": "phone retains downloaded route example after signal vanishes",
+      "event_type": "comparison",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.5,
+      "composition_id": "offline_2",
+      "source_id": "before_trip",
+      "visual_state": "realistic personal phone with generic maps interface",
+      "observable_event": "mock offline map option opens before trip",
+      "event_type": "physical_change",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7.0,
+      "composition_id": "offline_3",
+      "source_id": "area_select",
+      "visual_state": "3D model miniature road network and neutral buildings",
+      "observable_event": "one selected supported area highlights as phone screen changes",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 7,
+      "end_s": 9.8,
+      "composition_id": "offline_4",
+      "source_id": "download",
+      "visual_state": "larger phone photo showing generic download",
+      "observable_event": "progress completes and saved region card becomes visible",
+      "event_type": "result",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.4,
+      "composition_id": "offline_5",
+      "source_id": "storage",
+      "visual_state": "phone and generic storage settings screen",
+      "observable_event": "storage estimate appears; no invented bytes",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 12.4,
+      "end_s": 14.9,
+      "composition_id": "offline_6",
+      "source_id": "route_coverage",
+      "visual_state": "3D model neighborhood from different angle",
+      "observable_event": "covered entire road visible under transparent overlay, no arrows",
+      "event_type": "comparison",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 14.9,
+      "end_s": 17.5,
+      "composition_id": "offline_7",
+      "source_id": "offline_drive",
+      "visual_state": "parked phone on desk and separate model road",
+      "observable_event": "navigation mock retains route within supported area; no actual driving",
+      "event_type": "result",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 17.5,
+      "end_s": 20.2,
+      "composition_id": "offline_8",
+      "source_id": "limitations",
+      "visual_state": "generic map UI with two alternate grey controls",
+      "observable_event": "live traffic and alternative route indicators become unavailable",
+      "event_type": "physical_change",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 20.2,
+      "end_s": 23,
+      "composition_id": "offline_9",
+      "source_id": "update",
+      "visual_state": "distinct phone from side with saved map settings",
+      "observable_event": "update control becomes visible before next trip",
+      "event_type": "physical_change",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    },
+    {
+      "start_s": 23,
+      "end_s": 26,
+      "composition_id": "offline_10",
+      "source_id": "final",
+      "visual_state": "home desk map-enabled phone and closed travel pouch",
+      "observable_event": "offline map ready visible before departure, no guarantee",
+      "event_type": "result",
+      "evidence_probe": "Observe actual decoded screens / simulated 3D movement; no real geographic coordinates, driving or personal locations. No arrow or flat diagram."
+    }
+  ],
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "Locally distinct from router, passkeys, backup and ZIP; live published and Muse registry must be checked."
+}

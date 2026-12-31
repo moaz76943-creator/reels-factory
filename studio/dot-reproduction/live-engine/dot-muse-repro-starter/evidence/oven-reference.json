@@ -1,0 +1,322 @@
+{
+  "id": "034",
+  "delivery_number": 21,
+  "status": "LOCAL_REVIEW_SENT_14_47; owner explicit approval and Muse independent gates pending",
+  "local_review": {
+    "pass": true,
+    "master": {
+      "frames": 806,
+      "blank": {
+        "frames": 806,
+        "blank_frames": [],
+        "pass": true
+      },
+      "audio": {
+        "lufs": -14.0,
+        "true_peak_dbtp": -2.8,
+        "silences_over_045s": [],
+        "pass": true
+      },
+      "sha256": "271eb69ba7ec3616419f037aa025fb138d62ff663ecd9b38b13d41d6a7ecd376"
+    },
+    "mobile": {
+      "frames": 806,
+      "blank": {
+        "frames": 806,
+        "blank_frames": [],
+        "pass": true
+      },
+      "audio": {
+        "lufs": -14.1,
+        "true_peak_dbtp": -2.2,
+        "silences_over_045s": [],
+        "pass": true
+      },
+      "sha256": "aba60da53a668913c61fd86833ed7e7678d7d027fe340ae13c1cb28ee295768c"
+    },
+    "asr": {
+      "pass": true,
+      "source_words": 78,
+      "decoded_words": 78,
+      "exact_asr": true,
+      "within_180ms": 76,
+      "outliers": [
+        {
+          "word": "use",
+          "source": 10.82,
+          "decoded": 11.2,
+          "delta": 0.38
+        },
+        {
+          "word": "Follow",
+          "source": 17.56,
+          "decoded": 17.8,
+          "delta": 0.24
+        }
+      ]
+    },
+    "mobile_bytes": 4264066,
+    "status": "LOCAL_REVIEW_TECHNICAL_ONLY; watch actual frames and reject creative defects; never publish"
+  },
+  "raw_quality": {
+    "pass": true,
+    "metrics": {
+      "pulse": {
+        "duration_s": 27.0,
+        "pulses": 47,
+        "pulse_times_s": [
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.5,
+          7.0,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.5,
+          13.0,
+          13.5,
+          14.0,
+          14.5,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          17.0,
+          17.5,
+          18.0,
+          18.5,
+          19.0,
+          19.5,
+          20.0,
+          20.5,
+          21.0,
+          21.5,
+          22.0,
+          22.5,
+          23.0,
+          23.5,
+          24.0,
+          24.5,
+          25.0,
+          25.5,
+          26.0,
+          26.5
+        ],
+        "longest_gap_s": 2.0,
+        "longest_gap_window_s": [
+          7.0,
+          9.0
+        ],
+        "mean_diff": 21.83,
+        "defects": [],
+        "pass": true
+      },
+      "motion": {
+        "duration_s": 26.9,
+        "flashes_total": 8,
+        "worst_flashes_per_s": 1,
+        "stutter_cycles": 0,
+        "stutter_windows": [],
+        "defects": [],
+        "pass": true
+      },
+      "freeze": {
+        "windows": 261,
+        "max_ssim": 0.805135,
+        "threshold": 0.992,
+        "lag_s": 0.8,
+        "freeze_windows": [],
+        "pass": true
+      },
+      "blank": {
+        "frames": 806,
+        "blank_frames": [],
+        "pass": true
+      }
+    },
+    "scope": "decoded audition only; not final or creative approval",
+    "composition_advisory": {
+      "ranked_pairs": [
+        {
+          "shot_pair": [
+            7,
+            14
+          ],
+          "sample_times_s": [
+            12.4,
+            25.7
+          ],
+          "max_ssim": 0.9854,
+          "median_ssim": 0.7349
+        },
+        {
+          "shot_pair": [
+            1,
+            11
+          ],
+          "sample_times_s": [
+            1.0,
+            20.5
+          ],
+          "max_ssim": 0.9807,
+          "median_ssim": 0.822
+        },
+        {
+          "shot_pair": [
+            2,
+            12
+          ],
+          "sample_times_s": [
+            2.3,
+            22.2
+          ],
+          "max_ssim": 0.9452,
+          "median_ssim": 0.8123
+        },
+        {
+          "shot_pair": [
+            6,
+            11
+          ],
+          "sample_times_s": [
+            9.5,
+            19.7
+          ],
+          "max_ssim": 0.8942,
+          "median_ssim": 0.6513
+        },
+        {
+          "shot_pair": [
+            6,
+            13
+          ],
+          "sample_times_s": [
+            10.5,
+            24.8
+          ],
+          "max_ssim": 0.8854,
+          "median_ssim": 0.7646
+        }
+      ],
+      "pairs_compared": 78,
+      "scope": "Advisory only: prioritize manual review of similar compositions. Camera/crops, lighting, and unrelated symmetric objects can mislead."
+    },
+    "cadence": {
+      "pass": true,
+      "nominal_fps": "30",
+      "avg_fps": "30",
+      "required_fps": "30",
+      "scope": "Cadence metadata only. Render preview at intended native FPS; never upsample a low-FPS preview to pass."
+    },
+    "seconds": 12.56
+  },
+  "caption_pixels": {
+    "pass": true,
+    "frames": 806,
+    "expected_frames": 806,
+    "active": 715,
+    "bbox": [
+      275,
+      804,
+      1372,
+      1531
+    ],
+    "violations": [],
+    "fps": 30,
+    "elapsed_s": 15.183,
+    "scope": "Visible caption pixels rendered against black; no creative overlap or final AAC claim. Full cadence iff fps matches native."
+  },
+  "hook": {
+    "actual_hook_sample_sha256": [
+      "4f8e89245a51c86dc93be3977bb5523438d6b2bf57a550f88da75a98f984993d",
+      "bddd3a1a38535de740d8331fb1003bbc1abb7378ad57c8409d48f851dfd0fdd5",
+      "650ff493cb51cff509a3362c6a15c2599df4928a0558bd55b6ba7e861d5ae17a",
+      "a36a0f3169350a5f8308763685483b21a6abe4e1f3c3e2050cc32ec725e96c39",
+      "6c4f121fe86f6608104f5e88cdd8d6a8559ff2de46cfdc29b66fe349e34fdf86",
+      "d75f35f875e7efb8aba07e0b7619dc0f7ebf407f2464044852281daa100c9dca",
+      "f0e9357ac40999882cbdc2c25fbcb3a58b7a2fa764ed14ccf9219a90e23e8bba",
+      "7d717194a0115e1f785540a0ff29ed93d062029971b222d11447759c8242679e"
+    ],
+    "selected_hook_sha256": "7d717194a0115e1f785540a0ff29ed93d062029971b222d11447759c8242679e",
+    "benefit_phrase": "Stop wasting oven heat",
+    "decoded_words": [
+      {
+        "word": " Stop",
+        "start": 0.0,
+        "end": 0.76
+      },
+      {
+        "word": " wasting",
+        "start": 0.76,
+        "end": 1.08
+      },
+      {
+        "word": " oven",
+        "start": 1.08,
+        "end": 1.48
+      },
+      {
+        "word": " heat.",
+        "start": 1.48,
+        "end": 1.92
+      }
+    ],
+    "observed": {
+      "first_action_s": 0.25,
+      "result_visible_s": 0.75,
+      "motion_is_causal": true,
+      "evidence": "Corrected E-v2 actual sampled 4fps: door physically rotates down from bottom hinge, same ceramic dish remains, warm visual haze rises, cut to matched open and closed ovens at1.15. Qualitative illustration, not an actual thermal measurement."
+    },
+    "editorial": {
+      "recognizable_subject": {
+        "score": 4,
+        "evidence": "Photoreal matched oven asset, no people or flame."
+      },
+      "unexpected_event": {
+        "score": 3,
+        "evidence": "Hinge opening followed by visible paired effect."
+      },
+      "useful_promise": {
+        "score": 4,
+        "evidence": "Reduce wasted oven heat, actual first phrase by 2 seconds."
+      },
+      "causal_visual": {
+        "score": 3,
+        "evidence": "Matched open versus closed with conceptual warm air haze, not measured."
+      },
+      "clarity_and_pacing": {
+        "score": 3,
+        "evidence": "Full frame to contrast at1.15, label not absolute numeric claim."
+      }
+    },
+    "rejected": {
+      "A": "extreme perspective door geometry",
+      "B": "light only, no heat causal contrast",
+      "C": "distorted giant door",
+      "D": "warmth faint after macro open",
+      "D-v2": "improved warm haze, but static after opening",
+      "A-v2": "paired small subjects and no macro opening",
+      "E": "scene branch left both doors closed; E-v2 fixes"
+    },
+    "gate": {
+      "pass": true,
+      "errors": [],
+      "spoken_benefit_end_s": 1.92,
+      "editorial_score": 17,
+      "scope": "observed local review; no predicted views or Gemini approval"
+    }
+  },
+  "hook_aac_last_word_end_s": 1.48,
+  "editorial_limitation": "White title over light oven top relies on outline; visible but improve future contrast using source advisory; no formal audience success, Gemini, 20 tools or publishing claim."
+}

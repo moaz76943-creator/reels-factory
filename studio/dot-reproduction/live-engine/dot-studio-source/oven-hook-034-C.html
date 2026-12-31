@@ -1,0 +1,31 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="2.7" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#151514;font-family:Arial}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage{position:absolute;inset:0;perspective:1200px;perspective-origin:50% 45%;transform-origin:50% 47%}
+.cavity{clip-path:polygon(9.3% 25.25%,90.5% 25.25%,90.5% 60.7%,9.3% 60.7%)}
+.door{position:absolute;left:9.3%;top:25.5%;width:81.2%;height:35.5%;background:url('projects/oven_window_avoid_repeated_opening/work/oven-closed.png') no-repeat;background-size:1080px 1920px;background-position:-100.44px -489.60px;transform-origin:center bottom;transform-style:preserve-3d;backface-visibility:visible;box-shadow:0 11px 20px #0004}
+.heat{position:absolute;left:18%;top:27%;width:64%;height:42%;filter:blur(15px);opacity:0;background:radial-gradient(ellipse at 48% 72%,#ffd49c55 0%,#dba36133 40%,#ffffff00 73%);transform-origin:50% 70%;mix-blend-mode:screen;pointer-events:none}
+#closedComparison{visibility:hidden}
+#single{visibility:visible}
+#compareL,#compareR{position:absolute;top:290px;width:500px;height:888px;border:5px solid #252522;border-radius:16px;overflow:hidden;background:#151514}
+#compareL{left:26px}#compareR{right:26px}
+#compareL .stage,#compareR .stage{width:1080px;height:1920px;transform:scale(.454);transform-origin:0 0}
+#title{position:absolute;top:115px;left:60px;right:60px;text-align:center;font:800 69px Arial;color:#fff;text-shadow:0 4px 12px #000b;line-height:1.06}
+#labels{position:absolute;left:45px;right:45px;top:1195px;display:flex;justify-content:space-around;text-shadow:0 3px 9px #000;color:white;font:800 44px Arial}
+#tag{position:absolute;top:35px;right:60px;color:white;font:700 24px Arial;text-shadow:0 2px 5px #000}
+#darkGlass{position:absolute;left:19%;top:31%;width:61%;height:24%;background:#0f0e0a;opacity:0;mix-blend-mode:multiply;pointer-events:none}
+</style></head><body>
+<div id="single" class="stage"><img class="full base" src="projects/oven_window_avoid_repeated_opening/work/oven-closed.png"><img class="full cavity" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png"><div class="door"></div><img class="full open" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png" style="opacity:0"><div class="heat"></div><div id="darkGlass"></div></div>
+<div id="closedComparison"><div id="compareL"><div class="stage"><img class="full base" src="projects/oven_window_avoid_repeated_opening/work/oven-closed.png"><img class="full cavity" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png"><div class="door"></div><img class="full open" src="projects/oven_window_avoid_repeated_opening/work/oven-open.png" style="opacity:0"><div class="heat"></div></div></div><div id="compareR"><div class="stage"><img class="full" src="projects/oven_window_avoid_repeated_opening/work/oven-closed.png"></div></div></div>
+<div id="title"></div><div id="labels"><span id="leftlabel"></span><span id="rightlabel"></span></div><div id="tag">ILLUSTRATION</div>
+<script>
+const mode='C',$=s=>document.querySelector(s),es=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+function animateDoor(r,t,closing=false){let u=es((t-.03)/.73);if(closing)u=1-u;let door=r.querySelector('.door'),c=r.querySelector('.cavity'),o=r.querySelector('.open'),h=r.querySelector('.heat');door.style.transform='perspective(900px) rotateX('+(-79*u)+'deg)';door.style.opacity=u>.96?0:1;c.style.opacity=u>.02?1:0;o.style.opacity=u>.96?1:0;h.style.opacity=(closing?1-u:u)*.9;h.style.transform='translateY('+(-150*es((t-.3)/1.2))+'px) scale('+(1+.35*es(t/1.8))+')';}
+gm.onFrame(t=>{
+ const a=mode==='A';$('#single').style.visibility=a?'hidden':'visible';$('#closedComparison').style.visibility=a?'visible':'hidden';$('#labels').style.visibility=a?'visible':'hidden';$('#leftlabel').textContent='DOOR OPEN';$('#rightlabel').textContent='DOOR CLOSED';
+ if(mode==='A'){animateDoor($('#compareL'),t);$('#compareL').style.transform='translateY('+(-20*es((t-.6)/1.5))+'px)';$('#compareR').style.transform='translateY('+(20*es((t-.6)/1.5))+'px)';$('#title').textContent=t<.65?'STOP WASTING OVEN HEAT':'HEAT ESCAPES';}
+ else if(mode==='B'){animateDoor($('#single'),0);$('#darkGlass').style.opacity=.74*(1-es((t-.08)/.68));$('#single').style.transform='scale('+(1+.13*es(t/2.7))+')';$('#title').textContent=t<.6?'CHECK DINNER':'KEEP THE DOOR CLOSED';}
+ else{animateDoor($('#single'),t,true);$('#darkGlass').style.opacity=0;$('#single').style.transform='scale('+(1+.07*es(t/2.7))+')';$('#title').textContent='KEEP THE HEAT INSIDE';}
+});
+</script></body></html>

@@ -1,0 +1,173 @@
+{
+  "topic_id": "zip_files_when_useful",
+  "category": "practical_technology",
+  "viewer_problem": "Sending a group of loose files is inconvenient; people may expect ZIP to shrink every file.",
+  "viewer_action": "Compress suitable files into one ZIP for sharing, compare actual sizes, and extract before using if needed. Verify contents before deleting anything; do not open an unknown archive.",
+  "benefit": "ZIP bundles files and may reduce total bytes, especially for compressible inputs; already-compressed JPEGs often shrink little.",
+  "caveat": "No universal savings; archive overhead may make tiny or compressed files larger. No personal files/credentials, no deletion recommendations, no encryption guarantee.",
+  "sources": [
+    {
+      "url": "https://support.microsoft.com/en-gb/windows/experience/storage-filemanagement/zip-and-unzip-files?nochrome=true",
+      "supports": "ZIP bundles multiple files; JPEG collections may not become much smaller; compress/extract via File Explorer."
+    },
+    {
+      "url": "https://support.apple.com/en-euro/guide/mac-help/mchlp2528/27/mac/27",
+      "supports": "ZIP aids sharing, compress and extract using Finder."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 4,
+      "reason": "Useful for sharing documents and folders"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Compare actual size, then compress/extract"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "A single bundle and conditional space savings"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Official Microsoft/Apple docs and prospective local measured test"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "ZIP can save space.",
+      "visual_event": "Three original neutral file tokens physically slide into a single compact rounded archive case; beside them an already dense photo token stays similar in volume.",
+      "surprise": "Bundling is universal, shrinkage is not",
+      "event_start_s": 0,
+      "event_visible_s": 1.4
+    },
+    {
+      "id": "B",
+      "line": "One ZIP, many files.",
+      "visual_event": "Three separate objects enter a single hinged archive case which closes, then opens to reveal all three again.",
+      "surprise": "One transferable bundle, original contents still present",
+      "event_start_s": 0,
+      "event_visible_s": 1.4
+    },
+    {
+      "id": "C",
+      "line": "Photos may barely shrink.",
+      "visual_event": "Two equal rounded archive case examples try to compress; one contains loose repeating tokens, one dense photo-like token, and only loose tokens pack markedly smaller; actual measured file test before using any size comparison.",
+      "surprise": "Already compressed photo may not shrink by much",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "B",
+  "hook_selection_reason": "Concrete reliable transfer benefit and reversible physical action; actual native voice and visual auditions required. Avoid implying ZIP physically compresses every file.",
+  "benefit_clear_by_s": 2.0,
+  "duration_s": 27.1,
+  "english_script": "One ZIP, many files. A ZIP archive keeps several files together for easier sharing. Compressible files may also take up less space. But photos in JPEG format are already compressed, so a ZIP may barely shrink them. Compare the size before and after. Choose the compress or ZIP option for your files. The recipient can extract the contents. Check that every file opens correctly before removing any original.",
+  "arabic_translation": "ملف ZIP واحد، ملفات كثيرة. يجمع أرشيف ZIP عدة ملفات لتسهيل مشاركتها. وقد تشغل الملفات القابلة للضغط مساحة أقل أيضًا. لكن الصور بصيغة JPEG مضغوطة أصلًا، لذلك قد لا يقلل ZIP حجمها إلا قليلًا. قارن الحجم قبل الضغط وبعده. اختر خيار الضغط أو ZIP لملفاتك. يستطيع المستلم استخراج المحتويات. تأكد من فتح كل ملف بشكل صحيح قبل إزالة أي ملف أصلي.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "zip_files_when_useful_1",
+      "source_id": "zip_files_when_useful_asset_1",
+      "visual_state": "three isolated original file-like tokens become one archive case",
+      "observable_event": "case opens, tokens physically slide in, lid closes",
+      "event_type": "physical_change",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "zip_files_when_useful_2",
+      "source_id": "zip_files_when_useful_asset_2",
+      "visual_state": "generic dark laptop and separate file objects on desk",
+      "observable_event": "original objects arranged in a compact tray",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.4,
+      "composition_id": "zip_files_when_useful_3",
+      "source_id": "zip_files_when_useful_asset_3",
+      "visual_state": "abstract loose repeated original tiles",
+      "observable_event": "tiles pack closer with exact same count, visual analogy",
+      "event_type": "physical_change",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 7.4,
+      "end_s": 10.1,
+      "composition_id": "zip_files_when_useful_4",
+      "source_id": "zip_files_when_useful_asset_4",
+      "visual_state": "photo of original JPEG example image beside closed archive case",
+      "observable_event": "same image remains recognizably intact",
+      "event_type": "comparison",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 10.1,
+      "end_s": 12.8,
+      "composition_id": "zip_files_when_useful_5",
+      "source_id": "zip_files_when_useful_asset_5",
+      "visual_state": "already dense versus loose tokens in equal clear boxes",
+      "observable_event": "loose tiles group smaller while dense case nearly unchanged; only after actual local compression experiment",
+      "event_type": "comparison",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 12.8,
+      "end_s": 15.6,
+      "composition_id": "zip_files_when_useful_6",
+      "source_id": "zip_files_when_useful_asset_6",
+      "visual_state": "two separate neutral storage meter model cases",
+      "observable_event": "actual measured size comparison represented as conditional example with no fake numbers",
+      "event_type": "result",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 15.6,
+      "end_s": 18.4,
+      "composition_id": "zip_files_when_useful_7",
+      "source_id": "zip_files_when_useful_asset_7",
+      "visual_state": "generic laptop blank screen followed by rounded archive latch",
+      "observable_event": "latch closes mechanically, caption overlay names generic Compress/ZIP option",
+      "event_type": "physical_change",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 18.4,
+      "end_s": 21.1,
+      "composition_id": "zip_files_when_useful_8",
+      "source_id": "zip_files_when_useful_asset_8",
+      "visual_state": "single archive case opening on separate desk angle",
+      "observable_event": "all three distinct original tokens emerge unchanged",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 21.1,
+      "end_s": 24.0,
+      "composition_id": "zip_files_when_useful_9",
+      "source_id": "zip_files_when_useful_asset_9",
+      "visual_state": "original three items individually inspected in 3D cradle",
+      "observable_event": "same count and identity, no actual personal data",
+      "event_type": "result",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    },
+    {
+      "start_s": 24.0,
+      "end_s": 27.1,
+      "composition_id": "zip_files_when_useful_10",
+      "source_id": "zip_files_when_useful_asset_10",
+      "visual_state": "two intact sets one loose and one bundled",
+      "observable_event": "camera reveals both preserved, no erasure",
+      "event_type": "result",
+      "evidence_probe": "Actual motion physically readable, original assets only; no private data or fake size claims. Metaphor label as illustration."
+    }
+  ],
+  "assets": "Original photo/3D neutral rounded archive case and file-token metaphor, explicitly illustration. Use actual local nonpersonal synthetic TXT and generated JPEG for compression comparison before any number claim; no copyrighted image, no personal info, no UI labels baked.",
+  "foley": "Native Kokoro am_michael + only quiet physical CC0 contact for case/clasp and paper movement; -14 LUFS and zero music.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

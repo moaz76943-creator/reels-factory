@@ -1,0 +1,95 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="25.7"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#29231e}
+canvas{position:absolute;inset:0}.photo{position:absolute;inset:0;overflow:hidden;visibility:hidden;transform-origin:50% 50%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#printerpaper{z-index:1}
+#ui{position:absolute;left:12%;top:37%;width:69%;height:20%;background:#e8e8e7;color:#25272a;border-radius:18px;padding:28px;box-sizing:border-box;font:600 38px Arial;box-shadow:0 5px 18px #0003}
+#ui h3{font-size:45px;margin:0 0 30px}#ui .row{display:flex;align-items:center;justify-content:space-between;padding:24px 13px;border-radius:12px;background:#fff;margin:12px 0}
+#switch{width:86px;height:46px;border-radius:24px;background:#8b939a;position:relative;flex-shrink:0}#switch:after{content:"";background:#fff;width:36px;height:36px;position:absolute;left:5px;top:5px;border-radius:50%;transform:translateX(var(--shift,0px))}
+#tag{position:absolute;right:80px;top:88px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 5px #29231e}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas></canvas>
+<div class="photo" id="printer"><img src="./projects/double_sided_printing/work/printer-empty.png"><img id="printerpaper" src="./projects/double_sided_printing/work/printer-sheet.png"></div>
+<div class="photo" id="laptop"><img src="./projects/double_sided_printing/work/laptop-display.png"><div id="ui"><h3>Print settings</h3><div class="row">Two-sided printing <span id="switch"></span></div></div></div>
+<div class="photo" id="desk"><img src="./projects/double_sided_printing/work/paper-desk.png"></div><div class="photo" id="types"><img src="./projects/double_sided_printing/work/paper-types.png"></div>
+<div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {configureResolution} from './engine/render_resolution.mjs';import {PhotoVisibility} from './engine/photo_visibility.mjs';
+const canvas=document.querySelector('canvas'),R=new T.WebGLRenderer({canvas,antialias:false});configureResolution(R,1080,1920,window.devicePixelRatio);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const s=new T.Scene();s.background=new T.Color(0x392d26);const cam=new T.PerspectiveCamera(35,1080/1920,.1,30),pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.24).texture;s.environmentIntensity=.4;room.dispose();pm.dispose();
+const light=new T.DirectionalLight(0xffe6c8,2.5);light.position.set(-3,5,6);light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.camera.left=-4;light.shadow.camera.right=4;light.shadow.camera.top=4;light.shadow.camera.bottom=-4;light.shadow.bias=-.0003;s.add(light);s.add(new T.HemisphereLight(0xffffff,0x6b5442,.62));
+const loader=new T.TextureLoader(),table=new T.Mesh(new T.PlaneGeometry(9,12),new T.MeshStandardMaterial({color:0x66442c,roughness:.82}));table.position.z=-.11;table.receiveShadow=true;s.add(table);
+const wood=loader.loadAsync('./projects/double_sided_printing/work/printer-empty.png').then(x=>{x.colorSpace=T.SRGBColorSpace;x.offset.set(.02,.015);x.repeat.set(.96,.23);table.material.map=x;table.material.color.set(0xd7c8b7);table.material.needsUpdate=true});
+const palette=[0x365e72,0x9b562e,0x647d54,0x785a77],white=new T.MeshStandardMaterial({color:0xf6f3ea,roughness:.87}),steel=new T.MeshStandardMaterial({color:0x879399,metalness:.63,roughness:.46}),dark=new T.MeshStandardMaterial({color:0x32383b,metalness:.15,roughness:.8});
+function group(){let g=new T.Group();s.add(g);return g}
+function mark(g,n,back,w,h){
+ if(n<0)return;
+ const m=new T.MeshStandardMaterial({color:palette[n],roughness:.91,side:T.DoubleSide});
+ const geo=n===0?new T.CircleGeometry(.27,32):n===1?new T.PlaneGeometry(.50,.39):n===2?new T.CircleGeometry(.29,6):new T.PlaneGeometry(.41,.41);
+ const obj=new T.Mesh(geo,m);obj.scale.setScalar(w/1.16);obj.position.set(0,.19*h,back?-.009:.009);if(n===3)obj.rotation.z=Math.PI/4;g.add(obj);
+ const strip=new T.Mesh(new T.PlaneGeometry(.42*w,.065*h),m);strip.position.set(0,-.27*h,back?-.009:.009);g.add(strip);
+}
+function page(parent,w,h,front,back){const g=new T.Group();parent.add(g);const mesh=new T.Mesh(new T.BoxGeometry(w,h,.013),white);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);mark(g,front,false,w,h);mark(g,back,true,w,h);return g}
+function box(g,w,h,d,x,y,z,m,r=.04){const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,2,r),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o}
+const hookg=group(),single=[0,1,2,3].map(i=>page(hookg,.89,1.24,i,-1)),double=[page(hookg,.89,1.24,0,1),page(hookg,.89,1.24,2,3)];
+const stacks=group(),stackA=[0,1,2,3].map(i=>page(stacks,1.36,1.90,i,-1)),stackB=[page(stacks,1.36,1.90,0,1),page(stacks,1.36,1.90,2,3)];
+const pathg=group();box(pathg,2.75,2.65,.22,0,0,-.04,dark);
+for(let x of [-1.22,1.22])box(pathg,.16,2.65,.72,x,0,.35,steel);
+const rollers=[];
+for(let y of [-.69,.64]){const o=new T.Mesh(new T.CylinderGeometry(.22,.22,2.25,32),steel);o.rotation.z=Math.PI/2;o.position.set(0,y,.62);pathg.add(o);rollers.push(o)}
+const feed=new T.Mesh(new T.PlaneGeometry(1.65,2.25,12,35),new T.MeshStandardMaterial({color:0xf8f7eb,side:T.DoubleSide,roughness:.86}));let base=feed.geometry.attributes.position.array.slice();pathg.add(feed);
+const review=group(),previewPages=[0,1,2,3].map(i=>page(review,.95,1.34,i,-1));
+const flipg=group(),flipA=page(flipg,1.22,1.71,0,1),flipB=page(flipg,1.22,1.71,2,3);
+const output=group(),outA=page(output,1.40,1.96,0,1),outB=page(output,1.40,1.96,2,3);
+const finalg=group(),finalPaper=page(finalg,1.45,2.04,0,-1),thick=box(finalg,1.45,2.04,.09,0,-1.1,.1,new T.MeshStandardMaterial({color:0xebdcb5,roughness:.96}),.014);
+const scenes=[hookg,stacks,pathg,review,flipg,output,finalg],photos=new PhotoVisibility(canvas,Object.fromEntries(['printer','laptop','desk','types'].map(k=>[k,{element:document.querySelector('#'+k),opaqueRGB:true}])));
+gm.wait(Promise.all([wood,photos.preload(),...Array.from(document.querySelectorAll('.photo img')).map(x=>x.decode())]));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+function photo(k,scale,origin='50% 50%',dx=0,dy=0){let o=photos.select(k);o.style.transformOrigin=origin;o.style.transform='scale('+scale+') translate('+dx+'px,'+dy+'px)'}
+const cuts=[0,2.04,4.45,7.32,9.96,13.02,15.12,17.48,20.04,21.48,23.62,25.7];
+gm.onFrame(t=>{
+ photos.reset();scenes.forEach(x=>x.visible=false);
+ const i=Math.min(cuts.length-2,Math.max(0,cuts.findIndex((a,j)=>j<cuts.length-1&&t>=a&&t<cuts[j+1])));
+ const p=c((t-cuts[i])/(cuts[i+1]-cuts[i])),q=.35*p+.65*e(p);
+ cam.position.set(.75-.53*p,.95-.42*p,8.80-.16*p);cam.lookAt(0,.05,0);
+ if(i===0){
+  hookg.visible=true;let z=c(t/2.65),r=.25*z+.75*e(t/.52);
+  cam.position.set(.75-.53*z,.95-.42*z,8.80-.16*z);cam.lookAt(0,.05,0);
+  for(let j=0;j<4;j++){let o=single[j],tx=(j%2-.5)*1.21,ty=(1-Math.floor(j/2))*1.41+.42;o.position.set(tx*(.28+.72*r),ty+(j-1.5)*.07*(1-r),.06+j*.033*(1-r));o.rotation.set(-.05,-.03,(-.12+j*.08)*(1-r))}
+  for(let j=0;j<2;j++){let o=double[j],f=e((t-.11-j*.13)/.92);o.position.set((j-.5)*1.31,-1.40,.10+.42*Math.sin(Math.PI*f));o.rotation.set(.10*Math.sin(Math.PI*f),Math.PI*f,0)}
+ }else if(i===1){
+  photo('printer',1.015+.09*p,'50% 50%',-8*p,0);
+  const r=e((t-cuts[i])/.95);
+  document.querySelector('#printerpaper').style.clipPath='polygon(12% 44%,81% 43%,98% '+(47+17*r)+'%,12% '+(47+17*r)+'%)';
+ }else if(i===2){
+  stacks.visible=true;cam.position.set(2.85-1.2*p,1.9-.27*p,7.6-.20*p);cam.lookAt(0,0,0);
+  for(let j=0;j<4;j++){let o=stackA[j];o.position.set(-.48+.13*j*q,1.13-.11*j*q,.05+j*.04);o.rotation.set(.02,0,-.05*j*q)}
+  for(let j=0;j<2;j++){let o=stackB[j];o.position.set(.45+.13*j*q,-1.08+.14*j*q,.05+j*.05);o.rotation.set(0,Math.PI*(j===1?e(p):0),.05*j)}
+ }else if(i===3){
+  photo('laptop',1.10+.11*p,'50% 47%',0,-10*p);let sw=document.querySelector('#switch');sw.style.background=q>.55?'#277e57':'#8b939a';sw.style.setProperty('--shift',40*e((p-.38)/.22)+'px');
+ }else if(i===4){
+  pathg.visible=true;cam.position.set(2.15-.7*p,1.25-.35*p,7.2-.26*p);cam.lookAt(0,0,0);
+  for(const [j,o] of rollers.entries())o.rotation.y=(j?1:-1)*t*3.2;
+  const arr=feed.geometry.attributes.position.array;
+  for(let j=0;j<arr.length;j+=3){let y=base[j+1];arr[j]=base[j];arr[j+1]=y*.78+(.80-1.6*q);arr[j+2]=.56+.29*Math.sin(2.9*y+4*q)+.04*Math.cos(y*5)}
+  feed.geometry.attributes.position.needsUpdate=true;feed.geometry.computeVertexNormals();
+ }else if(i===5){
+  review.visible=true;cam.position.set(-1.9+.7*p,1.25-.33*p,7.8-.15*p);cam.lookAt(0,.04,0);
+  for(let j=0;j<4;j++){let o=previewPages[j];o.position.set((j%2-.5)*1.20,(1-Math.floor(j/2))*1.43-.70,.05+.14*Math.sin(Math.PI*(q+j*.13)));o.rotation.set(0,0,-.08+.16*q)}
+ }else if(i===6){
+  flipg.visible=true;cam.position.set(1.5-.7*p,1.25-.45*p,7.8-.22*p);cam.lookAt(0,0,0);
+  flipA.position.set(0,1.20,.06+.4*Math.sin(Math.PI*q));flipB.position.set(0,-1.08,.06+.4*Math.sin(Math.PI*q));flipA.rotation.set(0,Math.PI*q,0);flipB.rotation.set(Math.PI*q,0,0);
+ }else if(i===7){
+  photo('desk',1.02+.15*p,'50% 56%',-12*p,-9*p);
+ }else if(i===8){
+  output.visible=true;cam.position.set(-3.1+.65*p,1.74-.39*p,6.4-.20*p);cam.lookAt(0,0,0);
+  outA.position.set(-.60,.32,.09);outA.rotation.set(0,0,-.14);outB.position.set(.48-.52*q,-.30+.12*q,.09+.28*(1-q));outB.rotation.set(.10*(1-q),Math.PI, .15-.10*q);
+ }else if(i===9)photo('types',1.01+.12*p,'48% 50%',-8*p,-12*p)
+ else{
+  finalg.visible=true;cam.position.set(2.8-.6*p,1.5-.25*p,7.0-.30*p);cam.lookAt(0,0,0);
+  finalPaper.position.set(0,1.01,.06+.24*Math.sin(Math.PI*q));finalPaper.rotation.set(0,Math.PI*q,0);thick.position.y=-1.20;
+ }
+ photos.draw3D(()=>R.render(s,cam));
+});
+</script></body></html>

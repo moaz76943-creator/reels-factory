@@ -1,0 +1,64 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="4"><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 45% 35%,#536475 0%,#24313e 42%,#10151d 85%)}canvas{display:block;width:100%;height:100%}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas id="scene"></canvas><script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const L=1080,H=1920, renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:false,alpha:true});
+renderer.setPixelRatio(Math.min(1,window.devicePixelRatio||1));renderer.setSize(L,H,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.91;
+const scene=new T.Scene();scene.background=null;
+const camera=new T.PerspectiveCamera(36,L/H,.1,100);
+function lamp(color,intensity,pos){const a=new T.DirectionalLight(color,intensity);a.position.set(...pos);scene.add(a);}
+scene.add(new T.HemisphereLight(0xd8eaff,0x253041,1.1));lamp(0xfff1d6,2.0,[1,5,5]);lamp(0x76baff,1.5,[-4,2,-4]);lamp(0xe3eff3,.75,[4,1,1]);
+const mat=(color,roughness,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const shell=mat(0xe2e1d9,.38,.04),rim=mat(0x45535d,.5,.25),rubber=mat(0x252c31,.75),paper=mat(0xd7cead,.92),dirty=mat(0x7d715a,.93),mesh=mat(0x35464d,.5,.4),copper=mat(0xc9905f,.36,.7);
+const rig=new T.Group();scene.add(rig);
+function box(parent,w,h,d,x,y,z,m,r=.03){const a=new T.Mesh(r>.02?new RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d),m);a.position.set(x,y,z);parent.add(a);return a;}
+const housing=new T.Group();rig.add(housing);
+// Offline one-time CPU Boolean output: no CSG computation during rendering.
+gm.wait(fetch('projects/ac_filter_efficiency/housing.geo.json').then(r=>{if(!r.ok)throw Error('housing geometry missing');return r.json()}).then(g=>{
+ const geometry=new T.BufferGeometryLoader().parse(g);
+ const cutHousing=new T.Mesh(geometry,shell);
+ housing.add(cutHousing);
+}));
+const cover=new T.Group();rig.add(cover);box(cover,2.54,.16,1.25,0,.48,0,shell,.065);
+box(cover,2.51,.76,.13,0,.10,.56,shell,.05);
+box(cover,2.38,.035,.018,0,-.245,.628,rim,.01);
+box(cover,.29,.105,.026,1.02,-.10,.629,rim,.024);
+for(let i=0;i<14;i++)box(cover,.10,.024,.012,-1.05+i*.16,.57,.02,rim,.009);
+const louvres=new T.Group();rig.add(louvres);
+box(louvres,2.30,.07,.13,0,-.46,.605,rubber,.015);
+box(louvres,2.30,.07,.13,0,-.20,.605,rubber,.015);
+for(let i=0;i<14;i++) box(louvres,.12,.24,.11,-1.01+i*.155,-.32,.61,rim,.018);
+function filter(m){
+ const f=new T.Group();rig.add(f);box(f,2.16,.07,.10,0,.05,.48,rim);box(f,2.16,.07,.10,0,.05,-.48,rim);
+ for(let side of [-1,1])box(f,.10,.08,.89,side*1.03,.05,0,rim);
+ const points=[];for(let i=0;i<=48;i++){let x=-.97+i*1.94/48,y=i%2===0?.14:-.05;points.push(new T.Vector2(x,y))}
+ const shape=new T.Shape();shape.moveTo(points[0].x,points[0].y);
+ for(let i=1;i<points.length;i++)shape.lineTo(points[i].x,points[i].y);
+ for(let i=points.length-1;i>=0;i--)shape.lineTo(points[i].x,points[i].y-.018);
+ shape.closePath();const g=new T.ExtrudeGeometry(shape,{depth:.88,bevelEnabled:false});const pleats=new T.Mesh(g,m);pleats.position.z=-.44;f.add(pleats);return f;
+}
+const clean=filter(paper),clog=filter(dirty);
+const coils=new T.Group();rig.add(coils);
+const fins=new T.InstancedMesh(new T.BoxGeometry(.017,.56,.62),mesh,40);
+const fio=new T.Object3D();for(let i=0;i<40;i++){fio.position.set(-.98+i*.050,-.13,-.12);fio.updateMatrix();fins.setMatrixAt(i,fio.matrix)}coils.add(fins);
+for(let i=0;i<3;i++){const pipe=new T.Mesh(new T.CylinderGeometry(.027,.027,2.04,12),copper);pipe.rotation.z=Math.PI/2;pipe.position.set(0,-.3+i*.16,.11);coils.add(pipe)}
+const dust=new T.Group();clog.add(dust);let seed=11;
+const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const crumb=new T.IcosahedronGeometry(.018,0);const flecks=new T.InstancedMesh(crumb,mat(0x696456,.99),950),dummy=new T.Object3D();
+for(let i=0;i<950;i++){let x=-.94+1.88*rand(),z=-.40+.8*rand(),y=.18+rand()*.018;dummy.position.set(x,y,z);dummy.scale.set(.6+rand()*2,.25+rand()*.5,.7+rand()*2);dummy.rotation.set(rand()*3,rand()*3,rand()*3);dummy.updateMatrix();flecks.setMatrixAt(i,dummy.matrix)}dust.add(flecks);
+const clamp=x=>Math.max(0,Math.min(1,x));const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+gm.onFrame(t=>{
+ // Closed appliance separates into genuine 3D shell, filter and heat exchanger; no electrical repair instructions.
+ const reveal=smooth(t/1.55),swap=smooth((t-2.2)/1.8);
+ cover.position.set(0,1.06*reveal,-.70*reveal);cover.rotation.x=-.50*reveal;
+ clog.position.set(-2.7*swap,.20+.64*reveal,.04);clean.position.set(2.7*(1-swap),.20+.64*reveal,.04);
+ clean.visible=t>=2.15;clog.visible=t<3.99;coils.position.y=.06+.20*reveal;coils.position.z=.05;
+ rig.rotation.set(-.08,.22-.36*clamp(t/4),-.24+.12*reveal);
+ let target=new T.Vector3(0,.25+.48*reveal,0);
+ const macro=smooth((t-2.15)/.7);
+camera.position.set(2.3-1.2*reveal,1.6+3.1*reveal,8.7-.65*clamp(t/4));
+camera.position.lerp(new T.Vector3(.75,3.45,5.5),macro);
+target.lerp(new T.Vector3(0,.63,.10),macro);
+camera.lookAt(target);
+ renderer.render(scene,camera);
+});
+</script></body></html>

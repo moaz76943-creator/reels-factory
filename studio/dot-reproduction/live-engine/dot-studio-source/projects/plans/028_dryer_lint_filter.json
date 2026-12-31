@@ -1,0 +1,170 @@
+{
+  "topic_id": "dryer_lint_filter",
+  "category": "money_energy",
+  "viewer_problem": "Lint coating the removable dryer filter can restrict airflow and reduce efficiency.",
+  "viewer_action": "Turn dryer off, follow its manual for the removable lint filter; clean it before/after each load and use it properly installed.",
+  "benefit": "Clear airflow supports efficiency and safer use, with no numerical saving or prevention guarantee.",
+  "caveat": "No flames, heat hazards, internal electrical parts, actual running dryer, unsafe demonstration or dismantling. Follow manufacturer instructions; for duct/service concerns consult qualified technician.",
+  "sources": [
+    {
+      "url": "https://www.energystar.gov/products/clothes_dryers",
+      "supports": "Cleaning lint filter after each load supports air circulation and dryer efficiency."
+    },
+    {
+      "url": "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf#page=1",
+      "supports": "Clean filter before and after each cycle; never use without filter; professional service and vent condition."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Routine laundry task"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "One concrete recurring maintenance action"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "Conditional efficiency and safety benefit, no quantified promise"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Official energy and fire-safety agencies"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Clean this before every load.",
+      "visual_event": "A thick lint sheet visibly lifts from the mesh, exposing clean holes",
+      "surprise": "A nearly invisible obstruction blocks airflow",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.35
+    },
+    {
+      "id": "B",
+      "line": "Your dryer needs clear airflow.",
+      "visual_event": "Two physical filter meshes face contrasting airflow shown by light fabric ribbons",
+      "surprise": "A thin layer restricts moving air",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.35
+    },
+    {
+      "id": "C",
+      "line": "A clogged filter wastes energy.",
+      "visual_event": "Macro lint blocks mesh, then a physical reveal shows open mesh behind it",
+      "surprise": "A small layer changes drying efficiency",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.35
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis only: physical lint peel and open mesh reveal can be recognized immediately; three actual voiced auditions required.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27,
+  "english_script": "Clean this before every load. Lint builds up on the dryer filter and can restrict airflow. A clean filter helps air circulate, so the dryer can work more efficiently. Turn the dryer off and follow the manual for cleaning its lint filter. Clean it before and after each load. Never run the dryer without the filter installed. Have a qualified professional check any blocked vent or service issue.",
+  "arabic_translation": "نظّف هذا قبل كل حمولة. يتراكم الوبر على فلتر المجفف وقد يعيق تدفق الهواء. يساعد الفلتر النظيف على دوران الهواء، كي يعمل المجفف بكفاءة أفضل. أطفئ المجفف واتبع دليل الاستخدام لتنظيف فلتر الوبر. نظّفه قبل كل حمولة وبعدها. لا تشغّل المجفف أبداً دون تركيب الفلتر. اطلب من مختص مؤهل فحص أي انسداد في فتحة التهوية أو مشكلة تتطلب الصيانة.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "dryer_lint_filter_1",
+      "source_id": "lint_peel",
+      "visual_state": "Macro dryer mesh with accumulated gray lint",
+      "observable_event": "Illustrative lint sheet lifts, exposes previously covered clean holes",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "dryer_lint_filter_2",
+      "source_id": "dryer_off",
+      "visual_state": "Parked powered-off dryer, door open and filter housing visible",
+      "observable_event": "Camera reveals the exact generic removable mesh location through the opening",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.4,
+      "composition_id": "dryer_lint_filter_3",
+      "source_id": "mesh_macro",
+      "visual_state": "Clean mesh and lint-covered mesh on studio surface",
+      "observable_event": "Light passes through open pores while blocked pores remain opaque",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 7.4,
+      "end_s": 10.1,
+      "composition_id": "dryer_lint_filter_4",
+      "source_id": "airflow",
+      "visual_state": "Enclosed transparent illustration of two mesh samples and lightweight fabric strips",
+      "observable_event": "One strip moves more freely downstream of clean sample; no actual measured values",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 10.1,
+      "end_s": 12.8,
+      "composition_id": "dryer_lint_filter_5",
+      "source_id": "lint_texture",
+      "visual_state": "Lint removed from model filter in close-up",
+      "observable_event": "Clump separates as a single dry layer, no hands or pointed objects shown",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 12.8,
+      "end_s": 15.5,
+      "composition_id": "dryer_lint_filter_6",
+      "source_id": "clean_mesh",
+      "visual_state": "Mesh held upright in a generic appliance housing",
+      "observable_event": "Clean generic filter slides into its matched slot, appliance off",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 15.5,
+      "end_s": 18.2,
+      "composition_id": "dryer_lint_filter_7",
+      "source_id": "laundry_drum",
+      "visual_state": "Different dry fabric folds in a stationary open drum",
+      "observable_event": "Open drum and filter shown together to tie action to laundry routine",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 18.2,
+      "end_s": 20.9,
+      "composition_id": "dryer_lint_filter_8",
+      "source_id": "routine",
+      "visual_state": "Physical flip calendar beside different folded dry cloths",
+      "observable_event": "Calendar page physically flips to represent every load, not a fixed schedule",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 20.9,
+      "end_s": 23.6,
+      "composition_id": "dryer_lint_filter_9",
+      "source_id": "duct",
+      "visual_state": "Generic external vent illustration, no internal service",
+      "observable_event": "Visible opening contrasts clear and crushed duct shapes without instructions to dismantle",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    },
+    {
+      "start_s": 23.6,
+      "end_s": 27,
+      "composition_id": "dryer_lint_filter_10",
+      "source_id": "end",
+      "visual_state": "Clean filter seated in stationary appliance",
+      "observable_event": "Close door and show intact seated filter before next load; no operation",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual frame sequence; dry lint and safe stationary appliance only, no hands, fire, unsafe repair, fake numbers or claims."
+    }
+  ]
+}

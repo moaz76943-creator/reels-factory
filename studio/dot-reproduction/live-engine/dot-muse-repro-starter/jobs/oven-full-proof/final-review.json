@@ -1,0 +1,56 @@
+{
+  "pass": true,
+  "master": {
+    "frames": 806,
+    "blank": {
+      "frames": 806,
+      "blank_frames": [],
+      "pass": true
+    },
+    "audio": {
+      "lufs": -14.0,
+      "true_peak_dbtp": -2.8,
+      "silences_over_045s": [],
+      "pass": true
+    },
+    "sha256": "271eb69ba7ec3616419f037aa025fb138d62ff663ecd9b38b13d41d6a7ecd376"
+  },
+  "mobile": {
+    "frames": 806,
+    "blank": {
+      "frames": 806,
+      "blank_frames": [],
+      "pass": true
+    },
+    "audio": {
+      "lufs": -14.1,
+      "true_peak_dbtp": -2.2,
+      "silences_over_045s": [],
+      "pass": true
+    },
+    "sha256": "5d4b4794146cb73368ddea681a4ae7a9c2cc1b49ef89c532c662f09c7bdebdd0"
+  },
+  "asr": {
+    "pass": true,
+    "source_words": 78,
+    "decoded_words": 78,
+    "exact_asr": true,
+    "within_180ms": 76,
+    "outliers": [
+      {
+        "word": "use",
+        "source": 10.82,
+        "decoded": 11.2,
+        "delta": 0.38
+      },
+      {
+        "word": "Follow",
+        "source": 17.56,
+        "decoded": 17.8,
+        "delta": 0.24
+      }
+    ]
+  },
+  "mobile_bytes": 4272305,
+  "status": "LOCAL_REVIEW_TECHNICAL_ONLY; watch actual frames and reject creative defects; never publish"
+}

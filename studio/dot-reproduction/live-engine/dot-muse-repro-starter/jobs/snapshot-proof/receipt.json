@@ -1,0 +1,8 @@
+{
+  "sha256": "b96a9ef691b9aeecfc96c49dbe0d325fed7209882668506df9fc4854fc87ae1b",
+  "elapsed_seconds": 20.32,
+  "reference": "oven",
+  "frame_count": 60,
+  "status": "REFERENCE_REPRODUCTION_ONLY",
+  "publish": false
+}

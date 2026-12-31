@@ -1,0 +1,181 @@
+{
+  "topic_id": "C048_canal_lock_water_elevator",
+  "category": "culture_infrastructure",
+  "viewer_problem": "Most viewers see ships traveling on canals but do not understand how waterways of different heights are connected without lifting vessels mechanically.",
+  "viewer_action": "Recognize a navigation lock and the water-level mechanism; distinguish the public engineering principle from a vessel lift.",
+  "benefit": "Understand a meaningful mechanism underpinning inland trade and waterways; not a navigation or construction instruction.",
+  "caveat": "Illustrative civil model, no actual operation advice, no scaled real-world quantities, no humans or living beings, only civilian barge and water; no weapons, no music, no baked text. Physically consistent water levels and barge float before opening the relevant gate.",
+  "sources": [
+    {
+      "url": "https://www.swt.usace.army.mil/Missions/Navigation/Locking.aspx",
+      "supports": "Public navigation lock explanation: isolate chamber, change water level, open gate after levels align."
+    },
+    {
+      "url": "https://www.lrd.usace.army.mil/Submit-ArticleCS/Programs/Article/3649024/planning-center-of-expertise-for-inland-navigation-pcxin-outreach/",
+      "supports": "Navigation locks act like a water elevator to connect different elevations."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 3,
+      "reason": "Cultural public infrastructure behind transported goods and river/canal connectivity"
+    },
+    "actionability": {
+      "score": 3,
+      "reason": "Understand and recognize real civil mechanism, not a home experiment"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Strong counterintuitive floating-vessel elevation payoff"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Two USACE official public explanations"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Water lifts ships uphill.",
+      "visual_event": "Civilian barge floats upward inside chamber, reveals higher pool at same elevation",
+      "surprise": "Ship rises without crane or platform",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "This ship needs no elevator.",
+      "visual_event": "Side cutaway chamber between two water heights, barge rises when water surfaces align",
+      "surprise": "Water itself changes height",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "C",
+      "line": "How do ships travel uphill?",
+      "visual_event": "Actual miniature wide waterway, two levels, camera reveals chamber water lifting vessel",
+      "surprise": "A vessel crosses different elevations while remaining afloat",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Short, strong and factual; visual causal rise of water and vessel. Validate actual native sample and voice end <=2.",
+  "benefit_clear_by_s": 2.0,
+  "duration_s": 25.8,
+  "english_script": "Water lifts ships uphill. A canal lock connects waterways at different heights. A vessel floats into the chamber at the lower level. Gates close to separate the chamber. Water rises, and the vessel rises with it. Once the chamber reaches the higher water level, the far gate opens. The vessel floats out. To travel down, the water level changes in reverse. The water itself does the lifting.",
+  "arabic_translation": "الماء بيرفع السفن إلى مستوى أعلى. هويس القناة بيربط مجاري مائية على ارتفاعات مختلفة. تدخل السفينة حجرة الهويس وهي عائمة عند المستوى المنخفض. تُغلق البوابات لعزل الحجرة، ثم يرتفع الماء فترتفع السفينة معه. لما يصير مستوى الحجرة مساويًا للمجرى الأعلى تفتح البوابة المقابلة، وتخرج السفينة وهي عائمة. وللنزول يتغير مستوى الماء بالعكس. الماء نفسه هو اللي بيرفعها.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.9,
+      "composition_id": "hook-rise",
+      "event_type": "physical_change",
+      "observable_event": "lock chamber front gate closed, water visibly rises carrying vessel upward",
+      "visual_state": "same barge moves up with water; no crane",
+      "source_id": "lock-hook-rise",
+      "evidence_probe": "level change is readable before 1.5s"
+    },
+    {
+      "start_s": 1.9,
+      "end_s": 4,
+      "composition_id": "aerial-route",
+      "event_type": "mechanism_reveal",
+      "observable_event": "close top-down overview shows lower pool and higher pool separated by lock",
+      "visual_state": "whole chamber and two water levels visible",
+      "source_id": "lock-aerial-route",
+      "evidence_probe": "geometry and relative water height match"
+    },
+    {
+      "start_s": 4,
+      "end_s": 6.3,
+      "composition_id": "enter-low",
+      "event_type": "physical_change",
+      "observable_event": "vessel enters chamber at low level",
+      "visual_state": "empty civilian barge slides calmly inside",
+      "source_id": "lock-enter-low",
+      "evidence_probe": "inside and approach levels aligned"
+    },
+    {
+      "start_s": 6.3,
+      "end_s": 8.6,
+      "composition_id": "gates-isolate",
+      "event_type": "physical_change",
+      "observable_event": "gate closes behind vessel, forward gate remains closed",
+      "visual_state": "isolated chamber containment becomes clear",
+      "source_id": "lock-gates-isolate",
+      "evidence_probe": "both gates have credible closed state"
+    },
+    {
+      "start_s": 8.6,
+      "end_s": 11,
+      "composition_id": "level-rising",
+      "event_type": "physical_change",
+      "observable_event": "visual section of water fills chamber and raises floating hull",
+      "visual_state": "barge and water surface move together",
+      "source_id": "lock-level-rising",
+      "evidence_probe": "draft remains consistent relative to water"
+    },
+    {
+      "start_s": 11,
+      "end_s": 13.3,
+      "composition_id": "float-detail",
+      "event_type": "material_detail",
+      "observable_event": "waterline detail shows hull afloat during change",
+      "visual_state": "hull close-up with relative waterline unchanged",
+      "source_id": "lock-float-detail",
+      "evidence_probe": "no barge lifted by nonexistent crane"
+    },
+    {
+      "start_s": 13.3,
+      "end_s": 15.6,
+      "composition_id": "equalize",
+      "event_type": "comparison",
+      "observable_event": "chamber and high pool reach matching level",
+      "visual_state": "two adjacent surfaces align in side view",
+      "source_id": "lock-equalize",
+      "evidence_probe": "visible same height before gate opens"
+    },
+    {
+      "start_s": 15.6,
+      "end_s": 18,
+      "composition_id": "open-high",
+      "event_type": "physical_change",
+      "observable_event": "far gate opens after matched levels",
+      "visual_state": "clear gate movement and water bridge",
+      "source_id": "lock-open-high",
+      "evidence_probe": "no implausible waterfall into lower chamber"
+    },
+    {
+      "start_s": 18,
+      "end_s": 20.3,
+      "composition_id": "exit-high",
+      "event_type": "result",
+      "observable_event": "barge glides into matching high pool",
+      "visual_state": "new continuous waterway opens",
+      "source_id": "lock-exit-high",
+      "evidence_probe": "vessel travels out without crane"
+    },
+    {
+      "start_s": 20.3,
+      "end_s": 22.8,
+      "composition_id": "reverse-example",
+      "event_type": "comparison",
+      "observable_event": "a different unoccupied barge goes down in an illustrative reverse cycle",
+      "visual_state": "chamber level descends with floating vessel",
+      "source_id": "lock-reverse-example",
+      "evidence_probe": "show reverse process in separate composition"
+    },
+    {
+      "start_s": 22.8,
+      "end_s": 25.8,
+      "composition_id": "wide-context",
+      "event_type": "result",
+      "observable_event": "aerial cutback to complete two-height waterway with graphic-free depth cues",
+      "visual_state": "scale contrast is revealed",
+      "source_id": "lock-wide-context",
+      "evidence_probe": "ending recalls opening surprise"
+    }
+  ],
+  "status": "PLAN_ONLY_NO_RENDER"
+}

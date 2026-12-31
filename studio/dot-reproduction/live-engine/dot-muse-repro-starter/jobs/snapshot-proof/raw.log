@@ -1,0 +1,11 @@
+Chromium 141.0.7390.0
+givemotion: 1080x1920 30fps 2.00s (60 frames) → jobs/snapshot-proof/raw.mp4 [mp4, 2 workers, beginframe]
+    3%  2/60 frames  1.6 fps  eta 36s
+   15%  9/60 frames  3.7 fps  eta 14s
+   25%  15/60 frames  4.3 fps  eta 11s
+   40%  24/60 frames  5.2 fps  eta 7s
+   60%  36/60 frames  6.2 fps  eta 4s
+   80%  48/60 frames  7.0 fps  eta 2s
+   95%  57/60 frames  7.3 fps  eta 0s
+  100%  60/60 frames  7.3 fps  eta 0s
+done in 17.8s (3.4 fps, 0 static frames reused) → jobs/snapshot-proof/raw.mp4

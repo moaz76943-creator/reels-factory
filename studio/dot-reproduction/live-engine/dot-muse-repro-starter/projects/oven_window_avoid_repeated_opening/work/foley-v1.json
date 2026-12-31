@@ -1,0 +1,15 @@
+[
+  {
+    "path": "assets/foley_cc0/impactSoft_heavy_000.ogg",
+    "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+    "license": "CC0-1.0",
+    "creator": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/impact-sounds/impactSoft_heavy_000.ogg",
+    "type": "physical_impact",
+    "review": "library benchmark 2026-12-26; single-file hash matched; not musical",
+    "at_s": 0.71,
+    "gain_db": -31,
+    "physical_event": "Gentle door hinge endpoint in conceptual matched oven illustration; physical mechanical sound only. Not real recording or measurement of oven."
+  }
+]

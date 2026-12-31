@@ -1,0 +1,143 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="25.1">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 52% 25%,#61717a,#293746 68%,#131c25)}
+canvas{position:absolute;inset:0}
+#stage{position:absolute;width:1350px;height:1923px;left:-135px;top:-1.5px;transform-origin:50% 65%;visibility:hidden}
+#plate,#original{position:absolute;inset:0;width:100%;height:100%}
+#laptop-move{position:absolute;inset:0;filter:drop-shadow(0 14px 8px rgba(0,0,0,.44))}
+#original{clip-path:polygon(10.15% 11.85%,10.75% 10.40%,12.5% 9.95%,87.6% 9.95%,89.15% 11.35%,89.4% 46.65%,96.85% 64.5%,97.1% 65.65%,96.25% 66.5%,3.2% 66.7%,2.60% 65.7%,2.67% 64.5%,10.55% 46.65%);}
+.photo{position:absolute;inset:0;visibility:hidden;overflow:hidden;transform-origin:50% 55%}
+.photo img{width:100%;height:100%;object-fit:cover}
+#photo-mask{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(10.8% 29%,89.6% 28.9%,90.0% 57.5%,10.4% 57.5%);opacity:0}
+
+#tag{position:absolute;right:85px;top:90px;color:#e8edf1;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas>
+<div id="stage"><img id="plate" src="./projects/three_two_one_backup/work/two-devices-clean.png"><div id="laptop-move"><img id="original" src="./projects/three_two_one_backup/work/three-devices.png"></div></div>
+<div class="photo" id="macro"><img src="./projects/three_two_one_backup/work/external-backups.png"></div>
+<div class="photo" id="files"><img src="./projects/three_two_one_backup/work/laptop-files.png"><img id="photo-mask" src="./projects/three_two_one_backup/work/laptop-empty-matched.png"></div>
+<div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {PhotoVisibility} from './engine/photo_visibility.mjs';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+R.setSize(W,H,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(34,W/H,.1,80);
+const pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.14,.1,100,{size:256}).texture;room.dispose();pm.dispose();
+s.add(new T.HemisphereLight(0xe5f0f8,0x333d43,1.3));
+for(const [c,i,p] of [[0xffe1bf,2.25,[-4,5,7]],[0xa0caff,1.7,[3,3,-2]]]){let l=new T.DirectionalLight(c,i);l.position.set(...p);s.add(l)}
+const mat=(c,m=0,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const metal=mat(0x9ca6b0,.75,.34),edge=mat(0x19232d,.23,.36),plastic=mat(0x3c4b56,.2,.40),warm=mat(0x75614d,0,.72),ivory=mat(0xdbd7cc,.02,.58),teal=mat(0x456c71,.2,.4),green=new T.MeshStandardMaterial({color:0x7ed67a,emissive:0x2e8632,emissiveIntensity:1.6,roughness:.45});
+function mesh(g,geo,m,x=0,y=0,z=0){let o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
+function box(g,w,h,d,m,x=0,y=0,z=0,rad=.03){return mesh(g,new RoundedBoxGeometry(w,h,d,2,rad),m,x,y,z)}
+function laptop(){
+ let g=new T.Group();s.add(g);box(g,2.18,.13,1.2,metal,0,0,0,.045);
+ for(let y=0;y<4;y++)for(let x=0;x<10;x++)box(g,.14,.018,.1,edge,-.77+x*.172,.073,-.4+y*.134,.012);
+ box(g,.7,.025,.30,plastic,0,.074,.37,.02);
+ let lid=new T.Group();g.add(lid);lid.position.set(0,.1,-.56);lid.rotation.x=-.08;
+ box(lid,2.17,1.34,.09,metal,0,.67,0,.045);
+ const screen=new T.MeshPhysicalMaterial({color:0x385461,roughness:.19,metalness:.18,emissive:0x6e9db2,emissiveIntensity:1.1});
+ box(lid,2.0,1.20,.025,screen,0,.67,.061,.02);
+ let file=new T.Group();lid.add(file);file.position.set(0,.67,.085);
+ const card=box(file,.46,.64,.018,ivory,0,0,0,.025);
+ box(file,.34,.036,.018,teal,0,.105,.015,.012);box(file,.25,.036,.018,teal,-.042,-.01,.015,.012);
+ return {g,lid,screen,file};
+}
+function storage(type){
+ let g=new T.Group();s.add(g);
+ if(type==='hdd'){
+  box(g,1.12,.27,.84,edge,0,0,0,.09);box(g,1.00,.045,.73,plastic,0,.148,0,.06);
+  box(g,.25,.050,.025,plastic,0,.015,.432,.025);box(g,.19,.024,.027,edge,0,.015,.449,.012);
+ }else{
+  box(g,.50,.20,1.22,teal,0,0,0,.08);box(g,.52,.21,.30,edge,0,.0,-.47,.045);
+  box(g,.28,.044,.49,metal,0,.115,.14,.035);
+ }
+ const light=mesh(g,new T.SphereGeometry(.036,16,10),green,type==='hdd'?.43:.14,.02,type==='hdd'?.443:.615);
+ return{g,light};
+}
+function tray(y){let g=new T.Group();s.add(g);box(g,3.10,.12,1.50,warm,0,y,0,.055);return g}
+const pc=laptop(),hdd=storage('hdd'),usb=storage('usb'),t1=tray(-.1),t2=tray(-1.4);
+const vault=new T.Group();s.add(vault);box(vault,2.65,1.90,.23,plastic,0,0,-.57,.08);
+const door=new T.Group();vault.add(door);door.position.set(-1.23,0,-.25);box(door,2.45,1.76,.16,metal,1.23,0,0,.045);box(door,.09,.44,.15,edge,2.12,0,.12,.035);
+
+const closed=storage('hdd'),case2=new T.Group();s.add(case2);
+const walnut=mat(0x655343,.03,.68),paper=mat(0xe6dbb7,.0,.74),gold=mat(0xc8a154,.45,.36);
+box(case2,2.22,.12,1.54,walnut,0,-.25,0,.055);box(case2,2.22,.55,.14,walnut,0,.02,-.71,.055);box(case2,2.22,.55,.14,walnut,0,.02,.71,.055);box(case2,.14,.55,1.35,walnut,-1.04,.02,0,.05);box(case2,.14,.55,1.35,walnut,1.04,.02,0,.05);box(case2,1.93,.045,1.25,edge,0,-.16,0,.045);
+const lid2=new T.Group();case2.add(lid2);lid2.position.set(0,.34,-.73);
+box(lid2,2.22,.12,1.5,walnut,0,0,.74,.07);
+box(lid2,.24,.13,.12,gold,0,.02,1.52,.03);
+const lockBox=new T.Group();s.add(lockBox);
+box(lockBox,1.7,1.12,.45,edge,0,0,0,.13);
+box(lockBox,1.45,.85,.07,metal,0,0,.25,.08);
+const shackle=mesh(lockBox,new T.TorusGeometry(.31,.065,16,40,Math.PI),metal,0,.44,.31);
+shackle.rotation.z=0;
+const lockBody=box(lockBox,.76,.58,.22,gold,0,-.05,.34,.065);
+const lockDial=mesh(lockBox,new T.CylinderGeometry(.09,.09,.03,24),edge,0,-.08,.476);lockDial.rotation.x=Math.PI/2;
+const cardSet=new T.Group();s.add(cardSet);
+function fileCard(g){let h=new T.Group();g.add(h);box(h,.53,.71,.035,paper,0,0,0,.026);box(h,.36,.040,.025,teal,0,.10,.025,.012);box(h,.25,.040,.025,teal,-.05,-.02,.025,.012);return h;}
+const cards=[fileCard(cardSet),fileCard(cardSet),fileCard(cardSet)];
+const recDrive=storage('hdd'), recUsb=storage('usb');
+const cableG=new T.Group();s.add(cableG);
+const cablePath=new T.CatmullRomCurve3([new T.Vector3(1.04,.26,-.41),new T.Vector3(1.25,.21,-.15),new T.Vector3(1.34,-.13,.23),new T.Vector3(1.18,-.45,.68),new T.Vector3(.93,-.45,.99),new T.Vector3(.69,-.46,.91)]);
+mesh(cableG,new T.TubeGeometry(cablePath,24,.037,8,false),edge);
+const desk=new T.Group();s.add(desk);box(desk,3.25,.13,1.95,warm,0,-.65,0,.05);
+const checkDoc=new T.Group();pc.lid.add(checkDoc);checkDoc.position.set(.02,.67,.10);box(checkDoc,1.14,.82,.025,paper,0,0,0,.045);for(let i=0;i<4;i++)box(checkDoc,.6-(i%2)*.1,.036,.012,teal,0,.19-i*.13,.024,.011);
+const stage=document.querySelector('#stage'),laptopMove=document.querySelector('#laptop-move'),canvas=document.querySelector('canvas');
+const vis=new PhotoVisibility(canvas,{macro:{element:document.querySelector('#macro'),opaqueRGB:true},files:{element:document.querySelector('#files'),opaqueRGB:true}});
+gm.wait(Promise.all([vis.preload(),document.querySelector('#plate').decode(),document.querySelector('#original').decode(),document.querySelector('#photo-mask').decode()]));
+const mask=document.querySelector('#photo-mask');
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+const all=[pc.g,hdd.g,usb.g,t1,t2,vault,closed.g,case2,lockBox,cardSet,recDrive.g,recUsb.g,cableG,desk];
+let targetY=0;
+function camera(x,y,z,y0=0){targetY=y0;cam.position.set(x,y,z);cam.lookAt(0,y0,0)}
+function reset(){vis.reset();stage.style.visibility='hidden';canvas.style.visibility='visible';for(const o of all){o.visible=false;o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.setScalar(1)}pc.screen.emissiveIntensity=1.0;pc.file.visible=true;pc.lid.rotation.x=-.08;checkDoc.visible=false;door.rotation.y=0;lid2.rotation.x=0;shackle.position.y=.44;lockBody.position.y=-.05;for(const c of cards){c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.setScalar(1);c.visible=true}}
+function photo(name,p,scale=1.04,dx=0,dy=0){const f=vis.select(name);f.style.transform='scale('+(scale+.10*p)+') translate('+(dx*p)+'px,'+(dy*p)+'px)';return f}
+gm.onFrame(t=>{
+ reset();let p,q,phot=false;const marks=[1.10,2.42,5.60,8.45,10.98,13.65,15.15,17.75,19.50,21.5,22.55,25.1];const end=marks.find(x=>x>t)||25.1;const exit=smooth((t-end+.44)/.44);
+ if(t<1.10){
+  phot=true;canvas.style.visibility='hidden';stage.style.visibility='visible';q=smooth((t-.12)/.72);
+  laptopMove.style.transform='translate('+(-1550*q)+'px,'+(-95*q)+'px) rotate('+(-3*q)+'deg)';
+  stage.style.transform='scale(1)'; 
+ }else if(t<2.42){phot=true;p=smooth((t-1.10)/1.32);photo('macro',p,1.045,-15,10)}
+ else if(t<5.60){
+  phot=true;p=smooth((t-2.42)/3.18);photo('files',p,1.02,-10,-25);mask.style.opacity=smooth((t-3.62)/.55);
+ }else if(t<8.45){
+  p=smooth((t-5.60)/2.85);hdd.g.visible=cardSet.visible=desk.visible=true;hdd.g.position.set(0,.22,.03);hdd.g.scale.setScalar(1.75);hdd.g.rotation.y=.20-.10*p;
+  cardSet.position.set(0,.87,.0);let q2=smooth((t-7.10)/.70);
+  for(let i=0;i<3;i++){cards[i].position.set((i-1)*.61-.95*q2,(i===1?.08:0),.03);cards[i].rotation.y=.08*(i-1);cards[i].rotation.z=.06*(i-1)}
+  hdd.g.position.x=-.95*q2;camera(.35-.18*p,2.10,7.1-.32*p,.22);
+ }else if(t<10.98){
+  p=smooth((t-8.45)/2.53);pc.g.visible=hdd.g.visible=usb.g.visible=t1.visible=t2.visible=true;pc.g.position.set(0,.88,0);pc.g.scale.setScalar(.93);pc.g.rotation.y=.15-.06*p;
+  t1.position.y=.96;t2.position.y=.72;
+  hdd.g.position.set(-.68,-.46,.12);hdd.g.rotation.y=.18;hdd.g.scale.setScalar(1.12);
+  usb.g.position.set(.72,-.45,.03);usb.g.rotation.y=-.15;
+  const card=cards[0];cardSet.visible=true;cards[1].visible=cards[2].visible=true;cards[0].position.set(0,1.28,.71);cards[1].position.set(-.68,.02,.18);cards[2].position.set(.72,.02,.18);for(const c of cards)c.scale.setScalar(.68);
+  camera(.42-.20*p,1.9,8.8-.34*p,.26);
+ }else if(t<13.65){
+  p=smooth((t-10.98)/2.67);hdd.g.visible=usb.g.visible=desk.visible=true;hdd.g.position.set(-.52,.08,.15);hdd.g.rotation.y=.22-.25*p;hdd.g.scale.setScalar(1.18);
+  usb.g.position.set(.68,.04,.2);usb.g.rotation.y=-.37+.14*p;usb.g.scale.setScalar(.72);
+  camera(.48-.28*p,2.5,8.0-.25*p,-.10)
+ }else if(t<15.15){
+  p=smooth((t-13.65)/1.50);usb.g.visible=desk.visible=true;usb.g.position.set(0,.19,.1);usb.g.scale.setScalar(1.65);usb.g.rotation.y=-.46+.26*p;usb.g.rotation.x=.03;camera(.55-.32*p,2.35,6.1-.3*p,.18)
+ }else if(t<17.75){
+  p=smooth((t-15.15)/2.60);hdd.g.visible=case2.visible=desk.visible=true;case2.position.set(0,.0,0);case2.rotation.y=.12-.08*p;
+  q=smooth((t-15.4)/.8);hdd.g.position.set(0,.67-.78*q,.65-.76*q);hdd.g.scale.setScalar(.77);hdd.g.rotation.y=.10;lid2.rotation.x=-Math.PI*.46*(1-smooth((t-16.4)/.75));
+  camera(.48-.24*p,2.50,7.3-.4*p,.06)
+ }else if(t<19.50){
+  p=smooth((t-17.75)/1.75);lockBox.visible=true;lockBox.position.set(0,.30,0);lockBox.rotation.y=.25-.20*p;lockBox.scale.setScalar(1.25);
+  shackle.position.y=.44+.30*(1-smooth((t-17.94)/.65));camera(.42-.21*p,.6,6.85-.25*p,.05)
+ }else if(t<21.50){
+  p=smooth((t-19.50)/2.0);pc.g.visible=recDrive.g.visible=desk.visible=t1.visible=true;t1.position.y=.235;t1.position.z=-.18;pc.g.position.set(0,.26,-.25);pc.g.scale.setScalar(.98);pc.g.rotation.y=.15;
+  recDrive.g.position.set(.62,-.48,.58);recDrive.g.rotation.y=.22;recDrive.g.scale.setScalar(.76);cableG.visible=true;
+  pc.file.visible=true;camera(.52-.31*p,2.10,8.3-.3*p,.27)
+ }else if(t<22.55){
+  p=smooth((t-21.50)/1.05);pc.g.visible=recDrive.g.visible=desk.visible=t1.visible=true;t1.position.y=.235;t1.position.z=-.18;pc.g.position.set(0,.26,-.25);pc.g.rotation.y=.15;pc.g.scale.setScalar(.98);recDrive.g.position.set(.62,-.48,.58);recDrive.g.rotation.y=.22;recDrive.g.scale.setScalar(.76);pc.file.visible=t<21.66;checkDoc.visible=t>=21.66;checkDoc.scale.setScalar(.94+.06*smooth((t-21.65)/.35));
+  cableG.visible=true;camera(.62-.28*p,1.95,8.25-.25*p,.25)
+ }else{
+  p=smooth((t-22.55)/2.55);pc.g.visible=recDrive.g.visible=desk.visible=t1.visible=true;t1.position.y=.235;t1.position.z=-.18;pc.g.position.set(0,.26,-.25);pc.g.rotation.y=.15;pc.g.scale.setScalar(.98);recDrive.g.position.set(.62,-.48,.58);recDrive.g.rotation.y=.22;recDrive.g.scale.setScalar(.76);cableG.visible=true;pc.file.visible=false;checkDoc.visible=true;checkDoc.scale.setScalar(.95+.16*smooth((t-22.65)/.72));camera(.38-.26*p,1.70-.28*p,8.3-2.05*p,.25+.47*p)
+ }
+ if(phot){const active=vis.active?vis.frames[vis.active].element:null;if(active)active.style.transform+=' scale('+(1+.09*exit)+') translate('+(-60*exit)+'px,'+(25*exit)+'px)';}
+ else{cam.position.x+=.47*exit;cam.position.z-=.11*exit;cam.lookAt(0,targetY,0);vis.draw3D(()=>R.render(s,cam));}
+});
+</script></body></html>

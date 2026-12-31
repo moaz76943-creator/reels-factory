@@ -1,0 +1,173 @@
+{
+  "topic_id": "cold_wash_select",
+  "category": "money_energy",
+  "viewer_problem": "Electricity used to heat laundry water",
+  "viewer_action": "Select cold wash when suitable for the fabric, soil and detergent; follow garment instructions.",
+  "benefit": "Avoid unnecessary water heating and save energy where a cold cycle is appropriate.",
+  "caveat": "Cold is not appropriate for every stain, garment or hygiene situation. No health or sanitation claims; no exact savings promise.",
+  "sources": [
+    {
+      "url": "https://www.energystar.gov/products/clothes_washers",
+      "supports": "Cold wash generally suitable except specific soil; heating water uses energy"
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=37",
+      "supports": "Laundry energy care; cold wash and suitable detergent"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Regular household laundry"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "No-cost selection when appropriate"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "Reduce water heating energy"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "DOE and ENERGY STAR primary consumer guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Cold wash. Less energy.",
+      "visual_event": "Two actual illustrative drum washers rotate immediately. Only upper heating chamber lights orange and water warms color while lower stays blue.",
+      "surprise": "Same drum movement can run without heating water.",
+      "event_start_s": 0,
+      "event_visible_s": 0.5
+    },
+    {
+      "id": "B",
+      "line": "Cold laundry can save electricity.",
+      "visual_event": "Twin cycles start, cool water remains unheated in one",
+      "surprise": "Potential savings without new washer",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "C",
+      "line": "Not every load needs hot water.",
+      "visual_event": "Warm and cold selection diverge, textile rotates",
+      "surprise": "Clear daily decision",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Actual 3 voiced alternatives and A-v4 comparison, benefit decoded at 1.86s, observed 16/20, no measured audience claim.",
+  "benefit_clear_by_s": 1.86,
+  "duration_s": 27.8,
+  "english_script": "Cold wash. Less energy. Much of the energy used in a hot wash goes into warming the water, not turning the drum. For many ordinary loads, cold water and a suitable detergent can do the job. But not every fabric or stain needs the same setting. Check the garment label and detergent instructions first. When cold washing is appropriate, choose it instead of heating water unnecessarily. That's one simple way to save electricity.",
+  "arabic_translation": "غسيل بارد، طاقة أقل. يذهب جزء كبير من الطاقة المستخدمة في الغسيل الساخن إلى تسخين الماء، لا إلى تدوير الحلة. بالنسبة لكثير من أحمال الغسيل العادية، قد يؤدي الماء البارد مع منظف مناسب الغرض. لكن ليست كل الأقمشة والبقع بحاجة إلى الإعداد نفسه. راجع ملصق العناية بالملابس وتعليمات المنظف أولاً. عندما يكون الغسيل البارد مناسباً، اختره بدل تسخين الماء دون حاجة. هذه طريقة بسيطة لتوفير الكهرباء.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "cold_wash_select_1",
+      "source_id": "washer_twin",
+      "visual_state": "two drum models",
+      "observable_event": "Twin cycles begin, only one heated-water illustration",
+      "event_type": "comparison",
+      "evidence_probe": "Both drums actively spin"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "cold_wash_select_2",
+      "source_id": "water_inlet",
+      "visual_state": "safe enclosed inlet",
+      "observable_event": "Water visibly moves along separate paths",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "No open wiring or actual temperatures"
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "cold_wash_select_3",
+      "source_id": "enclosed_heater",
+      "visual_state": "rounded cutaway of washer",
+      "observable_event": "Heating path represented by warm color",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Label illustration, no repair instruction"
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.4,
+      "composition_id": "cold_wash_select_4",
+      "source_id": "drum_action",
+      "visual_state": "garment tumbling view",
+      "observable_event": "Cloth folds rotate within sealed drum",
+      "event_type": "physical_change",
+      "evidence_probe": "No hands, recognizable washer"
+    },
+    {
+      "start_s": 10.4,
+      "end_s": 13.2,
+      "composition_id": "cold_wash_select_5",
+      "source_id": "cold_cycle",
+      "visual_state": "cold drum view new angle",
+      "observable_event": "Water sloshes and clothing turns",
+      "event_type": "physical_change",
+      "evidence_probe": "Distinct motion, no sanitation assertion"
+    },
+    {
+      "start_s": 13.2,
+      "end_s": 16.0,
+      "composition_id": "cold_wash_select_6",
+      "source_id": "detergent_cup",
+      "visual_state": "plain detergent tray",
+      "observable_event": "Small amount enters enclosed water passage",
+      "event_type": "physical_change",
+      "evidence_probe": "No dosing recommendation"
+    },
+    {
+      "start_s": 16.0,
+      "end_s": 18.8,
+      "composition_id": "cold_wash_select_7",
+      "source_id": "garment_label",
+      "visual_state": "folded textile material",
+      "observable_event": "Tag unfolds, blank no text baked",
+      "event_type": "material_detail",
+      "evidence_probe": "Narration instructs checking real label"
+    },
+    {
+      "start_s": 18.8,
+      "end_s": 21.6,
+      "composition_id": "cold_wash_select_8",
+      "source_id": "selector",
+      "visual_state": "unbranded washer knob",
+      "observable_event": "Knob rotates to cooler setting; low-key overlay English subtitle only",
+      "event_type": "physical_change",
+      "evidence_probe": "No numbers or fake brand"
+    },
+    {
+      "start_s": 21.6,
+      "end_s": 24.4,
+      "composition_id": "cold_wash_select_9",
+      "source_id": "comparison_finish",
+      "visual_state": "two cutaways",
+      "observable_event": "Cold branch bypasses heating while main drum turns",
+      "event_type": "comparison",
+      "evidence_probe": "Clear mechanism without data chart"
+    },
+    {
+      "start_s": 24.4,
+      "end_s": 27.8,
+      "composition_id": "cold_wash_select_10",
+      "source_id": "finished_washer",
+      "visual_state": "different perspective sealed washer",
+      "observable_event": "Cycle movement continues and close on relevant selection",
+      "event_type": "result",
+      "evidence_probe": "Practical habit"
+    }
+  ],
+  "assets": "Original appliance model and actual cloth/water motion, distinct photo macro for fabric. Avoid exposed dangerous electrical parts, steam burns or water temperature guarantees; label simulated thermal effects.",
+  "foley": "Exact native Kokoro am_michael only, quiet CC0 physical contact linked to visible action; Kenney impactSoft_heavy_000.ogg SHA 49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1 if suitable. No music. Final -14 LUFS, TP<=-1.",
+  "status": "ACTUAL_HOOK_A_V4_PASS_NATIVE_FULL_VOICE_PENDING"
+}

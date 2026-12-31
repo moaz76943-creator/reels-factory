@@ -1,0 +1,173 @@
+{
+  "topic_id": "wifi_router_placement",
+  "category": "practical_technology",
+  "viewer_problem": "Weak home Wi-Fi in certain rooms",
+  "viewer_action": "Try placing router or access point in open elevated location, assess by testing same device in same spot.",
+  "benefit": "Can improve coverage depending on walls, interference and router placement.",
+  "caveat": "Do not claim guaranteed speed increase, exact signal strength, or Wi-Fi health effects. Keep ventilation and wiring safe; no opening equipment.",
+  "sources": [
+    {
+      "url": "https://support.google.com/googlehome/answer/7183150",
+      "supports": "Google recommends open unobstructed placement and off-ground shelf, then test connections."
+    },
+    {
+      "url": "https://support.google.com/googlehome/answer/6246489",
+      "supports": "Wi-Fi speed varies with distance and physical barriers, device and interference."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "ordinary home or device problem"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "safe, simple step without specialized tools"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "potential measurable practical benefit, dependent on situation"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "primary official consumer guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Weak Wi-Fi? Try moving it.",
+      "visual_event": "Two identical router setups: one boxed in and one in open shelf; 3D illustrative wavefronts interact with cabinet.",
+      "surprise": "Placement may matter as much as equipment.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Your router may be hiding.",
+      "visual_event": "A cabinet panel swings away to reveal router surrounded by book-free empty shelf.",
+      "surprise": "Hidden placement can weaken coverage.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Move the router before replacing it.",
+      "visual_event": "Two small room models compare paths through physical barriers.",
+      "surprise": "A simple change before spending.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis; test actual three newly voiced samples and strict hook gate before selection.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.4,
+  "english_script": "Weak Wi-Fi? Try moving it. Walls, distance, and large objects can affect your wireless signal. A router hidden inside a crowded cabinet may have worse coverage than one in an open location. Try placing it on a shelf away from obstructions, following the manufacturer’s instructions. Then test the same device in the same spot. If coverage is still poor, interference, your equipment, or your internet connection may also be responsible.",
+  "arabic_translation": "إشارة واي فاي ضعيفة؟ جرّب تغيير مكان جهاز التوجيه. قد تؤثر الجدران والمسافة والأشياء الكبيرة في الإشارة اللاسلكية. قد تكون تغطية جهاز مخبأ داخل خزانة مزدحمة أسوأ من جهاز في مكان مفتوح. جرّب وضعه على رف بعيداً عن العوائق، وفق تعليمات الشركة المصنعة. ثم اختبر الجهاز نفسه في المكان نفسه. إذا ظلت التغطية ضعيفة، فقد يكون للتداخل أو المعدات أو اتصال الإنترنت دور أيضاً.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "wifi_router_placement_1",
+      "source_id": "two_rooms",
+      "visual_state": "two model rooms with identical routers",
+      "observable_event": "central field reaches open space while thick obstacle blocks part of illustrated field",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "wifi_router_placement_2",
+      "source_id": "cabinet_reveal",
+      "visual_state": "realistic router in closed ordinary cabinet",
+      "observable_event": "cabinet opens and router becomes visible",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "wifi_router_placement_3",
+      "source_id": "obstacle_macro",
+      "visual_state": "section of wall and router",
+      "observable_event": "illustrative wavefront meets wall and weakens, no exact quantities",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.5,
+      "composition_id": "wifi_router_placement_4",
+      "source_id": "distance_room",
+      "visual_state": "separate furnished model room",
+      "observable_event": "receiver positions shift farther apart",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 10.5,
+      "end_s": 13.4,
+      "composition_id": "wifi_router_placement_5",
+      "source_id": "open_shelf",
+      "visual_state": "new real photo router on shelf",
+      "observable_event": "isolated product becomes visible as cabinet side moves away",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 13.4,
+      "end_s": 16.2,
+      "composition_id": "wifi_router_placement_6",
+      "source_id": "shelf_placement",
+      "visual_state": "two mounting positions in model room",
+      "observable_event": "router relocates from floor to shelf, no handling or charging instruction",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 16.2,
+      "end_s": 19,
+      "composition_id": "wifi_router_placement_7",
+      "source_id": "fixed_device_test",
+      "visual_state": "receiver representation at marked same position",
+      "observable_event": "same receiver performs two illustrative status pulses",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 19,
+      "end_s": 21.8,
+      "composition_id": "wifi_router_placement_8",
+      "source_id": "neighbor_router",
+      "visual_state": "volumetric adjacent router models",
+      "observable_event": "two illustrative overlapping fields, no numerical results",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 21.8,
+      "end_s": 24.6,
+      "composition_id": "wifi_router_placement_9",
+      "source_id": "device_variation",
+      "visual_state": "two generic electronic device models",
+      "observable_event": "each activates status glow without text",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    },
+    {
+      "start_s": 24.6,
+      "end_s": 27.4,
+      "composition_id": "wifi_router_placement_10",
+      "source_id": "closing_router",
+      "visual_state": "open shelf scene",
+      "observable_event": "physical cabinet door closes elsewhere, router remains clear",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual composition and decoded motion; illustrative, no invented measured results."
+    }
+  ],
+  "assets": "Original router and simple room photos plus physically modeled room volumes; volumetric visual cue only, label ILLUSTRATION. No people, bodies, plants, pets, text baked inside image, or network brand.",
+  "foley": "Native Kokoro am_michael only. Actual licensed CC0 physical contact/room sound timed to observable event, no music, -14 LUFS and peak <= -1 dBTP.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

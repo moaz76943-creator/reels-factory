@@ -1,0 +1,38 @@
+[
+  {
+    "project": "oven-closed.png",
+    "original": "exec-9ee7ec72-fdd8-441a-9ee9-fe62cefb7ca2.png",
+    "sha256": "8d943dd937ff502c4cee531602e90cad1efe8571cf7ff6d4d9b95edfb21b0619",
+    "status": "visually inspected matched kitchen, dish, knobs and door; fictional; no actual experiment"
+  },
+  {
+    "project": "oven-open.png",
+    "original": "exec-4f0b90f8-8205-40fe-9bef-e2bc63615900.png",
+    "sha256": "d2cf861b54a21ff060b005a95fbfccfdc036191cf1fae2fc47be6e3f10f6ba1a",
+    "status": "visually inspected matched kitchen, dish, knobs and door; fictional; no actual experiment"
+  },
+  {
+    "project": "oven-controls.png",
+    "original": "exec-27b2c1d3-b367-46aa-8455-adf153a978fa.png",
+    "sha256": "cb744187c1dffaafb176fa07c45c9cabb92d7e7a7667040fd3524957f475b3a6",
+    "status": "inspected original illustrative appliance subject; no human/living beings/flame/sharp object"
+  },
+  {
+    "project": "oven-cool-manual.png",
+    "original": "exec-9d4cf60a-8bba-49e3-93d6-505954628777.png",
+    "sha256": "8e155653da0b753a89cc93d3fa933622e0612d5c1110308eff4be2311264cfb0",
+    "status": "inspected original illustrative appliance subject; no human/living beings/flame/sharp object"
+  },
+  {
+    "project": "oven-side-open.png",
+    "original": "exec-132351e7-ccea-4d4d-87c1-bd02f5abdfd5.png",
+    "sha256": "969b74a9c4910c13f1802470d71395859c714362298235d21e0a981036ccb651",
+    "status": "inspected; separate illustrative angle, not exact matched pair; no person or flame"
+  },
+  {
+    "project": "oven-glass-macro.png",
+    "original": "exec-a4a21fca-d009-4943-8100-bdf186504a69.png",
+    "sha256": "102f4581dcf449569b6f472f8b2e9dfe58ea74042821a64306e8480c5852a052",
+    "status": "inspected; separate illustrative angle, not exact matched pair; no person or flame"
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "topic_id": "passkeys_where_supported",
+  "category": "practical_technology",
+  "viewer_problem": "Password phishing and having to remember passwords for services that support passkeys.",
+  "viewer_action": "On a personally owned secured device, open trusted account settings, choose passkey if supported, preserve account recovery options.",
+  "benefit": "Passkeys can simplify sign-in and provide phishing-resistant authentication, without shared password secrets.",
+  "caveat": "Not a universal guarantee against account compromise. Never create one on shared devices. Do not demonstrate actual login, credentials, phishing construction, biometrics, human hands or faces. Recovery requirements vary by service.",
+  "sources": [
+    {
+      "url": "https://support.google.com/accounts/answer/13548313?hl=en",
+      "supports": "Passkeys offer stronger phishing protection; only own/use devices personally; screen lock and existing recovery methods matter."
+    },
+    {
+      "url": "https://fidoalliance.org/passkeys/",
+      "supports": "Public-private credentials resist phishing and may sync, recovery differs."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common sign-in problem"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "trusted account settings on personal device"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "phishing-resistant method"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "primary sources, simulated visual cannot prove cryptography"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Passkeys resist phishing.",
+      "visual_event": "Two mock site windows open, phone grants only matching legitimate service; other remains locked",
+      "surprise": "Apparently identical logins cannot both get the same device credential",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.25
+    },
+    {
+      "id": "B",
+      "line": "Skip passwords with passkeys.",
+      "visual_event": "Generic password dots disappear and personally owned phone mock login indicator illuminates",
+      "surprise": "No password to type, no credentials shown",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Use your own device.",
+      "visual_event": "Two different devices light up with separate login modal; shared device cancels creation",
+      "surprise": "Simple choice prevents storing sign-in on another device",
+      "event_start_s": 0.2,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Direct real-life benefit; test actual visual matching and avoid unrealistic toy analogy. Reject if device panels look flat or merely symbolic.",
+  "benefit_clear_by_s": 2.0,
+  "duration_s": 26.4,
+  "english_script": "Passkeys resist phishing. Unlike a password, a passkey is tied to the service it was created for. If your account supports passkeys, open its trusted security settings. Set one up on a device you own and protect with a screen lock. Avoid creating passkeys on shared computers. Keep your recovery options up to date, too. Passkeys make sign-in easier and more resistant to phishing, but no method makes every account risk disappear.",
+  "arabic_translation": "مفاتيح المرور مقاومة للتصيّد الاحتيالي. بخلاف كلمة المرور، يرتبط مفتاح المرور بالخدمة التي أُنشئ لها. إذا كان حسابك يدعم مفاتيح المرور، افتح إعدادات الأمان الموثوقة فيه. أنشئ مفتاحًا على جهاز تملكه وتحميه بقفل الشاشة. تجنب إنشاء مفاتيح المرور على حواسيب مشتركة. وحافظ على تحديث خيارات استرداد الحساب. تجعل مفاتيح المرور تسجيل الدخول أسهل وأكثر مقاومة للتصيّد، لكن لا توجد طريقة تزيل جميع مخاطر الحساب.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "passkey_1",
+      "source_id": "paired_login",
+      "visual_state": "generic paired login panels and a phone",
+      "observable_event": "two similarly styled sites appear; only the matching legitimate site receives a simulated approval",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.5,
+      "composition_id": "passkey_2",
+      "source_id": "password_reuse",
+      "visual_state": "close-up laptop with generic password dots, no actual password",
+      "observable_event": "generic dialog is replaced by a mock passwordless choice",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7.2,
+      "composition_id": "passkey_3",
+      "source_id": "device_only",
+      "visual_state": "realistic phone on desk, blank secure credential interface",
+      "observable_event": "simulated phone screen visibly unlocks using abstract indicator, no biometrics or PIN",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.8,
+      "composition_id": "passkey_4",
+      "source_id": "distinct_services",
+      "visual_state": "two desktop screens with different colored mock sites",
+      "observable_event": "only matching simulated service activates, other stays closed",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.5,
+      "composition_id": "passkey_5",
+      "source_id": "settings",
+      "visual_state": "different angle on generic account-security screen",
+      "observable_event": "passkey option becomes visible in settings scroll, no real account",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 12.5,
+      "end_s": 15.2,
+      "composition_id": "passkey_6",
+      "source_id": "owned_device",
+      "visual_state": "laptop and personal phone on clean desk",
+      "observable_event": "phone translates toward laptop as mock choice opens",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 15.2,
+      "end_s": 17.8,
+      "composition_id": "passkey_7",
+      "source_id": "screen_lock",
+      "visual_state": "new close-up locked phone on charging stand",
+      "observable_event": "screen closes and lock symbol stays visible",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 17.8,
+      "end_s": 20.4,
+      "composition_id": "passkey_8",
+      "source_id": "shared_device",
+      "visual_state": "distinct generic shared computer isolated from personal device",
+      "observable_event": "passkey creation canceled on shared computer, mock button only",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 20.4,
+      "end_s": 23.0,
+      "composition_id": "passkey_9",
+      "source_id": "recovery",
+      "visual_state": "two supported separate devices and blank recovery card",
+      "observable_event": "backup device opens, showing alternative recovery choice without credentials",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    },
+    {
+      "start_s": 23.0,
+      "end_s": 26.4,
+      "composition_id": "passkey_10",
+      "source_id": "end",
+      "visual_state": "personal laptop and phone secure sign-in state",
+      "observable_event": "approved mock sign-in screen completes then returns to opening comparison",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded motion and readable mock UI; no real credentials, faces, hands, or claim of actual cryptographic test."
+    }
+  ],
+  "status": "SOURCE_VERIFIED_PLAN_ONLY_NOT_RENDERED_NOT_PUBLISHED_REGISTRY_CHECK_PENDING",
+  "dedup_scope": "No duplicate among local own plans; separate from 016 verification code and 017 unique passwords; live Muse/published registry requires check."
+}

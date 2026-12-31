@@ -1,0 +1,52 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.7"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:radial-gradient(ellipse at 40% 35%,#606b6d,#283437 58%,#11191c);font-family:Arial;color:#f7f5f0}canvas{position:absolute;inset:0;width:1080px;height:1920px}#title{position:absolute;top:115px;left:70px;right:70px;font:800 86px Arial;line-height:1.08;text-align:center;text-shadow:0 4px 12px #000}#note{position:absolute;top:360px;left:70px;right:70px;text-align:center;font:700 36px Arial;color:#dbddd0}#legend{position:absolute;left:70px;right:70px;top:1250px;font:800 52px Arial;text-align:center;text-shadow:0 3px 6px #000}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas></canvas><div id="title">WATER LIFTS SHIPS UPHILL</div><div id="note">NAVIGATION LOCK · MODEL</div><div id="legend"></div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+const r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});r.setPixelRatio(1);r.setSize(1080,1920,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.13;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1080/1920,.1,100);
+const env=new T.PMREMGenerator(r);scene.environment=env.fromScene(new RoomEnvironment(),.04,{size:128}).texture;env.dispose();
+scene.add(new T.HemisphereLight(0xe7f3f6,0x50505a,1.15));
+for(const [c,i,p] of [[0xffe1bb,3.0,[-5,7,7]],[0xb0e5fa,2.2,[5,4,-5]],[0xffffff,.9,[0,7,-1]]]){const l=new T.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
+const cement=new T.MeshStandardMaterial({color:0x9d9b91,roughness:.91,metalness:.01});
+const cementDark=new T.MeshStandardMaterial({color:0x777c79,roughness:.83});
+const steel=new T.MeshStandardMaterial({color:0x345055,metalness:.6,roughness:.38});const trim=new T.MeshStandardMaterial({color:0xc5c3af,metalness:.4,roughness:.44});
+const base=new T.MeshStandardMaterial({color:0x1d282b,roughness:.86});
+const boatDark=new T.MeshStandardMaterial({color:0x383e3d,roughness:.58,metalness:.42});
+const boatTrim=new T.MeshStandardMaterial({color:0x98634e,roughness:.6,metalness:.25});
+const cabin=new T.MeshStandardMaterial({color:0xd7d5c5,roughness:.52,metalness:.13});
+const glass=new T.MeshStandardMaterial({color:0x143b45,roughness:.34,metalness:.4});
+const wet=new T.MeshStandardMaterial({color:0x33534e,roughness:.72,metalness:.12});
+const G=new T.Group();scene.add(G);
+function box(g,w,h,d,x,y,z,mat){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);g.add(m);return m}
+function cylinder(g,a,h,x,y,z,m){const o=new T.Mesh(new T.CylinderGeometry(a,a,h,16),m);o.position.set(x,y,z);g.add(o);return o}
+box(G,5.45,.28,12.8,0,-.16,0,base);
+// Physical architectural cutaway: far wall full-height, near wall low to expose waterline.
+box(G,.55,2.55,12.3,-2.35,1.275,0,cement);box(G,.5,.42,12.3,2.35,.21,0,cement);
+box(G,4.2,.20,12.3,0,.0,0,cementDark);
+for(let z=-5.8;z<6;z+=.8){box(G,.58,.03,.02,-2.35,2.56,z,cementDark);box(G,.50,.02,.02,2.35,.43,z,cementDark)}
+for(let z=-5.8;z<6;z+=1.4){cylinder(G,.035,.32,-2.55,2.70,z,trim)}
+box(G,.45,.025,12.2,-2.55,2.85,0,trim);
+function gate(z){const obj=new T.Group();G.add(obj);obj.position.z=z;box(obj,4.10,2.52,.16,0,1.31,0,steel);for(let y=.42;y<2.5;y+=.52)box(obj,4.10,.075,.10,0,y,.13,trim);for(let x=-1.65;x<1.7;x+=.82)box(obj,.05,2.35,.09,x,1.3,.12,trim);return obj}
+const lowGate=gate(2.5),highGate=gate(-2.5);
+const waterMat=new T.ShaderMaterial({uniforms:{uTime:{value:0},uColor:{value:new T.Color(0x176575)}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`varying vec2 vUv;uniform float uTime;uniform vec3 uColor;void main(){float a=sin(vUv.x*87.0+vUv.y*41.0+uTime*4.0);float b=sin(vUv.x*48.0-vUv.y*76.0-uTime*2.4);float v=pow(max(0.,.48+.26*a+.26*b),4.);gl_FragColor=vec4(uColor+vec3(v*.17,v*.22,v*.22),1.);}`});
+function surface(l,z,y){let o=new T.Mesh(new T.PlaneGeometry(4.12,l),waterMat);o.rotation.x=-Math.PI/2;o.position.set(0,y,z);G.add(o);return o}
+const low=surface(3.53,4.37,.56),high=surface(3.53,-4.37,2.04),mid=surface(4.83,0,.56);
+const sideWater=box(G,.03,1.0,4.75,2.07,.5,0,wet);sideWater.material=wet.clone();sideWater.material.transparent=true;sideWater.material.opacity=.62;
+const ship=new T.Group();G.add(ship);
+// Rounded, broad civilian cargo hull, no sharp weapon-like forms.
+const hullShape=new T.Shape();hullShape.moveTo(-.67,-1.52);hullShape.quadraticCurveTo(0,-1.95,.67,-1.52);hullShape.lineTo(.67,1.30);hullShape.quadraticCurveTo(.64,1.60,.38,1.62);hullShape.lineTo(-.38,1.62);hullShape.quadraticCurveTo(-.67,1.58,-.67,1.30);hullShape.closePath();
+const hull=new T.Mesh(new T.ExtrudeGeometry(hullShape,{depth:.36,bevelEnabled:true,bevelThickness:.055,bevelSize:.055,bevelSegments:2,steps:1}),boatDark);hull.rotation.x=-Math.PI/2;hull.position.y=-.18;ship.add(hull);
+box(ship,1.25,.075,2.8,0,.20,0,boatTrim);box(ship,.88,.075,1.76,0,.235,.17,cementDark);
+for(let x of [-.55,.55])box(ship,.075,.25,1.93,x,.34,.12,boatDark);
+box(ship,1.12,.25,.60,0,.32,-1.08,cabin);box(ship,1.07,.19,.45,0,.52,-1.08,glass);box(ship,1.24,.07,.61,0,.65,-1.08,cabin);
+for(let x of [-.46,.46])for(let z of [-1.35,1.2])cylinder(ship,.055,.12,x,.27,z,trim);
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ let q=smooth((t-.03)/1.25);waterMat.uniforms.uTime.value=t;
+ let y=.56+1.48*q;mid.position.y=y;sideWater.scale.y=y;sideWater.position.y=y*.5;ship.position.y=y;ship.position.z=.1;
+ cam.position.set(9.7-1.1*t/2.7,7.1+.8*t/2.7,11.3-.3*t/2.7);cam.lookAt(0,1.05,0);
+ document.querySelector('#legend').textContent=q>.95?'SAME LEVEL · STILL FLOATING':'WATER LEVEL RISES';
+ r.render(scene,cam)
+});
+</script></body></html>

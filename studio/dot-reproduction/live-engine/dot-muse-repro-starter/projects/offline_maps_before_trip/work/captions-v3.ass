@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Montserrat,94,&H00FFFFFF,&H00FFFFFF,&H00201C19,&HFF000000,-1,0,0,0,100,100,0,0,1,3,0,5,80,80,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.36,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}No{\c&HFFFFFF&} signal?
+Dialogue: 0,0:00:00.36,0:00:00.66,Caption,,0,0,0,,{\an5\pos(540,1450)}No {\c&H00C8FF&}signal?{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.92,0:00:01.12,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Keep{\c&HFFFFFF&} your map.
+Dialogue: 0,0:00:01.12,0:00:01.30,Caption,,0,0,0,,{\an5\pos(540,1450)}Keep {\c&H00C8FF&}your{\c&HFFFFFF&} map.
+Dialogue: 0,0:00:01.30,0:00:01.54,Caption,,0,0,0,,{\an5\pos(540,1450)}Keep your {\c&H00C8FF&}map.{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.78,0:00:01.94,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Before{\c&HFFFFFF&} a trip,
+Dialogue: 0,0:00:01.94,0:00:02.14,Caption,,0,0,0,,{\an5\pos(540,1450)}Before {\c&H00C8FF&}a{\c&HFFFFFF&} trip,
+Dialogue: 0,0:00:02.14,0:00:02.40,Caption,,0,0,0,,{\an5\pos(540,1450)}Before a {\c&H00C8FF&}trip,{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.74,0:00:02.80,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}open{\c&HFFFFFF&} Google
+Dialogue: 0,0:00:02.80,0:00:03.12,Caption,,0,0,0,,{\an5\pos(540,1450)}open {\c&H00C8FF&}Google{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.12,0:00:03.56,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Maps.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.08,0:00:04.38,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Choose{\c&HFFFFFF&} Offline
+Dialogue: 0,0:00:04.38,0:00:04.86,Caption,,0,0,0,,{\an5\pos(540,1450)}Choose {\c&H00C8FF&}Offline{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.86,0:00:05.28,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}maps{\c&HFFFFFF&} and
+Dialogue: 0,0:00:05.28,0:00:05.56,Caption,,0,0,0,,{\an5\pos(540,1450)}maps {\c&H00C8FF&}and{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.56,0:00:05.90,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}download{\c&HFFFFFF&} the
+Dialogue: 0,0:00:05.90,0:00:06.24,Caption,,0,0,0,,{\an5\pos(540,1450)}download {\c&H00C8FF&}the{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.24,0:00:06.44,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}area{\c&HFFFFFF&} while
+Dialogue: 0,0:00:06.44,0:00:06.76,Caption,,0,0,0,,{\an5\pos(540,1450)}area {\c&H00C8FF&}while{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.76,0:00:07.20,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}connected.{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.40,0:00:07.64,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Check{\c&HFFFFFF&} that your\Nentire driving
+Dialogue: 0,0:00:07.64,0:00:07.88,Caption,,0,0,0,,{\an5\pos(540,1450)}Check {\c&H00C8FF&}that{\c&HFFFFFF&} your\Nentire driving
+Dialogue: 0,0:00:07.88,0:00:08.16,Caption,,0,0,0,,{\an5\pos(540,1450)}Check that {\c&H00C8FF&}your{\c&HFFFFFF&}\Nentire driving
+Dialogue: 0,0:00:08.16,0:00:08.64,Caption,,0,0,0,,{\an5\pos(540,1450)}Check that your\N{\c&H00C8FF&}entire{\c&HFFFFFF&} driving
+Dialogue: 0,0:00:08.64,0:00:09.06,Caption,,0,0,0,,{\an5\pos(540,1450)}Check that your\Nentire {\c&H00C8FF&}driving{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.06,0:00:09.28,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}route{\c&HFFFFFF&} is inside\Nthat area.
+Dialogue: 0,0:00:09.28,0:00:09.64,Caption,,0,0,0,,{\an5\pos(540,1450)}route {\c&H00C8FF&}is{\c&HFFFFFF&} inside\Nthat area.
+Dialogue: 0,0:00:09.64,0:00:10.04,Caption,,0,0,0,,{\an5\pos(540,1450)}route is {\c&H00C8FF&}inside{\c&HFFFFFF&}\Nthat area.
+Dialogue: 0,0:00:10.04,0:00:10.42,Caption,,0,0,0,,{\an5\pos(540,1450)}route is inside\N{\c&H00C8FF&}that{\c&HFFFFFF&} area.
+Dialogue: 0,0:00:10.42,0:00:10.72,Caption,,0,0,0,,{\an5\pos(540,1450)}route is inside\Nthat {\c&H00C8FF&}area.{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.14,0:00:11.44,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Offline{\c&HFFFFFF&} driving
+Dialogue: 0,0:00:11.44,0:00:11.88,Caption,,0,0,0,,{\an5\pos(540,1450)}Offline {\c&H00C8FF&}driving{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.88,0:00:12.38,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}directions{\c&HFFFFFF&} can
+Dialogue: 0,0:00:12.38,0:00:12.72,Caption,,0,0,0,,{\an5\pos(540,1450)}directions {\c&H00C8FF&}can{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.72,0:00:12.98,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}still{\c&HFFFFFF&} work, but\Nlive traffic and
+Dialogue: 0,0:00:12.98,0:00:13.24,Caption,,0,0,0,,{\an5\pos(540,1450)}still {\c&H00C8FF&}work,{\c&HFFFFFF&} but\Nlive traffic and
+Dialogue: 0,0:00:13.44,0:00:13.64,Caption,,0,0,0,,{\an5\pos(540,1450)}still work, {\c&H00C8FF&}but{\c&HFFFFFF&}\Nlive traffic and
+Dialogue: 0,0:00:13.64,0:00:14.00,Caption,,0,0,0,,{\an5\pos(540,1450)}still work, but\N{\c&H00C8FF&}live{\c&HFFFFFF&} traffic and
+Dialogue: 0,0:00:14.00,0:00:14.46,Caption,,0,0,0,,{\an5\pos(540,1450)}still work, but\Nlive {\c&H00C8FF&}traffic{\c&HFFFFFF&} and
+Dialogue: 0,0:00:14.46,0:00:14.76,Caption,,0,0,0,,{\an5\pos(540,1450)}still work, but\Nlive traffic {\c&H00C8FF&}and{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.76,0:00:15.02,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}alternate{\c&HFFFFFF&} routes
+Dialogue: 0,0:00:15.02,0:00:15.42,Caption,,0,0,0,,{\an5\pos(540,1450)}alternate {\c&H00C8FF&}routes{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.42,0:00:15.72,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}won't{\c&HFFFFFF&} be
+Dialogue: 0,0:00:15.72,0:00:15.92,Caption,,0,0,0,,{\an5\pos(540,1450)}won't {\c&H00C8FF&}be{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.92,0:00:16.34,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}available.{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.65,0:00:17.11,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Walking,{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.52,0:00:17.80,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}cycling,{\c&HFFFFFF&} and
+Dialogue: 0,0:00:18.06,0:00:18.46,Caption,,0,0,0,,{\an5\pos(540,1450)}cycling, {\c&H00C8FF&}and{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.46,0:00:18.54,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}public{\c&HFFFFFF&} transit
+Dialogue: 0,0:00:18.54,0:00:18.90,Caption,,0,0,0,,{\an5\pos(540,1450)}public {\c&H00C8FF&}transit{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.90,0:00:19.44,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}directions{\c&HFFFFFF&} need
+Dialogue: 0,0:00:19.44,0:00:19.70,Caption,,0,0,0,,{\an5\pos(540,1450)}directions {\c&H00C8FF&}need{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.70,0:00:19.88,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}a{\c&HFFFFFF&} connection.
+Dialogue: 0,0:00:19.88,0:00:20.26,Caption,,0,0,0,,{\an5\pos(540,1450)}a {\c&H00C8FF&}connection.{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.45,0:00:20.89,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Downloads{\c&HFFFFFF&} are
+Dialogue: 0,0:00:20.94,0:00:21.26,Caption,,0,0,0,,{\an5\pos(540,1450)}Downloads {\c&H00C8FF&}are{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.26,0:00:21.52,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}not{\c&HFFFFFF&} available\Nin every area.
+Dialogue: 0,0:00:21.52,0:00:21.98,Caption,,0,0,0,,{\an5\pos(540,1450)}not {\c&H00C8FF&}available{\c&HFFFFFF&}\Nin every area.
+Dialogue: 0,0:00:21.98,0:00:22.34,Caption,,0,0,0,,{\an5\pos(540,1450)}not available\N{\c&H00C8FF&}in{\c&HFFFFFF&} every area.
+Dialogue: 0,0:00:22.34,0:00:22.66,Caption,,0,0,0,,{\an5\pos(540,1450)}not available\Nin {\c&H00C8FF&}every{\c&HFFFFFF&} area.
+Dialogue: 0,0:00:22.66,0:00:23.02,Caption,,0,0,0,,{\an5\pos(540,1450)}not available\Nin every {\c&H00C8FF&}area.{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.28,0:00:23.56,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Check{\c&HFFFFFF&} and
+Dialogue: 0,0:00:23.56,0:00:23.80,Caption,,0,0,0,,{\an5\pos(540,1450)}Check {\c&H00C8FF&}and{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.80,0:00:24.04,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}update{\c&HFFFFFF&} the
+Dialogue: 0,0:00:24.04,0:00:24.44,Caption,,0,0,0,,{\an5\pos(540,1450)}update {\c&H00C8FF&}the{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.44,0:00:24.74,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}saved{\c&HFFFFFF&} map
+Dialogue: 0,0:00:24.74,0:00:25.08,Caption,,0,0,0,,{\an5\pos(540,1450)}saved {\c&H00C8FF&}map{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.08,0:00:25.44,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}before{\c&HFFFFFF&} leaving.
+Dialogue: 0,0:00:25.44,0:00:25.70,Caption,,0,0,0,,{\an5\pos(540,1450)}before {\c&H00C8FF&}leaving.{\c&HFFFFFF&}

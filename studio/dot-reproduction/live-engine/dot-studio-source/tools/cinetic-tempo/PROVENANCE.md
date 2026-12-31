@@ -1,0 +1,3 @@
+MIT, copyright (c) 2026 Leonxlnx. Original: https://github.com/Leonxlnx/cinetic/tree/main/skills/cinetic-studio/scripts . tempo.py exact original; study.py narrow extraction (metadata, read, _nearest), no other file writes/network/music/Remotion. License notice retained. Read-only local video analysis via FFmpeg/ffprobe/NumPy; not an artistic score or approval gate. Use e.g. python tools/cinetic-tempo/tempo.py input.mp4 --tail 0 --out new-report.json. Source hashes recorded below.
+6688516374011af959baf683b5d0aa0887752e2dfe5f85d5dd69c131e50d7df7  ../reference-new-motion/cinetic-tempo.py
+56b6689d8c03677a21f870355165f9c85d74d6e49088b72f327b0e6ba56f7543  ../reference-new-motion/study.py

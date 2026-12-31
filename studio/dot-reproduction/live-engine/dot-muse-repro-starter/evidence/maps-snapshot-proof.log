@@ -1,0 +1,10 @@
+LOCK PASS; pinned visual engine/tools and reference bytes match
++ <DOT_WORKSPACE>/muse-repro-starter/engine_snapshot/tools/renderer-runtime/run.sh node <DOT_WORKSPACE>/muse-repro-starter/engine_snapshot/tools/givemotion/package/src/cli.js render <DOT_WORKSPACE>/muse-repro-starter/offline-director-v5.html -o <DOT_WORKSPACE>/muse-repro-starter/jobs/maps-snapshot-proof/raw.mp4 --fps 30 --scale 1 --quality high --workers 2 --capture beginframe --muted --no-cache --frames 0-60
+{
+  "sha256": "d61c93653104fa9eac619435bce1698dd238ef8262816057b7e10fc02c152c15",
+  "elapsed_seconds": 15.105,
+  "reference": "maps",
+  "frame_count": 60,
+  "status": "REFERENCE_REPRODUCTION_ONLY",
+  "publish": false
+}

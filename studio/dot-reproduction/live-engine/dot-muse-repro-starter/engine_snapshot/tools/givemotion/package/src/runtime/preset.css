@@ -1,0 +1,100 @@
+/* givemotion preset — injected before your own CSS, so anything you define wins.
+   Stage size is set by the runtime: var(--stage-w), var(--stage-h), and var(--px) = 1px at 1080p scale. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;width:var(--stage-w,1920px);height:var(--stage-h,1080px);overflow:hidden}
+body{position:relative;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-synthesis:none}
+*,::before,::after{scroll-behavior:auto!important}
+[data-gm-hidden]{display:none!important}
+/* Built-in fonts (served by givemotion, loaded only when used; all SIL OFL, licenses next to the files).
+   Caveat (handwriting 400-700), Inter (sans 100-900, italic), JetBrains Mono (mono 100-800, italic),
+   Playfair Display (display serif 400-900, italic), Space Grotesk (grotesk 300-700), Bebas Neue (condensed 400).
+   They win over fonts installed on the machine, so a video looks the same everywhere. */
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:block;src:url(/__gm/fonts/caveat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:block;src:url(/__gm/fonts/caveat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(/__gm/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(/__gm/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:block;src:url(/__gm/fonts/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:block;src:url(/__gm/fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:block;src:url(/__gm/fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:block;src:url(/__gm/fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:block;src:url(/__gm/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:block;src:url(/__gm/fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:italic;font-weight:100 800;font-display:block;src:url(/__gm/fonts/jetbrains-mono-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:italic;font-weight:100 800;font-display:block;src:url(/__gm/fonts/jetbrains-mono-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:block;src:url(/__gm/fonts/playfair-display-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:block;src:url(/__gm/fonts/playfair-display-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:block;src:url(/__gm/fonts/playfair-display-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:block;src:url(/__gm/fonts/playfair-display-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:block;src:url(/__gm/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:block;src:url(/__gm/fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(/__gm/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(/__gm/fonts/bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+code,pre,kbd,samp{font-variant-ligatures:none}
+.gm-caret{display:inline-block;width:.08em;height:1em;margin:0 -.12em 0 .04em;vertical-align:-.12em;background:currentColor;animation:blink 1s steps(1,end) infinite}
+[data-gm-typing] .gm-caret{animation:none}
+[data-gm-type-wait] .gm-caret{visibility:hidden}
+.gm-word,.gm-char{display:inline-block;white-space:pre}
+/* data-count-fixed: each digit in a cell as wide as the widest digit (the hidden 0-9 column sets the width) */
+.gm-num{white-space:nowrap}
+.gm-dg{display:inline-grid;justify-items:center}
+.gm-dg>span,.gm-dg::after{grid-area:1/1}
+.gm-dg::after{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";white-space:pre;height:0;overflow:hidden;visibility:hidden}
+.gm-ghost{visibility:hidden}
+.gm-roll{display:inline-grid;justify-items:center;overflow:clip;padding:.1em 0;margin:-.1em 0}
+.gm-roll>span{grid-area:1/1;white-space:pre}
+.gm-roll>span:empty::before{content:"\200b"}
+/* band transitions: the band is the scene's ::after (or ::before), clipped to --gm-band-clip (set only while it sweeps) */
+[data-gm-band="after"]::after,[data-gm-band="before"]::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;margin:0!important;border:0!important;transform:none!important;filter:none!important;background:var(--gm-band-color,var(--transition-color,var(--accent,#ff5c7a)))!important;pointer-events:none!important;z-index:2147483647!important;clip-path:var(--gm-band-clip,polygon(0 0,0 0,0 0))!important}
+
+:root{
+  /* Classic curves */
+  --ease-linear:linear;
+  --ease-in-quad:cubic-bezier(.11,0,.5,0);
+  --ease-out-quad:cubic-bezier(.5,1,.89,1);
+  --ease-in-out-quad:cubic-bezier(.45,0,.55,1);
+  --ease-in-cubic:cubic-bezier(.32,0,.67,0);
+  --ease-out-cubic:cubic-bezier(.33,1,.68,1);
+  --ease-in-out-cubic:cubic-bezier(.65,0,.35,1);
+  --ease-out-quart:cubic-bezier(.25,1,.5,1);
+  --ease-in-out-quart:cubic-bezier(.76,0,.24,1);
+  --ease-in-expo:cubic-bezier(.7,0,.84,0);
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --ease-in-out-expo:cubic-bezier(.87,0,.13,1);
+  --ease-out-circ:cubic-bezier(0,.55,.45,1);
+  --ease-in-back:cubic-bezier(.36,0,.66,-.56);
+  --ease-out-back:cubic-bezier(.34,1.56,.64,1);
+  --ease-in-out-back:cubic-bezier(.68,-.6,.32,1.6);
+  /* Physical springs (CSS linear()). Best durations: spring .7s, bouncy 1.1s, snappy .4s, gentle .6s */
+  --ease-spring:linear(0, 0.0164, 0.0578, 0.115, 0.1812, 0.2514, 0.3223, 0.3914, 0.4572, 0.5187, 0.5753, 0.627, 0.6736, 0.7154, 0.7526, 0.7856, 0.8146, 0.8401, 0.8623, 0.8817, 0.8986, 0.9132, 0.9258, 0.9366, 0.946, 0.954, 0.9609, 0.9668, 0.9718, 0.9761, 0.9797, 0.9829, 0.9855, 0.9878, 0.9897, 0.9913, 0.9926, 0.9938, 0.9948, 0.9956, 0.9963, 0.9969, 0.9974, 0.9978, 0.9982, 0.9985, 0.9987, 0.9989, 1);
+  --ease-bouncy:linear(0, 0.0459, 0.164, 0.326, 0.5069, 0.6861, 0.8484, 0.9837, 1.0869, 1.1569, 1.1958, 1.2079, 1.1988, 1.1745, 1.1409, 1.1034, 1.0661, 1.0322, 1.004, 0.9823, 0.9676, 0.9594, 0.9568, 0.9586, 0.9636, 0.9705, 0.9783, 0.9861, 0.9931, 0.9991, 1.0036, 1.0067, 1.0084, 1.009, 1.0086, 1.0076, 1.0062, 1.0045, 1.0029, 1.0015, 1.0002, 0.9993, 0.9986, 0.9983, 0.9981, 0.9982, 0.9984, 0.9987, 1);
+  --ease-snappy:linear(0, 0.0128, 0.0469, 0.0969, 0.158, 0.2262, 0.2982, 0.3716, 0.4441, 0.5143, 0.5808, 0.6429, 0.7, 0.7518, 0.7983, 0.8394, 0.8754, 0.9064, 0.9329, 0.9552, 0.9736, 0.9886, 1.0006, 1.0099, 1.0169, 1.022, 1.0254, 1.0274, 1.0283, 1.0283, 1.0276, 1.0264, 1.0248, 1.0229, 1.0209, 1.0189, 1.0168, 1.0148, 1.0128, 1.011, 1.0093, 1.0078, 1.0064, 1.0051, 1.004, 1.0031, 1.0023, 1.0016, 1);
+  --ease-gentle:linear(0, 0.0081, 0.0298, 0.062, 0.1019, 0.1471, 0.1959, 0.2467, 0.2983, 0.3498, 0.4003, 0.4492, 0.4963, 0.541, 0.5833, 0.623, 0.66, 0.6944, 0.7261, 0.7553, 0.782, 0.8064, 0.8285, 0.8486, 0.8667, 0.883, 0.8976, 0.9106, 0.9223, 0.9326, 0.9418, 0.9499, 0.9571, 0.9634, 0.9689, 0.9737, 0.9779, 0.9815, 0.9846, 0.9873, 0.9897, 0.9916, 0.9933, 0.9947, 0.996, 0.997, 0.9978, 0.9985, 1);
+}
+
+/* Ready-made keyframes. Use with fill-mode "both", e.g.
+   animation: fade-up .6s var(--ease-out-expo) .2s both; */
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes fade-up{from{opacity:0;translate:0 calc(var(--px,1px)*48)}}
+@keyframes fade-down{from{opacity:0;translate:0 calc(var(--px,1px)*-48)}}
+@keyframes fade-left{from{opacity:0;translate:calc(var(--px,1px)*48) 0}}
+@keyframes fade-right{from{opacity:0;translate:calc(var(--px,1px)*-48) 0}}
+@keyframes scale-in{from{opacity:0;scale:.85}}
+@keyframes pop-in{0%{opacity:0;scale:.4}60%{opacity:1}}
+@keyframes zoom-in{from{opacity:0;scale:1.25}}
+@keyframes blur-in{from{opacity:0;filter:blur(calc(var(--px,1px)*16))}}
+@keyframes slide-in-up{from{translate:0 100%}}
+@keyframes slide-in-down{from{translate:0 -100%}}
+@keyframes slide-in-left{from{translate:100% 0}}
+@keyframes slide-in-right{from{translate:-100% 0}}
+@keyframes wipe-right{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipe-left{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipe-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipe-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes float{50%{translate:0 calc(var(--px,1px)*-12)}}
+@keyframes pulse{50%{scale:1.06}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes blink{50%{opacity:0}}

@@ -1,0 +1,243 @@
+{
+  "topic_id": "english_how_long_does_it_take",
+  "category": "learning",
+  "viewer_problem": "Learners often need to ask how much time an activity requires.",
+  "viewer_action": "Ask How long does it take? and answer It takes plus the duration.",
+  "benefit": "A useful reusable English question/answer for planning and services.",
+  "caveat": "Example durations are hypothetical, not travel or timing advice. No people/animals/sharp objects. Original example sentences, not copied source examples. Keep 6 lesson stages, separate editable on-screen text. Badge LEARN ENGLISH DAILY top-left and SUBSCRIBE • FOLLOW at end.",
+  "sources": [
+    {
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/take",
+      "supports": "Take can express duration."
+    },
+    {
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives",
+      "supports": "Wh question structure with how and do."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common conversation"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "easy reusable sentence pattern"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "active practice"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "primary grammar reference and original examples"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Ask how long it takes.",
+      "visual_event": "two digital timer values count up to different example durations",
+      "surprise": "one question fits multiple durations",
+      "event_start_s": 0,
+      "event_visible_s": 0.75
+    },
+    {
+      "id": "B",
+      "line": "How long does it take?",
+      "visual_event": "fictional train-duration board physically flips from blank to 25 MIN",
+      "surprise": "ask duration instead of time of day",
+      "event_start_s": 0.1,
+      "event_visible_s": 0.5
+    },
+    {
+      "id": "C",
+      "line": "Ask about download time.",
+      "visual_event": "generic download bar reaches DONE in expressly illustrative timelapse",
+      "surprise": "duration question applies to another activity",
+      "event_start_s": 0,
+      "event_visible_s": 0.85
+    }
+  ],
+  "selected_hook": "B",
+  "hook_selection_reason": "Actual B v2 imagery immediately evokes trip context and audible question ends 1.64s; A reveals timers .75 but is abstract; C ends at 2.0 and timelapse could confuse. No audience guarantee.",
+  "benefit_clear_by_s": 1.64,
+  "duration_s": 25.5333333333,
+  "english_script": "How long does it take? For this example trip: it takes twenty-five minutes. Listen again: how long does it take? After does, use take, not takes. In the answer, use it takes, then the duration. Your turn. Ask about this timer. It takes ten minutes. For a download, ask: how long does it take? It takes fifteen minutes. Practice by changing the number. Remember the question and the answer.",
+  "arabic_translation": "قديش بياخد وقت؟ بهالمثال، الرحلة بتاخد خمس وعشرين دقيقة. اسمع مرة ثانية: How long does it take? بعد does بنستخدم take بدون s. وبالجواب بنستخدم it takes وبعدها المدة. دورك. اسأل عن المؤقت. بياخد عشر دقايق. لتنزيل ملف، اسأل: How long does it take? بياخد خمسطعش دقيقة. تدرّب بتغيير الرقم. تذكّر السؤال والجواب.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.55,
+      "composition_id": "035-v5-1",
+      "source_id": "station-board",
+      "visual_state": "blank board flip to example 25 minutes",
+      "observable_event": "duration appears before question ends",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Listen"
+    },
+    {
+      "start_s": 1.55,
+      "end_s": 3.13,
+      "composition_id": "035-v5-2",
+      "source_id": "train-interior",
+      "visual_state": "empty train carriage with moving exterior inset",
+      "observable_event": "trip context revealed by window parallax",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "See"
+    },
+    {
+      "start_s": 3.13,
+      "end_s": 4.78,
+      "composition_id": "035-v5-3",
+      "source_id": "station-result",
+      "visual_state": "board settled on example 25 MIN",
+      "observable_event": "answer visible with result label",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "See"
+    },
+    {
+      "start_s": 4.78,
+      "end_s": 7.2,
+      "composition_id": "035-v5-4",
+      "source_id": "analog-dial",
+      "visual_state": "analog timer face with smooth needle",
+      "observable_event": "duration illustrated through moving needle while question repeats",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "See"
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 8.7,
+      "composition_id": "035-v5-5",
+      "source_id": "photo-tiles",
+      "visual_state": "blank physical word tiles acquire question words",
+      "observable_event": "highlights DOES and TAKE in proper order",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Build"
+    },
+    {
+      "start_s": 8.7,
+      "end_s": 9.58,
+      "composition_id": "035-v5-6",
+      "source_id": "two-slabs",
+      "visual_state": "two beveled physical blocks land",
+      "observable_event": "focus on DOES TAKE and not TAKES",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Build"
+    },
+    {
+      "start_s": 9.58,
+      "end_s": 12.57,
+      "composition_id": "035-v5-7",
+      "source_id": "answer-slabs",
+      "visual_state": "four tactile blocks with 25 MINUTES",
+      "observable_event": "TAKES block rises in reply; pattern visible",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Build"
+    },
+    {
+      "start_s": 12.57,
+      "end_s": 13.65,
+      "composition_id": "035-v5-8",
+      "source_id": "timer-a-b",
+      "visual_state": "two separate timers marked examples A B",
+      "observable_event": "practice question specifies A",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Your turn"
+    },
+    {
+      "start_s": 13.65,
+      "end_s": 15,
+      "composition_id": "035-v5-9",
+      "source_id": "analog-practice",
+      "visual_state": "analog dial in alternate orientation",
+      "observable_event": "question prompted while dial turns",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Your turn"
+    },
+    {
+      "start_s": 15,
+      "end_s": 16.42,
+      "composition_id": "035-v5-10",
+      "source_id": "timer-answer",
+      "visual_state": "10:00 and 15:00 separated with A answer",
+      "observable_event": "correct ten-minute answer shown",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Your turn"
+    },
+    {
+      "start_s": 16.42,
+      "end_s": 18,
+      "composition_id": "035-v5-11",
+      "source_id": "download-progress",
+      "visual_state": "generic laptop estimate and progress",
+      "observable_event": "other everyday situation illustrated",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Use elsewhere"
+    },
+    {
+      "start_s": 18,
+      "end_s": 19.64,
+      "composition_id": "035-v5-12",
+      "source_id": "download-question",
+      "visual_state": "download estimate and separate question",
+      "observable_event": "same question applied to a different activity",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Use elsewhere"
+    },
+    {
+      "start_s": 19.64,
+      "end_s": 21.49,
+      "composition_id": "035-v5-13",
+      "source_id": "tablet-answer",
+      "visual_state": "blank tablet reveals IT TAKES 15 MINUTES",
+      "observable_event": "separate screen shows answer with number pop",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Use elsewhere"
+    },
+    {
+      "start_s": 21.49,
+      "end_s": 23.2,
+      "composition_id": "035-v5-14",
+      "source_id": "practice-values",
+      "visual_state": "two timer values changing",
+      "observable_event": "substitute different numbers to practice",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Remember"
+    },
+    {
+      "start_s": 23.2,
+      "end_s": 25.5333333333,
+      "composition_id": "035-v5-15",
+      "source_id": "recap-tiles",
+      "visual_state": "question and answer words on two groups of tiles",
+      "observable_event": "final structure appears in sequence and follow badge",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded frames, spoken timing, blank backgrounds and readability, example not real measured data.",
+      "lesson_stage": "Remember"
+    }
+  ],
+  "asset_plan": "Original 3D rounded clock/timer models and realistic device photos, mechanical CC0 Foley with natural tick only nonmusical, native Kokoro am_michael, captions transparent, lesson badge and end button. Avoid silence greater than .45 s, maintain practice via brief spoken prompts.",
+  "status": "REVISED_TO_ACTUAL_AUDIO_AND_V5_AUDITION; QA_PENDING",
+  "dedup_scope": "New local lesson absent from all prior reel topics; do not conflict with Muse or actual publication registry which is not available.",
+  "previous_plan": {
+    "sha256": "56544ba5163df91393d18bc8b3f198f5c217da00d123b7db85811495a3fb495d",
+    "note": "original draft superseded by actual voices, hook auditions, and scene timings"
+  },
+  "display_script": "How long does it take? For this example trip: it takes 25 minutes. Listen again: how long does it take? After does, use take, not takes. In the answer, use it takes, then the duration. Your turn. Ask about this timer. It takes 10 minutes. For a download, ask: how long does it take? It takes 15 minutes. Practice by changing the number. Remember the question and the answer."
+}

@@ -1,0 +1,19 @@
+test_bad_hash (test_contract.RecipeTests.test_bad_hash) ... ok
+test_bad_licence (test_contract.RecipeTests.test_bad_licence) ... ok
+test_duplicate_state (test_contract.RecipeTests.test_duplicate_state) ... ok
+test_language_topic (test_contract.RecipeTests.test_language_topic) ... ok
+test_missing_source (test_contract.RecipeTests.test_missing_source) ... ok
+test_noncausal_pair (test_contract.RecipeTests.test_noncausal_pair) ... ok
+test_overlong_hook (test_contract.RecipeTests.test_overlong_hook) ... ok
+test_pacing (test_contract.RecipeTests.test_pacing) ... ok
+test_path_escape (test_contract.RecipeTests.test_path_escape) ... ok
+test_region_outside (test_contract.RecipeTests.test_region_outside) ... ok
+test_still_hook (test_contract.RecipeTests.test_still_hook) ... ok
+test_template_injection (test_contract.RecipeTests.test_template_injection) ... ok
+test_unknown_motion (test_contract.RecipeTests.test_unknown_motion) ... ok
+test_valid (test_contract.RecipeTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.392s
+
+OK

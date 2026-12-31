@@ -1,0 +1,126 @@
+<!-- block:
+description: Editor window with syntax highlighting and an optional typing effect. Put the code between the tags as plain text (no escaping needed).
+params: title (file name), lang (js|ts|py|bash|json|html|css|go|rust), typing (chars per second, 0 = no typing), delay (seconds before typing), width (px at 1080p; scales with the short side, default 1200), size (font px, default 34), highlight (lines to highlight: "6" or "2-4,6"), focus (lines to keep bright, the others are dimmed), gutter (true = line numbers), grow (true = the window grows while typing instead of keeping its final size), enter (its entrance, default "scale 0.7 0 out-expo"; "none" when you bring it in yourself)
+targets: every line is <span class="gm-line" data-line="N"> (aim a camera at it, animate it with a timeline: '.gm-line[data-line="6"]'). Wrap a part of the code in ⟦ ⟧ to mark it: it becomes <span class="gm-mark" data-mark="1"> (2, 3… in order), e.g. await sleep(⟦2 ** i * 250⟧). The ⟦ ⟧ are not shown.
+usage: <gm-include src="blocks/code-window.html" title="app.ts" lang="ts" typing="40" data-duration="6">const answer = await ai.run(prompt);</gm-include>
+-->
+<div class="gmb-code" style="--w:{{width|1200}};--fs:{{size|34}}" data-enter="{{enter|scale 0.7 0 out-expo}}">
+  <div class="gmb-code__bar"><i></i><i></i><i></i><span>{{title}}</span></div>
+  <textarea hidden class="gmb-code__src">{{content}}</textarea>
+  <pre class="gmb-code__pre"><code data-lang="{{lang|js}}" data-typing="{{typing|0}}" data-delay="{{delay|0.4}}" data-highlight="{{highlight}}" data-focus="{{focus}}" data-gutter="{{gutter}}" data-grow="{{grow}}"></code></pre>
+</div>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const code = root.querySelector('code');
+  const lang = code.dataset.lang.toLowerCase();
+  // Dedent and trim
+  let lines = root.querySelector('.gmb-code__src').value.replace(/\t/g, '  ').split('\n');
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  const ind = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+  let src = lines.map((l) => l.slice(isFinite(ind) ? ind : 0)).join('\n');
+  // ⟦marked⟧ parts: remember where they are (in characters of the shown code) and drop the brackets
+  const marks = [];
+  // (offsets skip the newlines: each line becomes its own element below, so the DOM text has none)
+  { let out = '', open = -1, nl = 0; for (const ch of src) { if (ch === '\u27e6') open = out.length - nl; else if (ch === '\u27e7' && open >= 0) { marks.push([open, out.length - nl]); open = -1; } else { if (ch === '\n') nl++; out += ch; } } src = out; }
+  const KW = {
+    js: 'await|async|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|if|import|in|instanceof|let|new|of|return|static|super|switch|this|throw|try|typeof|var|void|while|yield|true|false|null|undefined',
+    py: 'and|as|assert|async|await|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield|self|print',
+    bash: 'if|then|else|elif|fi|for|in|do|done|while|case|esac|function|return|export|local|echo|cd|npm|npx|git|sudo|curl|brew|pip|node',
+    go: 'break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go|goto|if|import|interface|map|package|range|return|select|struct|switch|type|var|nil|true|false',
+    rust: 'as|async|await|break|const|continue|crate|else|enum|extern|false|fn|for|if|impl|in|let|loop|match|mod|move|mut|pub|ref|return|self|Self|static|struct|super|trait|true|type|unsafe|use|where|while',
+    css: '',
+    html: '', xml: '', svg: '',
+  };
+  KW.ts = KW.js + '|interface|type|enum|implements|private|public|readonly|as|keyof|namespace|declare|abstract';
+  KW.jsx = KW.js; KW.tsx = KW.ts; KW.sh = KW.bash; KW.python = KW.py;
+  const kw = KW[lang] ?? KW.js;
+  const comment = /^(py|python|bash|sh)$/.test(lang) ? '#[^\\n]*' : /^(html|xml|svg)$/.test(lang) ? '<!--[\\s\\S]*?-->' : '\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
+  const parts = [
+    ['c', comment],
+    ['s', '`(?:\\\\.|[^`])*`|"(?:\\\\.|[^"\\n])*"|\'(?:\\\\.|[^\'\\n])*\''],
+    ...(/^(html|xml|svg)$/.test(lang) ? [['t', '<\\/?[A-Za-z][\\w-]*'], ['a', '\\b[\\w-]+(?==)']] : []),
+    ...(lang === 'css' ? [['a', '[\\w-]+(?=\\s*:)'], ['n', '#[0-9a-fA-F]{3,8}\\b']] : []),
+    ['n', '\\b\\d[\\d_]*(?:\\.\\d+)?(?:e[+-]?\\d+)?\\b'],
+    ...(kw ? [['k', '\\b(?:' + kw + ')\\b']] : []),
+    ...(/^(html|xml|svg)$/.test(lang) ? [] : [['f', '\\b[A-Za-z_$][\\w$]*(?=\\s*\\()'], ['y', '\\b[A-Z][A-Za-z0-9_]*\\b']]),
+    ['p', '=>|[{}()[\\];,.:=+\\-*/<>!&|?%]'],
+  ];
+  const re = new RegExp(parts.map((p) => '(' + p[1] + ')').join('|'), 'g');
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  let html = '', last = 0, m;
+  if (lang === 'json') {
+    html = esc(src).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?)/g, (x, s, colon, b, n) => s ? (colon ? `<span class="a">${s}</span>${colon}` : `<span class="s">${s}</span>`) : b ? `<span class="k">${b}</span>` : `<span class="n">${n}</span>`);
+  } else {
+    while ((m = re.exec(src))) {
+      html += esc(src.slice(last, m.index));
+      const gi = m.slice(1).findIndex((g) => g !== undefined);
+      html += `<span class="${parts[gi][0]}">${esc(m[0])}</span>`;
+      last = re.lastIndex;
+      if (m[0] === '') re.lastIndex++;
+    }
+    html += esc(src.slice(last));
+  }
+  // One element per line, so lines can be highlighted, focused, framed by a camera or animated.
+  {
+    const outLines = []; let cur = ''; const stack = [];
+    for (const m2 of html.matchAll(/(<span class="[^"]*">)|(<\/span>)|(\n)|([^<\n]+)/g)) {
+      if (m2[1]) { stack.push(m2[1]); cur += m2[1]; }
+      else if (m2[2]) { stack.pop(); cur += m2[2]; }
+      else if (m2[3]) { outLines.push(cur + '</span>'.repeat(stack.length)); cur = stack.join(''); }
+      else cur += m2[4];
+    }
+    outLines.push(cur + '</span>'.repeat(stack.length));
+    const sel = (v) => { const set = new Set(); for (const part of String(v || '').split(',')) { const r = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(part); if (r) for (let i = +r[1]; i <= +(r[2] || r[1]); i++) set.add(i); } return set; };
+    const hl = sel(code.dataset.highlight), fo = sel(code.dataset.focus);
+    html = outLines.map((l, i) => `<span class="gm-line${hl.has(i + 1) ? ' is-hl' : ''}${fo.size && !fo.has(i + 1) ? ' is-dim' : ''}" data-line="${i + 1}">${l}</span>`).join('');
+    if (/^(true|1|yes)$/i.test(code.dataset.gutter)) root.classList.add('gmb-code--gutter');
+  }
+  code.innerHTML = html;
+  // Wrap the ⟦marked⟧ ranges (they may cross token colors).
+  marks.forEach(([a, b], i) => {
+    const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    let pos = 0, n, start = null, end = null;
+    while ((n = walker.nextNode())) {
+      const len = n.data.length;
+      if (!start && a < pos + len) start = [n, a - pos];
+      if (!end && b <= pos + len) { end = [n, b - pos]; break; }
+      pos += len;
+    }
+    if (!start || !end) return;
+    const r = document.createRange(); r.setStart(...start); r.setEnd(...end);
+    const span = document.createElement('span'); span.className = 'gm-mark'; span.dataset.mark = String(i + 1);
+    span.appendChild(r.extractContents()); r.insertNode(span);
+  });
+  // Shrink the font if the longest line would not fit the window.
+  gm.wait(document.fonts.ready.then(() => {
+    const pre = root.querySelector('pre');
+    if (pre.scrollWidth > pre.clientWidth + 1) {
+      const fs = parseFloat(getComputedStyle(pre).fontSize);
+      const inner = pre.clientWidth - parseFloat(getComputedStyle(pre).paddingLeft) * 2;
+      const need = pre.scrollWidth - parseFloat(getComputedStyle(pre).paddingLeft) * 2;
+      pre.style.fontSize = Math.floor(fs * (inner / need) * 0.98) + 'px';
+    }
+    if (!/^(true|1|yes)$/i.test(code.dataset.grow)) pre.style.minHeight = pre.offsetHeight + 'px'; // keep the window size fixed while typing
+  }));
+  const cps = parseFloat(code.dataset.typing);
+  if (cps > 0) { code.setAttribute('data-type', String(cps)); code.setAttribute('data-type-delay', code.dataset.delay); code.setAttribute('data-type-caret', ''); }
+})();
+</script>
+<style>
+.gmb-code{position:relative;width:calc(var(--px)*var(--w));max-width:calc(var(--stage-w,1920px) - var(--px)*120);border-radius:calc(var(--px)*22);overflow:hidden;background:#0d1117;
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 calc(var(--px)*40) calc(var(--px)*120) rgba(0,0,0,.45);text-align:left}
+.gmb-code__bar{display:flex;align-items:center;gap:calc(var(--px)*12);height:calc(var(--px)*64);padding:0 calc(var(--px)*24);background:#161b22;border-bottom:1px solid rgba(255,255,255,.06)}
+.gmb-code__bar i{width:calc(var(--px)*16);height:calc(var(--px)*16);border-radius:50%;background:#ff5f57}
+.gmb-code__bar i:nth-child(2){background:#febc2e} .gmb-code__bar i:nth-child(3){background:#28c840}
+.gmb-code__bar span{flex:1;text-align:center;margin-right:calc(var(--px)*72);color:#8b949e;font:500 calc(var(--px)*24)/1 Inter,system-ui,sans-serif}
+.gmb-code__pre{margin:0;padding:calc(var(--px)*36) calc(var(--px)*44);font:calc(var(--px)*var(--fs))/1.55 "JetBrains Mono","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#e6edf3;white-space:pre;tab-size:2}
+.gmb-code .c{color:#8b949e;font-style:italic} .gmb-code .s{color:#a5d6ff} .gmb-code .n{color:#79c0ff} .gmb-code .k{color:#ff7b72}
+.gmb-code .f{color:#d2a8ff} .gmb-code .y{color:#ffa657} .gmb-code .p{color:#c9d1d9} .gmb-code .t{color:#7ee787} .gmb-code .a{color:#79c0ff}
+.gmb-code .gm-caret{background:#58a6ff}
+.gmb-code .gm-line{display:block;min-height:1lh;margin:0 calc(var(--px)*-44);padding:0 calc(var(--px)*44)}
+.gmb-code .gm-line.is-hl{background:rgba(88,166,255,.16);box-shadow:inset calc(var(--px)*5) 0 0 #58a6ff}
+.gmb-code .gm-line.is-dim{opacity:.35}
+.gmb-code--gutter .gm-line::before{content:attr(data-line);display:inline-block;width:2.2em;margin-right:.8em;text-align:right;color:#6e7681}
+</style>

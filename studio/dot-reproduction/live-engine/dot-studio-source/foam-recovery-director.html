@@ -1,0 +1,51 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="28.5"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:#e8dbcd}
+@font-face{font-family:Mont;src:url(assets/fonts/Montserrat_700Bold.ttf)}
+#stage{position:absolute;inset:0;transform-origin:50% 47%}
+#stage{background:linear-gradient(158deg,#f4ede4 0%,#e9dbcc 55%,#c9a47e 68%)}#floor{position:absolute;inset:1110px 0 0;overflow:hidden;background:#c6a27d}#ambient{position:absolute;width:1080px;height:auto;bottom:0;left:0;transform:scaleY(3.2);transform-origin:center bottom;filter:blur(1.2px)}
+#hero{position:absolute;left:0;top:245px;width:1080px;height:1201.8px;isolation:isolate;transform-origin:50% 45%}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;opacity:0;will-change:opacity,mask-image;mask-image:linear-gradient(transparent,black 13%,black 85%,transparent);}
+#flat{opacity:1}#macro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.pad{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;will-change:transform,opacity}
+#padL{clip-path:ellipse(12.2% 8.5% at 28.4% 32.9%)}#padR{clip-path:ellipse(12.2% 8.5% at 71.4% 32.9%)}
+#header{position:absolute;left:80px;right:80px;top:142px;color:#183451;font:700 64px Mont;text-align:center;text-shadow:0 1px 2px #fff}
+</style></head><body><div id="stage">
+<div id="floor"><img id="ambient" src="projects/memory_foam_recovery/work/flat.png"></div>
+<div id="hero">
+<img class="photo" id="flat" src="projects/memory_foam_recovery/work/flat.png">
+<img class="photo" id="dent" src="projects/memory_foam_recovery/work/dent.png">
+<img class="photo" id="pressed" src="projects/memory_foam_recovery/work/pressed.png">
+<img class="pad" id="padL" src="projects/memory_foam_recovery/work/pressed.png">
+<img class="pad" id="padR" src="projects/memory_foam_recovery/work/pressed.png">
+</div><img id="macro" src="projects/memory_foam_recovery/work/macro.png"></div><div id="header">ONE FOAM REMEMBERS.</div>
+<script>
+const $=id=>document.getElementById(id),all=[...document.images];
+gm.wait(Promise.all(all.map(i=>i.decode())));
+const clip=x=>Math.max(0,Math.min(1,x)),ease=t=>{t=clip(t);return t*t*(3-2*t)},mix=(a,b,p)=>a+(b-a)*p;
+function hide(){for(const id of ['dent','pressed','padL','padR','macro']){$(id).style.opacity='0';$(id).style.maskImage=id==='dent'||id==='pressed'?'linear-gradient(transparent,black 13%,black 85%,transparent)':'none';}}
+function cam(z,x,y){$('hero').style.transform='translate('+x+'px,'+y+'px) scale('+z+')';}
+function press(){hide();$('pressed').style.opacity=1}
+function recover(t){hide();let p=ease(t/4.4);$('dent').style.opacity=1;
+  // Photo-based qualitative dent recovery; no calibrated timing claimed.
+  $('dent').style.maskComposite='intersect';$('dent').style.maskImage='linear-gradient(transparent,black 13%,black 85%,transparent),radial-gradient(ellipse '+mix(32,7,p)+'% '+mix(28,6,p)+'% at 72% 33%,rgba(0,0,0,'+(1-p)+') 60%,transparent 100%)';
+}
+function lift(t){hide();$('dent').style.opacity=1;let p=ease(t/.58);
+ for(const id of ['padL','padR']){$(id).style.opacity='1';$(id).style.transform='translateY('+(-1150*p)+'px)';}
+ if(t<.035)$('pressed').style.opacity=1;
+}
+gm.onFrame(t=>{
+ $('header').style.opacity=t<1.9?String(ease((t-.62)/.25)*(1-clip((t-1.4)/.5))):0;
+ if(t<.12){press();cam(1.02,0,0);return;}
+ if(t<1.25){lift(t-.12);cam(mix(1.02,1.11,ease(t/1.25)),0,0);return;}
+ if(t<3.68){hide();$('dent').style.opacity=1;cam(mix(1.11,1.18,ease((t-1.25)/2.43)),mix(0,-60,clip((t-1.25)/2.43)),0);return;}
+ if(t<4.3){hide();let p=ease((t-3.68)/.62);$('padL').style.opacity=p;$('padR').style.opacity=p;for(const id of ['padL','padR'])$(id).style.transform='translateY('+(-1150*(1-p))+'px)';cam(1.03,0,0);return;}
+ if(t<5.4){press();cam(1.03,0,0);return;}
+ if(t<6.1){lift(t-5.4);cam(mix(1.03,1.13,ease((t-5.4)/.7)),0,0);return;}
+ if(t<9.25){hide();$('dent').style.opacity=1;cam(mix(1.13,1.45,ease((t-6.1)/3.15)),mix(0,-180,ease((t-6.1)/3.15)),40);return;}
+ if(t<13.8){hide();$('macro').style.opacity=1;let p=clip((t-9.25)/4.55);$('macro').style.transform='scale('+mix(1.03,1.25,p)+') translateY('+mix(5,-52,p)+'px)';return;}
+ if(t<19.3){recover((t-13.8)*.78);cam(mix(1.4,1.04,ease((t-13.8)/5.5)),-80*(1-ease((t-13.8)/5.5)),25);return;}
+ if(t<22.1){hide();$('macro').style.opacity=1;let p=ease((t-19.3)/2.8);$('macro').style.transform='scale('+mix(1.3,1.05,p)+')';return;}
+ if(t<26.2){recover(t-22.1);cam(mix(1.3,1.05,ease((t-22.1)/4.1)),-130*(1-ease((t-22.1)/4.1)),0);return;}
+ hide();cam(mix(1.05,1.13,ease((t-26.2)/2.3)),0,0);
+});
+</script></body></html>

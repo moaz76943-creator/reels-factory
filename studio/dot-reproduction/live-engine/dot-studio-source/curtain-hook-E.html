@@ -1,0 +1,29 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65" data-mode="daynight">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#291c13}
+#stage{position:absolute;width:1352px;height:1920px;left:-136px;top:0;transform-origin:50% 52%}
+.full{position:absolute;inset:0;width:1352px;height:1920px}
+#day,#complete{visibility:hidden}
+.panel{position:absolute;width:676px;height:1920px;top:0;overflow:hidden;clip-path:polygon(0 3.8%,100% 3.8%,100% 82%,0 82%);visibility:hidden}
+.panel img{position:absolute;width:1352px;height:1920px;top:0}
+#left{left:0;transform-origin:0 0}#left img{left:0}
+#right{right:0;transform-origin:100% 0}#right img{right:0}
+#tag{position:absolute;right:85px;top:90px;color:#f6ecde;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style></head><body><div id="stage">
+<img class="full" id="night" src="./projects/winter_curtain_timing/work/night-open.png">
+<img class="full" id="day" src="./projects/winter_curtain_timing/work/day-open.png">
+<div class="panel" id="left"><img src="./projects/winter_curtain_timing/work/night-closed.png"></div><div class="panel" id="right"><img src="./projects/winter_curtain_timing/work/night-closed.png"></div>
+<img class="full" id="complete" src="./projects/winter_curtain_timing/work/night-closed.png"></div><div id="tag">ILLUSTRATION</div>
+<script>
+const stage=document.querySelector('#stage'),day=document.querySelector('#day'),l=document.querySelector('#left'),r=document.querySelector('#right'),complete=document.querySelector('#complete'),mode=document.documentElement.dataset.mode;
+gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const first=mode==='daynight'?.46:.10,length=mode==='daynight'?.82:.91,p=c(t/2.65),q=e((t-first)/length),width=.20+.80*q;
+ day.style.visibility=mode==='daynight'&&t<first?'visible':'hidden';
+ l.style.visibility=r.style.visibility=t>=first&&t<first+length?'visible':'hidden';
+ l.style.transform=r.style.transform='scaleX('+width+')';
+ complete.style.visibility=t>=first+length?'visible':'hidden';
+ stage.style.transform='scale('+(1.008+.045*p)+') translate('+(-5*p)+'px,'+(4*p)+'px)';
+});
+</script></body></html>

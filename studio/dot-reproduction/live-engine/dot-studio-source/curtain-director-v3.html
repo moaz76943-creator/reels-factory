@@ -1,0 +1,122 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="25.7">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#292520}
+canvas{position:absolute;inset:0}
+.photo{position:absolute;inset:0;overflow:hidden;visibility:hidden;transform-origin:50% 50%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hookFrame{position:absolute;width:1352px;height:1920px;left:-136px;top:0;transform-origin:50% 52%}
+#hookFrame .full{position:absolute;inset:0;width:1352px;height:1920px}
+#day,#complete{visibility:hidden}
+.panel{position:absolute;width:676px;height:1920px;top:0;overflow:hidden;clip-path:polygon(0 3.8%,100% 3.8%,100% 82%,0 82%);visibility:hidden}
+.panel img{position:absolute;width:1352px;height:1920px;top:0}
+#left{left:0;transform-origin:0 0}#left img{left:0}
+#right{right:0;transform-origin:100% 0}#right img{right:0}
+#tag{position:absolute;right:85px;top:90px;color:#f6ecde;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas>
+<div class="photo" id="hook"><div id="hookFrame">
+<img class="full" id="night" src="./projects/winter_curtain_timing/work/night-open.png">
+<img class="full" id="day" src="./projects/winter_curtain_timing/work/day-open.png">
+<div class="panel" id="left"><img src="./projects/winter_curtain_timing/work/night-closed.png"></div><div class="panel" id="right"><img src="./projects/winter_curtain_timing/work/night-closed.png"></div>
+<img class="full" id="complete" src="./projects/winter_curtain_timing/work/night-closed.png"></div></div>
+<div class="photo" id="gap"><img src="./projects/winter_curtain_timing/work/fabric-gap-macro.png"></div>
+<div class="photo" id="light"><img src="./projects/winter_curtain_timing/work/daylight-side.png"></div>
+<div class="photo" id="sideClosed"><img src="./projects/winter_curtain_timing/work/closed-side.png"></div>
+<div class="photo" id="hem"><img src="./projects/winter_curtain_timing/work/hem-macro.png"></div>
+<div id="tag">ILLUSTRATION</div>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {panelMesh} from './engine/curtain_pleats.mjs';
+import {PhotoVisibility} from './engine/photo_visibility.mjs';
+import {configureResolution} from './engine/render_resolution.mjs';
+const canvas=document.querySelector('canvas'),R=new T.WebGLRenderer({canvas,alpha:false,antialias:false});configureResolution(R,1080,1920,window.devicePixelRatio);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.77;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(34,1080/1920,.1,50),pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.24).texture;s.environmentIntensity=.46;room.dispose();pm.dispose();s.background=new T.Color(0x222a32);
+const hemi=new T.HemisphereLight(0xe4e8f0,0x42352b,.45);s.add(hemi);
+const warm=new T.DirectionalLight(0xffd9ad,1.35);warm.position.set(-4,3,5);s.add(warm);
+const cold=new T.DirectionalLight(0x82bfff,.85);cold.position.set(3,3,2);s.add(cold);
+const mat=(c,m=0,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const wall=mat(0x776a59,.02,.92),trim=mat(0xc3b39e,.12,.52),metal=mat(0x77614b,.65,.48),glass=mat(0x173753,.31,.28),floor=mat(0x493e32,.10,.78);
+wall.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nfloat grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); diffuseColor.rgb*=.97+.06*grain;")};
+const cloth=new T.MeshStandardMaterial({color:0x92653d,roughness:.93,metalness:0,side:T.DoubleSide,vertexColors:true});
+cloth.onBeforeCompile=shader=>{
+ shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vFabric;').replace('#include <uv_vertex>','#include <uv_vertex>\nvFabric=uv;');
+ shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vFabric;').replace('#include <color_fragment>','#include <color_fragment>\nfloat weave=sin(vFabric.x*628.3185)*sin(vFabric.y*628.3185); diffuseColor.rgb *= .98+.02*weave;');
+};
+function mesh(g,geo,m,x=0,y=0,z=0){const a=new T.Mesh(geo,m);a.position.set(x,y,z);g.add(a);return a}
+function box(g,w,h,d,m,x=0,y=0,z=0,r=.035){return mesh(g,new RoundedBoxGeometry(w,h,d,2,r),m,x,y,z)}
+const roomG=new T.Group();s.add(roomG);
+box(roomG,7.8,5.9,.22,wall,0,0,-.62,.04);box(roomG,7.5,.14,4.3,floor,0,-2.13,.8,.04);
+box(roomG,2.57,2.68,.10,glass,0,.16,-.43,.035);
+for(const x of [-1.31,1.31])box(roomG,.12,2.80,.18,trim,x,.16,-.35,.025);
+for(const y of [-1.24,1.56])box(roomG,2.73,.12,.18,trim,0,y,-.35,.025);
+box(roomG,.065,2.62,.12,trim,0,.16,-.31,.015);box(roomG,2.62,.055,.12,trim,0,.20,-.31,.014);
+box(roomG,2.82,.085,.25,trim,0,-1.32,-.30,.025);
+const rod=mesh(roomG,new T.CylinderGeometry(.047,.047,2.96,32),metal,0,1.81,.29);rod.rotation.z=Math.PI/2;
+for(const x of [-1.53,1.53])mesh(roomG,new T.SphereGeometry(.072,20,16),metal,x,1.81,.29);
+const patch=mesh(roomG,new T.PlaneGeometry(2.10,2.10),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{amount:{value:0}},vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv; uniform float amount; void main(){float bord=smoothstep(0.,.065,vUv.x)*smoothstep(0.,.065,1.-vUv.x)*smoothstep(0.,.07,vUv.y)*smoothstep(0.,.07,1.-vUv.y);float bars=smoothstep(.025,.07,abs(vUv.x-.5))*smoothstep(.025,.07,abs(vUv.y-.5));gl_FragColor=vec4(1.,.72,.38,amount*bord*bars);}' }),.32,-2.051,.83);patch.rotation.x=-Math.PI/2;patch.rotation.z=-.21;
+for(let j=0;j<6;j++)box(roomG,7.4,.018,.009,trim,0,-2.053,-.95+j*.67,.003);
+const section=new T.Group();s.add(section);
+const sectionWall=mat(0x70675f,.02,.85),sectionGlass=mat(0x7298b6,.38,.23),sectionSeal=mat(0x29282a,.05,.8);
+for(const z of [-.50,-.25]){box(section,1.45,2.12,.045,sectionGlass,-.80,.12,z,.009);box(section,1.58,.075,.08,sectionSeal,-.80,1.18,z,.01);box(section,1.58,.075,.08,sectionSeal,-.80,-.94,z,.01)}
+box(section,.35,2.5,.58,sectionWall,-1.72,.15,-.34,.025);
+box(section,1.68,.15,.9,trim,-.82,-1.05,-.27,.02);
+const swatch=new T.Mesh(new T.BufferGeometry(),cloth);section.add(swatch);
+
+const panel1=new T.Mesh(new T.BufferGeometry(),cloth),panel2=new T.Mesh(new T.BufferGeometry(),cloth);roomG.add(panel1,panel2);
+function updatePanel(panel,width,railX,side){
+ if(panel.userData.lastWidth===width)return;panel.userData.lastWidth=width;
+ const data=panelMesh({width,height:2.95,clothLength:1.96,folds:5,cols:64,rows:20,railX,railY:1.75,side});
+ const c=new Float32Array(data.positions.length);
+ for(let i=0;i<data.positions.length;i+=3){
+  const u=data.uv[2*i/3],v=1-data.uv[2*i/3+1];
+  data.positions[i+1]-=.026*Math.sin(Math.PI*6*u)*v*v;
+  const shade=.52+.48*(.5+.5*data.positions[i+2]/Math.max(data.amplitude,.001));c.set([shade,shade,shade],i)
+ }
+ if(!panel.geometry.attributes.position){panel.geometry.setAttribute('position',new T.BufferAttribute(data.positions,3));panel.geometry.setAttribute('uv',new T.BufferAttribute(data.uv,2));panel.geometry.setAttribute('color',new T.BufferAttribute(c,3));panel.geometry.setIndex(new T.BufferAttribute(data.indices,1))}
+ else{panel.geometry.attributes.position.array.set(data.positions);panel.geometry.attributes.position.needsUpdate=true;panel.geometry.attributes.color.array.set(c);panel.geometry.attributes.color.needsUpdate=true}
+ panel.geometry.computeVertexNormals();panel.geometry.computeBoundingSphere();panel.position.z=.25+(side===1?.02:0);
+}
+const clamps=[...Array(2)].map(()=>[...Array(6)].map(()=>mesh(roomG,new T.TorusGeometry(.057,.012,8,24),metal,0,1.80,.29)));
+function curtains(w){updatePanel(panel1,w,-1.38,1);updatePanel(panel2,w,1.38,-1);for(let j=0;j<6;j++){clamps[0][j].position.x=-1.38+w*j/5;clamps[1][j].position.x=1.38-w*j/5}}
+const photos=new PhotoVisibility(canvas,Object.fromEntries(['hook','gap','light','sideClosed','hem'].map(k=>[k,{element:document.querySelector('#'+k),opaqueRGB:true}])));
+gm.wait(Promise.all([photos.preload(),...document.querySelectorAll('#hookFrame img')].map(x=>x instanceof Promise?x:x.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+const hookFrame=document.querySelector('#hookFrame'),day=document.querySelector('#day'),l=document.querySelector('#left'),r=document.querySelector('#right'),complete=document.querySelector('#complete');
+function photo(k,scale,origin='50% 50%',dx=0,dy=0){let el=photos.select(k);el.style.transformOrigin=origin;el.style.transform='scale('+scale+') translate('+dx+'px,'+dy+'px)';}
+const cuts=[0,2.04,4.96,8.32,10.68,12.66,15.62,19.20,21.57,23.35,25.7];
+gm.onFrame(t=>{
+ photos.reset();roomG.visible=false;section.visible=false;patch.material.uniforms.amount.value=0;glass.color.setRGB(.11,.23,.38);warm.intensity=1.35;cold.intensity=.85;
+ const i=Math.min(cuts.length-2,Math.max(0,cuts.findIndex((a,j)=>j<cuts.length-1&&t>=a&&t<cuts[j+1])));
+ const a=cuts[i],b=cuts[i+1],p=c((t-a)/(b-a)),q=e((t-a)/1.05);
+ cam.position.set(.45-.3*p,.70,9.15-.50*p);cam.lookAt(0,.02,0);
+ if(i===0){
+   photo('hook',1,'50% 50%');
+   const first=.46,length=.82,u=e((t-first)/length),width=.20+.80*u;
+   day.style.visibility=t<first?'visible':'hidden';l.style.visibility=r.style.visibility=t>=first&&t<first+length?'visible':'hidden';
+   l.style.transform=r.style.transform='scaleX('+width+')';complete.style.visibility=t>=first+length?'visible':'hidden';
+   hookFrame.style.transform='scale('+(1.008+.045*c(t/2.65))+') translate('+(-5*p)+'px,'+(4*p)+'px)'
+ }else if(i===1){
+   photo('gap',1.015+.15*p,'59% 43%',-14*p,-15*p);
+ }else if(i===2){
+   roomG.visible=true;curtains(.67+.72*q);cam.position.set(4.25-.55*p,.30+.65*p,3.8-.55*p);cam.lookAt(.85,.20,-.12)
+ }else if(i===3){
+   photo('light',1.01+.11*p,'50% 62%',0,-12*p)
+ }else if(i===4){
+   roomG.visible=true;glass.color.setRGB(.45,.63,.80);warm.intensity=1.65;patch.material.uniforms.amount.value=.52*q;
+   curtains(1.39-1.06*q);cam.position.set(2.1-.55*p,2.3-.30*p,5.5-.35*p);cam.lookAt(.18,-1.42,.63)
+ }else if(i===5){
+   roomG.visible=true;curtains(.33+1.07*q);cam.position.set(.90-.70*p,2.28-.10*p,3.20-.32*p);cam.lookAt(.13,1.61,.28)
+ }else if(i===6){
+   section.visible=true;updatePanel(swatch,.70+.68*q,-1.58,1);swatch.position.z=.44;cam.position.set(3.25-.95*p,.44+.30*p,3.7-.26*p);cam.lookAt(-.83,.28,-.16)
+ }else if(i===7){
+   photo('hem',1.02+.12*p,'55% 66%',-17*p,-7*p)
+ }else if(i===8){
+   photo('sideClosed',1.02+.07*p,'50% 55%',12*p,0)
+ }else{
+   roomG.visible=true;curtains(1.08+.32*q);cam.position.set(-3.25+.40*p,.43+.37*p,6.2-.31*p);cam.lookAt(-.15,.10,0)
+ }
+ photos.draw3D(()=>R.render(s,cam));
+});
+</script></body></html>

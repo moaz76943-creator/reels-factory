@@ -1,0 +1,243 @@
+{
+  "topic_id": "measure_delivery_route_before_ordering_furniture",
+  "category": "daily_errors",
+  "viewer_problem": "Furniture can fit the chosen room but fail to pass through the delivery route.",
+  "viewer_action": "Before ordering compare package and item dimensions with actual clear openings, hallway turns, stairs or lifts; ask retailer/delivery team if uncertain.",
+  "benefit": "Reduce avoidable failed delivery or return; no cost guarantee.",
+  "caveat": "Do not show people lifting or navigating heavy furniture, no instructions to dismantle safety equipment or dangerous obstacles. Conceptual scale model, not real geometric fit guarantee. Source applies specific products differently; verify packaged dimensions and access.",
+  "sources": [
+    {
+      "url": "https://www.roomandboard.com/customer-service/measuring-for-delivery",
+      "supports": "Measure doorways, halls, stairs and elevators, include architectural obstructions, compare with furniture dimensions."
+    },
+    {
+      "url": "https://www.ikea.com/kr/en/customer-service/knowledge/articles/01101dc3-3458-40ef-g74c-c7g653ddd6f6.html",
+      "supports": "Measure entrance and packaging before ordering, check corridor and lift/stair dimensions."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Avoid potentially expensive failed furniture deliveries"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Measure entire path before ordering"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Prevent avoidable fit mistakes"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Primary retailer guidance; visual model illustrative, no guarantee"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Measure the doorway first.",
+      "visual_event": "matched real-photo carton layer slides to narrower opening, stops, hard cut to physical tape macro",
+      "surprise": "The room can fit furniture but the delivery path cannot",
+      "event_start_s": 0.05,
+      "event_visible_s": 0.75
+    },
+    {
+      "id": "B",
+      "line": "Your sofa might not fit.",
+      "visual_event": "Beautiful sofa fits in room, cutaway reveals narrower doorway",
+      "surprise": "The obstacle is before the room",
+      "event_start_s": 0.12,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "C",
+      "line": "Check the entire delivery route.",
+      "visual_event": "actual 3D model showing first wide opening traversal, second narrow stops; low-poly and occluded, rejected",
+      "surprise": "One doorway is not enough",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.45
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "A-v3 actual box slide to narrower opening by .75s followed by macro tape; voice 1.8s. B contextual but wipe-only, C true 3D low-poly with occlusion and 2.44s voice; rejected. Conceptual example only.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 25.3666666667,
+  "english_script": "Measure the doorway first. Furniture may fit your room but still fail to get inside. Before ordering, check the package dimensions. Measure the clear width and height of the entrances and hallways. Remember tight corners, stair landings, and the elevator door and interior. Compare every part of the delivery route against the package dimensions. If in doubt, ask the retailer or delivery team before placing your order.",
+  "arabic_translation": "قِس مدخل البيت قبل ما تطلب الأثاث! ممكن القطعة تناسب الغرفة، بس ما تقدر تدخلها أصلاً. راجع أبعاد التغليف قبل الطلب، وقِس عرض وارتفاع الفتحات الفعلية للأبواب والممرات. لا تنسى الزوايا الضيقة وبسطات الدرج وباب المصعد ومساحته من جوّا. قارن كل جزء من طريق التوصيل بأبعاد التغليف. وإذا مش متأكد، اسأل المتجر أو فريق التوصيل قبل تقديم الطلب.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.23,
+      "composition_id": "036-v2-1",
+      "source_id": "carton",
+      "visual_state": "carton moves laterally to entrance",
+      "observable_event": "illustrative too wide comparison",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 1.23,
+      "end_s": 1.92,
+      "composition_id": "036-v2-2",
+      "source_id": "tape",
+      "visual_state": "macro physical tape across sealed package",
+      "observable_event": "measuring solution revealed early",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 1.92,
+      "end_s": 3.24,
+      "composition_id": "036-v2-3",
+      "source_id": "sofa",
+      "visual_state": "sofa resting in room by narrow door",
+      "observable_event": "room fit does not determine entry fit",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 3.24,
+      "end_s": 4.98,
+      "composition_id": "036-v2-4",
+      "source_id": "carton-return",
+      "visual_state": "carton returns to beside doorway",
+      "observable_event": "show clear width and carton apart",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 4.98,
+      "end_s": 6.42,
+      "composition_id": "036-v2-5",
+      "source_id": "tape-macro",
+      "visual_state": "close view of actual tape on carton",
+      "observable_event": "verify package before ordering",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 6.42,
+      "end_s": 8.22,
+      "composition_id": "036-v2-6",
+      "source_id": "package-width",
+      "visual_state": "physical tape extends across box",
+      "observable_event": "package measurement example",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 8.22,
+      "end_s": 9.52,
+      "composition_id": "036-v2-7",
+      "source_id": "door-width",
+      "visual_state": "physical tape extends between clear opening edges",
+      "observable_event": "clear width measurement",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 9.52,
+      "end_s": 10.45,
+      "composition_id": "036-v2-8",
+      "source_id": "door-height",
+      "visual_state": "physical tape stretches vertically",
+      "observable_event": "clear height measurement",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 10.45,
+      "end_s": 11.75,
+      "composition_id": "036-v2-9",
+      "source_id": "hallway",
+      "visual_state": "narrow hall viewed with tape extending across opening",
+      "observable_event": "check hall width",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 11.75,
+      "end_s": 13.32,
+      "composition_id": "036-v2-10",
+      "source_id": "corner",
+      "visual_state": "distinct camera view into tight turn",
+      "observable_event": "turning space revealed",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 13.32,
+      "end_s": 14.42,
+      "composition_id": "036-v2-11",
+      "source_id": "stairs",
+      "visual_state": "return staircase landing and measuring tape",
+      "observable_event": "stair-obstruction check",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 14.42,
+      "end_s": 15.58,
+      "composition_id": "036-v2-12",
+      "source_id": "elevator",
+      "visual_state": "open cabin with visible width tape",
+      "observable_event": "lift clear door width",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 15.58,
+      "end_s": 16.51,
+      "composition_id": "036-v2-13",
+      "source_id": "elevator-depth",
+      "visual_state": "view toward inside floor with depth tape",
+      "observable_event": "cabin interior clearance",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 16.51,
+      "end_s": 18.7,
+      "composition_id": "036-v2-14",
+      "source_id": "comparison",
+      "visual_state": "two side by side actual box and opening views",
+      "observable_event": "compare every opening to package",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 18.7,
+      "end_s": 20.46,
+      "composition_id": "036-v2-15",
+      "source_id": "package-recap",
+      "visual_state": "carton and tape measure as recap",
+      "observable_event": "confirm dimensions against route",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 20.46,
+      "end_s": 23.75,
+      "composition_id": "036-v2-16",
+      "source_id": "phone",
+      "visual_state": "generic phone checklist fills",
+      "observable_event": "ask retailer or team before order",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    },
+    {
+      "start_s": 23.75,
+      "end_s": 25.3666666667,
+      "composition_id": "036-v2-17",
+      "source_id": "sofa-end",
+      "visual_state": "sofa close view by room entrance",
+      "observable_event": "final safe instruction before ordering",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual frame movement and safe illustration; no claim of measured exact fit, no people, no baked text."
+    }
+  ],
+  "asset_plan": "Original realistic 3D miniature objects or matched photographic layers; animated geometry collision with no overlap, door openings/corners/landing, realistic textures, CC0 latch/contact Foley only on simulated light objects. Kokoro am_michael; no music.",
+  "status": "REVISED_TO_ACTUAL_NATIVE_AUDIO; FULL_VISUAL_AUDITION_PENDING",
+  "dedup_scope": "No matching local topic. Actual Muse/publication registry needs verified check."
+}

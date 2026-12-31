@@ -1,0 +1,173 @@
+{
+  "topic_id": "winter_curtain_timing",
+  "category": "money_energy",
+  "viewer_problem": "Winter heat loss at windows and unnecessary heating",
+  "viewer_action": "Open sun-facing curtains during useful daylight when safe and suitable; close them overnight.",
+  "benefit": "Reduce unwanted loss from a cold window without buying new equipment.",
+  "caveat": "Actual savings vary by window, curtain fit, climate, sunlight and heating. No exact savings, no unsafe curtain placement near heater.",
+  "sources": [
+    {
+      "url": "https://www.energy.gov/cmei/femp/home-energy-checklist",
+      "supports": "Winter window-curtain schedule and cold window comfort"
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=27",
+      "supports": "Window coverings reduce heat transfer, use in summer/winter context"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Common winter household problem"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Simple no-cost daily action"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "Possible comfort and heating energy savings, conditional"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "Two DOE guidance sources"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Your curtains can help keep heat inside.",
+      "visual_event": "Two matched physical rooms, lined curtain draws closed at night on one",
+      "surprise": "A common household fabric modifies heat exchange",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "B",
+      "line": "Close these before bed to reduce heat loss.",
+      "visual_event": "Warm indoor air representation meets closed curtain",
+      "surprise": "Simple timing opportunity",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "C",
+      "line": "That cold window can waste heat.",
+      "visual_event": "Night room split, curtain closes and slows heat pathway",
+      "surprise": "Closed curtain changes exposure",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Practical consequence in opening, actual physical contrast planned; hypothesis until all three actual hook auditions are reviewed.",
+  "benefit_clear_by_s": 2.8,
+  "duration_s": 27.8,
+  "english_script": "Your curtains can help keep heat inside. During winter, a window can lose heat even when it is shut. A closed curtain creates an additional barrier between the warm room and the colder glass. During sunny hours, open curtains on windows that receive useful daylight. After dark, close them to reduce heat loss and the chill near the window. The amount you save depends on your window and curtains. Small habits can help.",
+  "arabic_translation": "يمكن أن تساعد الستائر في إبقاء الحرارة داخل المنزل. خلال الشتاء قد تفقد النافذة الحرارة حتى وهي مغلقة. تشكل الستارة المغلقة حاجزًا إضافيًا بين الغرفة الدافئة والزجاج الأبرد. افتح الستائر خلال الساعات المشمسة على النوافذ التي تتلقى ضوءًا مفيدًا للتدفئة. بعد حلول الظلام، أغلقها للمساعدة على تقليل فقد الحرارة والشعور بالبرد قرب النافذة. يعتمد مقدار التوفير على النافذة والستائر. يمكن للعادات الصغيرة أن تساعد.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "winter_curtain_timing_1",
+      "source_id": "window_night_comparison",
+      "visual_state": "two matched rooms night",
+      "observable_event": "Curtain closes on right while left stays bare",
+      "event_type": "comparison",
+      "evidence_probe": "Physical fabric movement visible by 1.5s"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "winter_curtain_timing_2",
+      "source_id": "bare_window_macro",
+      "visual_state": "cold pane close",
+      "observable_event": "Warm room meets glass qualitative thermal colors",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Glass and edge clearly shown; no numerical thermal claim"
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "winter_curtain_timing_3",
+      "source_id": "air_layer",
+      "visual_state": "curtain side view",
+      "observable_event": "Fabric draws and air layer forms",
+      "event_type": "physical_change",
+      "evidence_probe": "Visible physical separation"
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.4,
+      "composition_id": "winter_curtain_timing_4",
+      "source_id": "daylight_room",
+      "visual_state": "daytime room",
+      "observable_event": "Curtains open and ambient daylight spreads into room",
+      "event_type": "physical_change",
+      "evidence_probe": "No sun disc or astronomy"
+    },
+    {
+      "start_s": 10.4,
+      "end_s": 13.2,
+      "composition_id": "winter_curtain_timing_5",
+      "source_id": "daylight_floor",
+      "visual_state": "floor light patch",
+      "observable_event": "Light patch widens during pullback",
+      "event_type": "result",
+      "evidence_probe": "Useful daylight shown distinct angle"
+    },
+    {
+      "start_s": 13.2,
+      "end_s": 16.0,
+      "composition_id": "winter_curtain_timing_6",
+      "source_id": "nightfall_room",
+      "visual_state": "same matched room nighttime",
+      "observable_event": "Curtain closes fully",
+      "event_type": "physical_change",
+      "evidence_probe": "Night behavior clear"
+    },
+    {
+      "start_s": 16.0,
+      "end_s": 18.8,
+      "composition_id": "winter_curtain_timing_7",
+      "source_id": "fabric_closeup",
+      "visual_state": "tactile lined curtain",
+      "observable_event": "Fabric layers fold together",
+      "event_type": "material_detail",
+      "evidence_probe": "Real fabric weave depth"
+    },
+    {
+      "start_s": 18.8,
+      "end_s": 21.6,
+      "composition_id": "winter_curtain_timing_8",
+      "source_id": "window_cutaway",
+      "visual_state": "rounded teaching model",
+      "observable_event": "Curtain adds barrier next to pane",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Physical cross-section, no arrows"
+    },
+    {
+      "start_s": 21.6,
+      "end_s": 24.4,
+      "composition_id": "winter_curtain_timing_9",
+      "source_id": "room_comparison",
+      "visual_state": "oblique matched model",
+      "observable_event": "Bare and covered window compared",
+      "event_type": "comparison",
+      "evidence_probe": "Qualitative reduced heat pathway with illustration label"
+    },
+    {
+      "start_s": 24.4,
+      "end_s": 27.8,
+      "composition_id": "winter_curtain_timing_10",
+      "source_id": "final_window",
+      "visual_state": "closed curtains in completed room",
+      "observable_event": "Curtain settles and frame holds new state",
+      "event_type": "result",
+      "evidence_probe": "Practical habit, no heater obstruction"
+    }
+  ],
+  "assets": "Build original room with curtain cloth mesh, curtain rails and two original photo reference positions. Physically animate fabric, not flat diagrams; no people/animals/plants, sun or stars. Warm/cold effect labelled illustrative.",
+  "foley": "Exact native Kokoro am_michael only, quiet CC0 physical contact linked to visible action; Kenney impactSoft_heavy_000.ogg SHA 49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1 if suitable. No music. Final -14 LUFS, TP<=-1.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

@@ -1,0 +1,371 @@
+{
+  "reel_id": "033",
+  "status": "LOCAL_REVIEW_ONLY; no Gemini/20-tool/registry evidence or confirmed schedule/publish",
+  "unique_delivery_number": 20,
+  "final": {
+    "pass": true,
+    "master": {
+      "frames": 780,
+      "blank": {
+        "frames": 780,
+        "blank_frames": [],
+        "pass": true
+      },
+      "audio": {
+        "lufs": -14.1,
+        "true_peak_dbtp": -3.0,
+        "silences_over_045s": [],
+        "pass": true
+      },
+      "sha256": "ec2b86984fd661a5c93e5dc8695a58f647b624de5a3eea5ac6486c2f61e7e53c"
+    },
+    "mobile": {
+      "frames": 780,
+      "blank": {
+        "frames": 780,
+        "blank_frames": [],
+        "pass": true
+      },
+      "audio": {
+        "lufs": -14.1,
+        "true_peak_dbtp": -2.5,
+        "silences_over_045s": [],
+        "pass": true
+      },
+      "sha256": "1a9961c266f5ddd075757af19a0466fa15bfe893ccc69cacf1f2527ade25a39f"
+    },
+    "asr": {
+      "pass": true,
+      "source_words": 69,
+      "decoded_words": 69,
+      "exact_asr": true,
+      "within_180ms": 67,
+      "outliers": [
+        {
+          "word": "Walking,",
+          "source": 16.65,
+          "decoded": 17.14,
+          "delta": 0.49
+        },
+        {
+          "word": "Downloads",
+          "source": 20.45,
+          "decoded": 20.94,
+          "delta": 0.49
+        }
+      ]
+    },
+    "mobile_bytes": 4049548,
+    "status": "LOCAL_REVIEW_TECHNICAL_ONLY; watch actual frames and reject creative defects; never publish"
+  },
+  "independent_timing_window_checks": [
+    {
+      "word": "walking",
+      "source_window": {
+        "word": " walking,",
+        "start": 16.65,
+        "end": 17.11
+      },
+      "final_AAC_window": {
+        "word": " Walking,",
+        "start": 16.65,
+        "end": 17.05
+      },
+      "start_delta": 0.0
+    },
+    {
+      "word": "downloads",
+      "source_window": {
+        "word": " Downloads",
+        "start": 20.45,
+        "end": 20.89
+      },
+      "final_AAC_window": {
+        "word": " Downloads",
+        "start": 20.45,
+        "end": 20.91
+      },
+      "start_delta": 0.0
+    }
+  ],
+  "caption_pixels": {
+    "pass": true,
+    "frames": 780,
+    "expected_frames": 780,
+    "active": 658,
+    "bbox": [
+      286,
+      794,
+      1372,
+      1531
+    ],
+    "violations": [],
+    "fps": 30,
+    "elapsed_s": 19.594,
+    "scope": "Visible caption pixels rendered against black; no creative overlap or final AAC claim. Full cadence iff fps matches native."
+  },
+  "raw_visual": {
+    "pass": true,
+    "metrics": {
+      "pulse": {
+        "duration_s": 26.0,
+        "pulses": 33,
+        "pulse_times_s": [
+          0.5,
+          1.0,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          7.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.5,
+          13.5,
+          14.0,
+          14.5,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          18.0,
+          19.0,
+          20.5,
+          23.0
+        ],
+        "longest_gap_s": 3.0,
+        "longest_gap_window_s": [
+          23.0,
+          26.0
+        ],
+        "mean_diff": 16.29,
+        "defects": [],
+        "pass": true
+      },
+      "motion": {
+        "duration_s": 26.0,
+        "flashes_total": 4,
+        "worst_flashes_per_s": 1,
+        "stutter_cycles": 3,
+        "stutter_windows": [
+          {
+            "quiet_start_s": 12.8,
+            "burst_s": 13.2,
+            "burst_diff": 55.89
+          },
+          {
+            "quiet_start_s": 18.9,
+            "burst_s": 20.6,
+            "burst_diff": 32.789
+          },
+          {
+            "quiet_start_s": 20.7,
+            "burst_s": 22.9,
+            "burst_diff": 99.774
+          }
+        ],
+        "defects": [],
+        "pass": true
+      },
+      "freeze": {
+        "windows": 252,
+        "max_ssim": 0.838315,
+        "threshold": 0.992,
+        "lag_s": 0.8,
+        "freeze_windows": [],
+        "pass": true
+      },
+      "blank": {
+        "frames": 780,
+        "blank_frames": [],
+        "pass": true
+      }
+    },
+    "scope": "decoded audition only; not final or creative approval",
+    "composition_advisory": {
+      "ranked_pairs": [
+        {
+          "shot_pair": [
+            3,
+            12
+          ],
+          "sample_times_s": [
+            5.1,
+            24.0
+          ],
+          "max_ssim": 0.9786,
+          "median_ssim": 0.6184
+        },
+        {
+          "shot_pair": [
+            8,
+            10
+          ],
+          "sample_times_s": [
+            17.1,
+            19.5
+          ],
+          "max_ssim": 0.6403,
+          "median_ssim": 0.629
+        },
+        {
+          "shot_pair": [
+            2,
+            12
+          ],
+          "sample_times_s": [
+            2.7,
+            24.0
+          ],
+          "max_ssim": 0.6117,
+          "median_ssim": 0.3466
+        },
+        {
+          "shot_pair": [
+            4,
+            11
+          ],
+          "sample_times_s": [
+            8.8,
+            22.6
+          ],
+          "max_ssim": 0.4679,
+          "median_ssim": 0.4585
+        },
+        {
+          "shot_pair": [
+            5,
+            11
+          ],
+          "sample_times_s": [
+            10.1,
+            22.2
+          ],
+          "max_ssim": 0.4185,
+          "median_ssim": 0.368
+        }
+      ],
+      "pairs_compared": 55,
+      "scope": "Advisory only: prioritize manual review of similar compositions. Camera/crops, lighting, and unrelated symmetric objects can mislead."
+    },
+    "cadence": {
+      "pass": true,
+      "nominal_fps": "30",
+      "avg_fps": "30",
+      "required_fps": "30",
+      "scope": "Cadence metadata only. Render preview at intended native FPS; never upsample a low-FPS preview to pass."
+    },
+    "seconds": 13.42
+  },
+  "hook": {
+    "actual_hook_sample_sha256": [
+      "60065083d8e1f58994b04b54d5d4f9a3a4734d57aa462baca35f0da66e5c97bb",
+      "3b1737e65bbeea6c2326f8a18a96fca82e90077a238efbb6a406df47f46b5868",
+      "9a7886ff681bcda84811ce6463f2d7c202abd921cca93b5297accbb3db31ddf3",
+      "a8e68e0387acda53c59c62ceb4a3c384b952351d13e0607a84c54c5c62dc2127",
+      "acc4c17a4e95f3d1ec001539db8add5a0d6bd666f204c2978fe299e70e2c0bbf",
+      "1a9961c266f5ddd075757af19a0466fa15bfe893ccc69cacf1f2527ade25a39f"
+    ],
+    "selected_hook_sha256": "1a9961c266f5ddd075757af19a0466fa15bfe893ccc69cacf1f2527ade25a39f",
+    "benefit_phrase": "No signal? Keep your map",
+    "decoded_words": [
+      {
+        "word": " No",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": " signal,",
+        "start": 0.36,
+        "end": 0.66
+      },
+      {
+        "word": " keep",
+        "start": 0.92,
+        "end": 1.12
+      },
+      {
+        "word": " your",
+        "start": 1.12,
+        "end": 1.3
+      },
+      {
+        "word": " map.",
+        "start": 1.3,
+        "end": 1.54
+      }
+    ],
+    "observed": {
+      "first_action_s": 0.25,
+      "result_visible_s": 0.5,
+      "motion_is_causal": true,
+      "evidence": "Actual mobile 4fps opening shows two modeled phones and exact same illustrative terrain; example online map becomes NOT LOADED by .5s, saved map remains, full benefit in decoded AAC. Not real geographic service test."
+    },
+    "editorial": {
+      "recognizable_subject": {
+        "score": 4,
+        "evidence": "Two recognizable modeled phones and realistic fictional aerial road photograph."
+      },
+      "unexpected_event": {
+        "score": 3,
+        "evidence": "Same screen image disappears on unsaved example while saved one remains."
+      },
+      "useful_promise": {
+        "score": 4,
+        "evidence": "Practical payoff within two seconds if final exact speech confirms."
+      },
+      "causal_visual": {
+        "score": 3,
+        "evidence": "Clear comparison after signal loss, fictional illustration; not actual service test."
+      },
+      "clarity_and_pacing": {
+        "score": 3,
+        "evidence": "Side-by-side labels legible and visual movement toward remaining map. Needs stronger change to actual scene after hook."
+      }
+    },
+    "rejected": {
+      "A": "little movement after status switched",
+      "B": "incorrect display of lost signal before download completed; reject factual sequence",
+      "C": "large static dashboard composition after cut, vague result",
+      "D": "label overlap near 2 seconds; D-v2 fade labels before photo expands"
+    },
+    "gate": {
+      "pass": true,
+      "errors": [],
+      "spoken_benefit_end_s": 1.54,
+      "editorial_score": 17,
+      "scope": "observed local review; no predicted views or Gemini approval"
+    }
+  },
+  "native_raw_render_seconds": 133.1,
+  "visual_inspection": "Whole and actual 4fps opening inspected. Paired online/saved example, realistic alternate home/dashboard, download area, aerial coverage, explicit saved driving scenario, traffic and alternate unavailable, different physical modes (unworn shoes/bike/model bus), area limitations, update. Generic illustration, not actual routing tests or geographic claims. Three stutter cycles remain within local threshold, no freeze/blank; additional visual variety required for next engine. White stroke captions on pale table readable but lower contrast than dark photo.",
+  "voice": "Kokoro am_michael native",
+  "sources": "Google Maps official prereview plan",
+  "delivery": {
+    "mobile_library_file_id": "<PRIVATE_ARTIFACT_REFERENCE>",
+    "master_library_file_id": "<PRIVATE_ARTIFACT_REFERENCE>",
+    "raw_library_file_id": "<PRIVATE_ARTIFACT_REFERENCE>",
+    "source_library_file_id": "<PRIVATE_ARTIFACT_REFERENCE>",
+    "source_sha256": "b357f3f7595012d73f9757e80c068dfa6419e314038f390005a89b59fafaef41",
+    "source_members": 130,
+    "master_bytes": 24241815,
+    "messages": [
+      "<PRIVATE_MESSAGE_REFERENCE>",
+      "<PRIVATE_MESSAGE_REFERENCE>"
+    ],
+    "muse_inbox_ready": true,
+    "muse_independent_review": "PENDING"
+  }
+}

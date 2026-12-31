@@ -1,0 +1,170 @@
+{
+  "topic_id": "lens_cleaning_dust",
+  "category": "daily_errors",
+  "viewer_problem": "Wiping dusty eyeglass lenses with clothing can drag gritty particles over the coating.",
+  "viewer_action": "Follow lens manufacturer instructions; rinse dusty lenses with lukewarm clean water and gently dry using clean microfiber.",
+  "benefit": "Help avoid preventable scratches and preserve the lens surface, no guarantee of a scratch-free finish.",
+  "caveat": "Object care only, not medical or optical treatment; no faces, eyes, people, hands or sharp tools; no simulation presented as actual lab test. Manufacturer instructions for coated lenses take priority.",
+  "sources": [
+    {
+      "url": "https://www.zeiss.com/vision-care/us/eye-health-and-care/everything-you-should-know-about-your-new-zeiss-precision-lenses.html",
+      "supports": "Rinse dust and debris with running water, dry gently with microfiber, avoid hard rubbing."
+    },
+    {
+      "url": "https://www.zeiss.com/vision-care/en/eye-health-and-care/health-prevention/whats-the-right-way-to-clean-and-care-for-your-glasses.html",
+      "supports": "Avoid tissue and shirt sleeves; lukewarm water and microfiber for lens care."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Common recurring maintenance task"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "No new expensive equipment; specific lens-safe step"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "Potential coating protection, no guarantee"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Primary manufacturer guidance, not independent quantitative proof"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Rinse dust before wiping lenses.",
+      "visual_event": "Macro actual lens with dust; drops wash particles away revealing surface",
+      "surprise": "Dust itself can scratch under pressure",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Your shirt can scratch lenses.",
+      "visual_event": "Two lens surface macro illustrations: stranded gritty dust and clean microfiber",
+      "surprise": "Soft fabric can carry gritty particles",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Protect lenses before you wipe.",
+      "visual_event": "Side-on coated lens surface and tiny grains moved away by water",
+      "surprise": "Removing grit avoids dragging it over coating",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis: visible physical dust removal offers an actionable first two seconds; require three actual voiced trials.",
+  "benefit_clear_by_s": 1.7,
+  "duration_s": 27.0,
+  "english_script": "Rinse dust before wiping lenses. Tiny grains can sit on a lens even when the cloth feels soft. Dragging that grit across a lens may damage the surface. Avoid using your shirt or dry paper to wipe lenses. Follow the care instructions for your own lenses. Rinse them with clean, lukewarm water and dry gently with a clean microfiber cloth. A little care can help prevent avoidable scratches.",
+  "arabic_translation": "اشطف الغبار قبل مسح العدسات. قد تستقر حبيبات صغيرة على العدسة حتى عندما يبدو القماش ناعمًا. قد يؤدي سحب هذه الحبيبات على العدسة إلى إتلاف سطحها. تجنب استخدام القميص أو الورق الجاف لمسح العدسات. اتبع تعليمات العناية الخاصة بعدساتك. اشطفها بماء نظيف فاتر وجففها برفق بقطعة قماش نظيفة من الألياف الدقيقة. يمكن لقليل من العناية أن يساعد على تجنب الخدوش التي يمكن الوقاية منها.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "lens_cleaning_dust_1",
+      "source_id": "dust_release",
+      "visual_state": "macro lens and dust",
+      "observable_event": "Water droplets visibly sweep a few dust grains from lens surface",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "lens_cleaning_dust_2",
+      "source_id": "grit_detail",
+      "visual_state": "side macro grit on coating",
+      "observable_event": "Grit brought into focus as camera passes over lens",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.4,
+      "composition_id": "lens_cleaning_dust_3",
+      "source_id": "cloth_detail",
+      "visual_state": "cotton weave with trapped inert grit",
+      "observable_event": "Localized illustrative particle caught in fibers",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 7.4,
+      "end_s": 10.1,
+      "composition_id": "lens_cleaning_dust_4",
+      "source_id": "coating",
+      "visual_state": "separate simulated coated glass surface",
+      "observable_event": "A gritty contact pass demonstrates potential abrasion only, no real test",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 10.1,
+      "end_s": 12.8,
+      "composition_id": "lens_cleaning_dust_5",
+      "source_id": "cloth_choices",
+      "visual_state": "shirt fabric swatch vs clean microfiber on table",
+      "observable_event": "Two textures physically separated; no wearer",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 12.8,
+      "end_s": 15.5,
+      "composition_id": "lens_cleaning_dust_6",
+      "source_id": "care_instructions",
+      "visual_state": "closed eyeglass case and unlettered booklet",
+      "observable_event": "Booklet opens next to glasses; no fabricated instructions",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 15.5,
+      "end_s": 18.2,
+      "composition_id": "lens_cleaning_dust_7",
+      "source_id": "rinse",
+      "visual_state": "glasses in safe sink fixture no hands",
+      "observable_event": "Lukewarm clean rinse illustrated with visible droplets moving away",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 18.2,
+      "end_s": 20.9,
+      "composition_id": "lens_cleaning_dust_8",
+      "source_id": "microfiber",
+      "visual_state": "clean microfiber swatch near lens",
+      "observable_event": "Soft cloth approaches lens in illustrated object-only motion",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 20.9,
+      "end_s": 23.6,
+      "composition_id": "lens_cleaning_dust_9",
+      "source_id": "surface",
+      "visual_state": "clear lens surface over neutral patterned studio plate",
+      "observable_event": "Reflection becomes clear after simulated dust removal; no repair of scratches",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    },
+    {
+      "start_s": 23.6,
+      "end_s": 27,
+      "composition_id": "lens_cleaning_dust_10",
+      "source_id": "finish",
+      "visual_state": "glasses and folded clean cloth on desk",
+      "observable_event": "Close macro of clear lens, no medical claim",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual frames; no eye, face, person, animal, sharp tool, medical claim, fake scratch removal or actual test."
+    }
+  ]
+}

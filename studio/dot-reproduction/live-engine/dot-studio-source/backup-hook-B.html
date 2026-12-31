@@ -1,0 +1,74 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65" data-mode="B">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 52% 25%,#61717a,#293746 68%,#131c25)}
+canvas{position:absolute;inset:0}
+#tag{position:absolute;right:85px;top:90px;color:#e8edf1;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+R.setSize(W,H,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(34,W/H,.1,80);
+const pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.14).texture;room.dispose();pm.dispose();
+s.add(new T.HemisphereLight(0xe5f0f8,0x333d43,1.3));
+for(const [c,i,p] of [[0xffe1bf,2.25,[-4,5,7]],[0xa0caff,1.7,[3,3,-2]]]){let l=new T.DirectionalLight(c,i);l.position.set(...p);s.add(l)}
+const mat=(c,m=0,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const metal=mat(0x9ca6b0,.75,.34),edge=mat(0x19232d,.23,.36),plastic=mat(0x3c4b56,.2,.40),warm=mat(0x75614d,0,.72),ivory=mat(0xdbd7cc,.02,.58),teal=mat(0x456c71,.2,.4),green=new T.MeshStandardMaterial({color:0x7ed67a,emissive:0x2e8632,emissiveIntensity:1.6,roughness:.45});
+function mesh(g,geo,m,x=0,y=0,z=0){let o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
+function box(g,w,h,d,m,x=0,y=0,z=0,rad=.03){return mesh(g,new RoundedBoxGeometry(w,h,d,2,rad),m,x,y,z)}
+function laptop(){
+ let g=new T.Group();s.add(g);box(g,2.18,.13,1.2,metal,0,0,0,.045);
+ for(let y=0;y<4;y++)for(let x=0;x<10;x++)box(g,.14,.018,.1,edge,-.77+x*.172,.073,-.4+y*.134,.012);
+ box(g,.7,.025,.30,plastic,0,.074,.37,.02);
+ let lid=new T.Group();g.add(lid);lid.position.set(0,.1,-.56);lid.rotation.x=-.08;
+ box(lid,2.17,1.34,.09,metal,0,.67,0,.045);
+ const screen=new T.MeshPhysicalMaterial({color:0x385461,roughness:.19,metalness:.18,emissive:0x6e9db2,emissiveIntensity:1.1});
+ box(lid,2.0,1.20,.025,screen,0,.67,.061,.02);
+ let file=new T.Group();lid.add(file);file.position.set(0,.67,.085);
+ const card=box(file,.46,.64,.018,ivory,0,0,0,.025);
+ box(file,.34,.036,.018,teal,0,.105,.015,.012);box(file,.25,.036,.018,teal,-.042,-.01,.015,.012);
+ return {g,lid,screen,file};
+}
+function storage(type){
+ let g=new T.Group();s.add(g);
+ if(type==='hdd'){
+  box(g,1.12,.27,.84,edge,0,0,0,.09);box(g,1.00,.045,.73,plastic,0,.148,0,.06);
+  for(let i=0;i<5;i++)box(g,.085,.025,.026,metal,-.38+i*.14,.017,.431,.012);
+ }else{
+  box(g,.50,.20,1.22,teal,0,0,0,.08);box(g,.52,.21,.30,edge,0,.0,-.47,.045);
+  box(g,.28,.044,.49,metal,0,.115,.14,.035);
+ }
+ const light=mesh(g,new T.SphereGeometry(.036,16,10),green,type==='hdd'?.43:.14,.02,type==='hdd'?.443:.615);
+ return{g,light};
+}
+function tray(y){let g=new T.Group();s.add(g);box(g,3.10,.12,1.50,warm,0,y,0,.055);return g}
+const pc=laptop(),hdd=storage('hdd'),usb=storage('usb'),t1=tray(-.1),t2=tray(-1.4);
+const vault=new T.Group();s.add(vault);box(vault,2.65,1.90,.23,plastic,0,0,-.57,.08);
+const door=new T.Group();vault.add(door);door.position.set(-1.23,0,-.25);box(door,2.45,1.76,.16,metal,1.23,0,0,.045);box(door,.09,.44,.15,edge,2.12,0,.12,.035);
+const mode=document.documentElement.dataset.mode,clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ let p=smooth(t/2.65),q=smooth(t/.48),r=smooth((t-.42)/.55);
+ for(const o of [pc.g,hdd.g,usb.g,t1,t2,vault]){o.visible=false;o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.setScalar(1)}
+ pc.screen.emissiveIntensity=1.1;pc.file.visible=true;pc.lid.rotation.x=-.08;door.rotation.y=0;
+ if(mode==='A'){
+  pc.g.visible=t1.visible=true;pc.g.position.set(0,.57,0);pc.g.rotation.y=-.17+.10*p;
+  t1.position.y=.66;pc.screen.emissiveIntensity=1.1*(1-q);pc.file.visible=t<.48;
+  hdd.g.visible=usb.g.visible=t2.visible=t>.48;hdd.g.position.set(-1.85+1.23*r,-1.09,.06);usb.g.position.set(1.85-1.15*r,-1.09,.06);hdd.g.rotation.y=.20;usb.g.rotation.y=-.28;t2.position.y=.15;
+  cam.position.set(.44-.2*p,2.6,8.3-.3*p);cam.lookAt(0,.40,0);
+ }else if(mode==='B'){
+  pc.g.visible=hdd.g.visible=usb.g.visible=t1.visible=t2.visible=true;pc.g.position.set(0,.70,.0);pc.g.rotation.y=.18;
+  t1.position.y=.72;t2.position.y=.11;
+  hdd.g.position.set(-1.95+1.36*q,-1.15,.14);usb.g.position.set(1.95-1.22*q,-1.15,.15);hdd.g.rotation.y=.26-.17*p;usb.g.rotation.y=-.24+.13*p;
+  cam.position.set(.55-.32*p,2.3,8.2-.3*p);cam.lookAt(0,.35,0);
+ }else{
+  vault.visible=pc.g.visible=hdd.g.visible=t2.visible=true;vault.position.set(0,.9,-.22);
+  pc.g.position.set(0,.55,.15);pc.g.scale.setScalar(.84);pc.g.rotation.y=.1;
+  door.rotation.y=-Math.PI*.76*(1-q);pc.screen.emissiveIntensity=.75*(1-q);pc.file.visible=t<.45;
+  hdd.g.position.set(0,-1.10,.25);hdd.g.scale.setScalar(1.32);hdd.g.rotation.y=.21-.10*p;t2.position.y=.08;
+  cam.position.set(.38-.20*p,1.7,8.05-.3*p);cam.lookAt(0,.22,0);
+ }
+ R.render(s,cam)
+});
+</script></body></html>

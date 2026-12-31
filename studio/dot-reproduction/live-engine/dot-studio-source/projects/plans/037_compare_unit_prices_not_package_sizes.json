@@ -1,0 +1,173 @@
+{
+  "topic_id": "compare_unit_prices_not_package_sizes",
+  "category": "money_energy",
+  "viewer_problem": "A larger package can look like the better deal but cost more per equal amount.",
+  "viewer_action": "Compare similar products using the same weight unit, e.g. price per 100 grams; buy the amount you actually need.",
+  "benefit": "Identify better quantity-price value without assuming bigger is cheaper; possible savings not guaranteed.",
+  "caveat": "All prices and weights are fictional arithmetic examples, not current market prices. Compare equivalent quality and actual quantity; consider needs. No financial guarantee, brands, people, plants, health claims, sharp objects, or baked text.",
+  "sources": [
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html",
+      "supports": "Common-unit price comparison across sizes and products; same measurement unit."
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/10/case-shrinking-packaging",
+      "supports": "Unit price helps shoppers compare value across different quantities."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Shopping task repeated weekly"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "One calculation and equivalent-unit comparison"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Can avoid misleading package size"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "NIST official guidance and exact hypothetical arithmetic"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Bigger can cost more.",
+      "visual_event": "Two unbranded identical type of boxed soap packs; larger visually opens to five equal 100g blocks, smaller three; cost per equal size reveals larger higher.",
+      "surprise": "Larger pack has higher unit rate.",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.25
+    },
+    {
+      "id": "B",
+      "line": "Compare the price per unit.",
+      "visual_event": "Physical shelf labels turn over from total tag to per-100g tag showing reversal.",
+      "surprise": "Total and rate tell different stories.",
+      "event_start_s": 0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "The big pack is not always cheaper.",
+      "visual_event": "Two physical balances each display one equal bar, two distinct price tokens flip.",
+      "surprise": "Same amount, different cost.",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Immediate surprise before 2s; strong test hypothesis verify actual voice and contrasting physical objects, not just text.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 27,
+  "english_script": "Bigger can cost more. These are example prices for the same kind of soap. The small pack is three hundred grams for three dollars. The large pack is five hundred grams for five dollars fifty. Compare equal amounts. That is one dollar per hundred grams, versus one dollar ten. The small pack costs less per unit here. Check the unit price, and buy only what you need.",
+  "arabic_translation": "الكبيرة مش دايمًا أوفر! هاي أسعار افتراضية لنفس نوع الصابون. العبوة الصغيرة 300 غرام بثلاثة دولارات. الكبيرة 500 غرام بخمسة دولارات ونص. قارن كميات متساوية: كل 100 غرام بالصغيرة بدولار، وبالكبيرة بدولار وعشرة سنتات. الصغيرة هون أوفر لكل وحدة وزن. افحص سعر الوحدة واشترِ الكمية اللي فعلًا بتحتاجها.",
+  "asset_plan": "Original realistic blank packaging and identical neutral soap blocks; actual layered reveal/extraction animation, real physical scale and tactile shelf/label flip, separate editable type, no music, Kokoro am_michael, CC0 physical cardboard contact. Example arithmetic explicitly identified.",
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "Distinct from all existing local Dot plans; external Muse/publish registry not accessible.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.65,
+      "composition_id": "unit_1",
+      "source_id": "pair",
+      "visual_state": "two sizes front-on",
+      "observable_event": "bigger pack unfolds to reveal more bars",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 1.65,
+      "end_s": 4.4,
+      "composition_id": "unit_2",
+      "source_id": "macro",
+      "visual_state": "identical soap blocks and unbranded paper",
+      "observable_event": "same product shown separately",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 4.4,
+      "end_s": 7.1,
+      "composition_id": "unit_3",
+      "source_id": "small",
+      "visual_state": "small box three 100g blocks",
+      "observable_event": "quantity revealed as three equal blocks, $3 tag",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 7.1,
+      "end_s": 9.7,
+      "composition_id": "unit_4",
+      "source_id": "large",
+      "visual_state": "large box five equal 100g blocks",
+      "observable_event": "quantity revealed five equal blocks, $5.50 tag",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 9.7,
+      "end_s": 12.3,
+      "composition_id": "unit_5",
+      "source_id": "equal",
+      "visual_state": "one block from each pack",
+      "observable_event": "equal amount placed side by side",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 12.3,
+      "end_s": 15.1,
+      "composition_id": "unit_6",
+      "source_id": "unit-a",
+      "visual_state": "small pack equal units",
+      "observable_event": "specific example price per 100g revealed $1",
+      "event_type": "result",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 15.1,
+      "end_s": 18.0,
+      "composition_id": "unit_7",
+      "source_id": "unit-b",
+      "visual_state": "large pack equal units",
+      "observable_event": "specific example price per 100g revealed $1.10",
+      "event_type": "result",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 18,
+      "end_s": 20.6,
+      "composition_id": "unit_8",
+      "source_id": "labels",
+      "visual_state": "two unbranded shelf labels physically flip",
+      "observable_event": "explicit comparable unit cost visible",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 20.6,
+      "end_s": 23.7,
+      "composition_id": "unit_9",
+      "source_id": "choice",
+      "visual_state": "small and large pack physically return to shelf",
+      "observable_event": "small pack selected only as lower unit price in example",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27,
+      "composition_id": "unit_10",
+      "source_id": "need",
+      "visual_state": "one stack of needed quantity and two optional larger packs",
+      "observable_event": "final appropriate amount not simply big size",
+      "event_type": "result",
+      "evidence_probe": "Inspect exact decoded motion, identical soap bars, fictional example price overlay and mathematical accuracy. No static slides."
+    }
+  ]
+}

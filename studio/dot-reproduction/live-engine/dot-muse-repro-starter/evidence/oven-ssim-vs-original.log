@@ -1,0 +1,41 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '<REFERENCE_RUN>/visual-master-v3.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:26.87, start: 0.000000, bitrate: 8091 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8087 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from 'evidence/oven-proof-A.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:02.00, start: 0.000000, bitrate: 8974 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 8967 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+Stream mapping:
+  Stream #0:0 (h264) -> trim:default
+  Stream #1:0 (h264) -> setpts:default
+  ssim:default -> Stream #0:0 (wrapped_avframe)
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: wrapped_avframe, yuv420p(tv, bt709/bt709/iec61966-2-1, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 15360 tbn
+      Metadata:
+        encoder         : Lavc61.19.101 wrapped_avframe
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=   43 fps= 42 q=-0.0 size=N/A time=00:00:01.40 bitrate=N/A speed=1.38x    [Parsed_ssim_3 @ 0x7ff42c0054c0] SSIM Y:0.993265 (21.716586) U:0.997059 (25.315084) V:0.997204 (25.534004) All:0.994554 (22.639009)
+[out#0/null @ 0x561731919200] video:26KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   60 fps= 53 q=-0.0 Lsize=N/A time=00:00:01.96 bitrate=N/A speed=1.72x    

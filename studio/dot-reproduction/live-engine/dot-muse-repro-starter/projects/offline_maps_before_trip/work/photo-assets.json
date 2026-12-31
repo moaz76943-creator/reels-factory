@@ -1,0 +1,37 @@
+[
+  {
+    "project": "road.png",
+    "original": "exec-68890355-fc7d-4fdd-a400-9c78000c1edc.png",
+    "sha256": "97da682effeb9774b046266fd55580046b0635f8c7617deb8b37a3bc01eead6d",
+    "source": "original first-party imagegeneration",
+    "status": "VISUALLY_INSPECTED_FOR_REEL_COMPOSITING_ONLY; fictional landscape; no actual map or driving operation"
+  },
+  {
+    "project": "phone.png",
+    "original": "exec-b808be0d-bed8-4c2b-86a0-b226001f04b5.png",
+    "sha256": "9a17ab03ad43db263f65e223e39440923a39ef91d24f343633a07a9095b1418d",
+    "source": "original first-party imagegeneration",
+    "status": "VISUALLY_INSPECTED_FOR_REEL_COMPOSITING_ONLY; fictional landscape; no actual map or driving operation"
+  },
+  {
+    "project": "aerial.png",
+    "original": "exec-6d4ffa71-0f2c-4c58-92ed-4ba6d4bd59f7.png",
+    "sha256": "c59a3e58e73d6ed96c70c7482b60454545250dbb1a82870cb44b553c28d7e422",
+    "source": "original first-party imagegeneration",
+    "status": "VISUALLY_INSPECTED_FOR_REEL_COMPOSITING_ONLY; fictional landscape; no actual map or driving operation"
+  },
+  {
+    "project": "home-phone.png",
+    "original": "exec-ed42e876-c299-4248-b848-74c308d905e4.png",
+    "sha256": "cee0dfabe50d8cddaaef2e8504974c0f63f3f59259291da3bca8b1533d8a841d",
+    "source": "original first-party imagegeneration",
+    "status": "CROP LEFT WINDOW OUT IN VIDEO scene; no living entities visible in intended crop; exact original retained"
+  },
+  {
+    "project": "travel-modes.png",
+    "original": "exec-f25a7c8c-bcc4-44ed-9af1-f370d9db3156.png",
+    "sha256": "1ad8dac12a58d140aa1067bece419f0ee295ec0351664b186449db13978633e6",
+    "source": "original first-party imagegeneration",
+    "status": "inspected no humans/animals/plants, physical objects and scale-model bus"
+  }
+]

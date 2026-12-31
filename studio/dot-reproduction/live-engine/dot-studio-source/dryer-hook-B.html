@@ -1,0 +1,37 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#192129}canvas{position:absolute;inset:0}#tag{position:absolute;right:85px;top:90px;color:#f6ecde;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas></canvas><div id="tag">ILLUSTRATION</div>
+<script type="module">
+import * as T from 'three';
+import { RoomEnvironment } from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { configureResolution } from './engine/render_resolution.mjs';
+const R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:false});configureResolution(R,1080,1920,window.devicePixelRatio);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.13;
+const s=new T.Scene();s.background=new T.Color(0x192129);const cam=new T.PerspectiveCamera(31,1080/1920,.1,30);const pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.2).texture;room.dispose();pm.dispose();
+s.add(new T.HemisphereLight(0xf3e5d5,0x4d5f6b,.75));let a=new T.DirectionalLight(0xffe1bd,2.25);a.position.set(-4,3,5);s.add(a);let b=new T.DirectionalLight(0x9dd6ee,.85);b.position.set(4,4,-2);s.add(b);
+const metal=new T.MeshStandardMaterial({color:0x384248,metalness:.65,roughness:.4}),wire=new T.MeshStandardMaterial({color:0xb5b8b4,metalness:.8,roughness:.38});
+const cloth=new T.MeshStandardMaterial({color:0xf1d2a2,roughness:.9,side:T.DoubleSide});
+const lint=new T.MeshStandardMaterial({color:0xa0a1a0,roughness:1,side:T.DoubleSide,transparent:true,alphaTest:.3});
+const loader=new T.TextureLoader();gm.wait(loader.loadAsync('./projects/dryer_lint_filter/work/lint-sheet.png').then(tex=>{tex.colorSpace=T.SRGBColorSpace;lint.map=tex;lint.needsUpdate=true}));
+function box(g,w,h,d,x,y,z,m){const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,2,.035),m);o.position.set(x,y,z);g.add(o);return o}
+function filter(y,dirty){let g=new T.Group();g.position.y=y;s.add(g);
+ box(g,2.45,.10,.17,0,.69,0,metal);box(g,2.45,.10,.17,0,-.69,0,metal);box(g,.10,1.43,.17,-1.2,0,0,metal);box(g,.10,1.43,.17,1.2,0,0,metal);
+ let vv=new T.InstancedMesh(new T.BoxGeometry(.013,1.34,.018),wire,51),hh=new T.InstancedMesh(new T.BoxGeometry(2.34,.013,.018),wire,29),m=new T.Matrix4();
+ for(let j=0;j<51;j++){m.makeTranslation(-1.17+j*2.34/50,0,.015);vv.setMatrixAt(j,m)}
+ for(let j=0;j<29;j++){m.makeTranslation(0,-.67+j*1.34/28,.017);hh.setMatrixAt(j,m)}
+ g.add(vv,hh);
+ if(dirty){const p=new T.Mesh(new T.PlaneGeometry(2.5,1.56),lint);p.position.z=.055;g.add(p)}
+ let ribbon=new T.Mesh(new T.PlaneGeometry(.25,.90,8,30),cloth);ribbon.position.set(.88,.25,-.34);g.add(ribbon);ribbon.rotation.x=-Math.PI/2;
+ const arr=ribbon.geometry.attributes.position.array.slice();
+ return {g,ribbon,arr,dirty};
+}
+const items=[filter(1.14,true),filter(-1.14,false)];
+gm.onFrame(t=>{
+ const p=Math.min(1,t/2.65);cam.position.set(2.1-.65*p,1.55-.8*p,8.8-.37*p);cam.lookAt(0,0,0);
+ for(const it of items){const v=it.ribbon.geometry.attributes.position,a=v.array;
+  for(let j=0;j<a.length;j+=3){const y=(it.arr[j+1]+.45)/.90;a[j]=it.arr[j];a[j+1]=it.arr[j+1];a[j+2]=it.arr[j+2]+(it.dirty?.032:.28)*y*Math.sin(11*t-6*y)}
+  v.needsUpdate=true;it.ribbon.geometry.computeVertexNormals();it.ribbon.rotation.x=-(it.dirty?1.35:.35+0.14*Math.sin(7*t));
+ }
+ R.render(s,cam);
+});
+</script></body></html>

@@ -1,0 +1,38 @@
+{
+  "source_bytes": 307765,
+  "packed_bytes": 60568,
+  "source_gzip_bytes": 20954,
+  "packed_gzip_bytes": 38060,
+  "geometry_vertices": 2004,
+  "matched_attribute_count": 4,
+  "metrics": [
+    {
+      "name": "position",
+      "raw_bytes": 24048,
+      "encoded_bytes": 14650,
+      "exact": true
+    },
+    {
+      "name": "uv",
+      "raw_bytes": 16032,
+      "encoded_bytes": 10642,
+      "exact": true
+    },
+    {
+      "name": "normal",
+      "raw_bytes": 24048,
+      "encoded_bytes": 17784,
+      "exact": true
+    },
+    {
+      "name": "index",
+      "raw_bytes": 8016,
+      "encoded_bytes": 2057,
+      "exact": true
+    }
+  ],
+  "encode_decode_ms": 33.17085800000001,
+  "source_sha256": "f6fdcd150e3c2f1f876a5a58d0d5bb435612c366461fc81fcc8d844c3f6baf0a",
+  "packed_sha256": "a98911e38fcffa25ba42d8fbd913c74dc1e9e65d82470b1509471b926129b991",
+  "scope": "exact Float32 and index bytes; no renderer speed measured yet"
+}

@@ -1,0 +1,179 @@
+{
+  "topic_id": "eject_external_storage_before_unplugging_windows",
+  "category": "daily_errors",
+  "viewer_problem": "Disconnecting removable storage while the computer is using it can cause lost data.",
+  "viewer_action": "On Windows, finish transfers, close files using the drive, choose Safely Remove Hardware/Eject Media, wait for the safe-to-remove notification, then disconnect. If Windows reports a device still in use, close programs/files and retry.",
+  "benefit": "Reduces risk of lost data; no guarantee, keep backups.",
+  "caveat": "Windows-only generic illustration not an exact screenshot; UI varies. Do not force-disconnect during writes or show actual private data. No human, hand, faces, living things, sharp objects or music.",
+  "sources": [
+    {
+      "url": "https://support.microsoft.com/en-us/windows/hardware/safely-remove-hardware-in-windows",
+      "supports": "Microsoft recommends safely removing external hardware to avoid data loss; use Safely Remove Hardware and Eject Media."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 4,
+      "reason": "Common removable storage workflow"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Clear safe sequence"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Reduces avoidable data loss"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Official Windows instructions; UI conceptual"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Eject before you unplug.",
+      "visual_event": "USB drive begins moving away from laptop, busy light pulses, then stops before disconnecting; cut to safe notification after completed transfer.",
+      "surprise": "Transfer not done means wait before unplugging.",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Save files before disconnecting.",
+      "visual_event": "Physical external drive LED still pulsing; neutral file transfer display finishes, then safely removed badge appears.",
+      "surprise": "A progress window may still be active.",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "C",
+      "line": "Don’t pull that drive yet.",
+      "visual_event": "Two matched drives: active amber light and ready neutral light, first stays connected, second disconnects.",
+      "surprise": "Only disconnect after safe eject.",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Strong practical action and visible causal stop, verify native audio and actual visual movement.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 27,
+  "english_script": "Eject before you unplug. Removing a drive while Windows is using it can cause lost data. First, let your file transfer finish. Close any files open from that drive. Then use Safely Remove Hardware and Eject Media. Choose the correct drive. Wait until Windows tells you it is safe to remove. If it is still in use, close the relevant programs and try again. Then disconnect.",
+  "arabic_translation": "اعمل إخراج آمن قبل ما تفصل الذاكرة! فصل وحدة تخزين وويندوز لسه بيستخدمها ممكن يضيّع بيانات. أولًا خلّي نقل الملفات يخلص وسكّر أي ملفات مفتوحة منها. بعدين استخدم «إزالة الأجهزة بأمان وإخراج الوسائط»، واختار وحدة التخزين الصحيحة. استنى إشعار ويندوز إنه آمن تفصلها. وإذا كانت لسه قيد الاستخدام، سكّر البرامج المعنية وجرّب مرة ثانية. بعدين افصلها.",
+  "asset_plan": "Original macro rounded USB, external SSD, laptop side with plug and no hand, generic blank UI with editable progress and labels, physical layer movement and CC0 contact click, no private file identity or real system warning. Kokoro am_michael only.",
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "Distinct local topic; verify external publication registry before release.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.7,
+      "composition_id": "eject_1",
+      "source_id": "usb-stop",
+      "visual_state": "drive connected next to laptop",
+      "observable_event": "drive starts retracting then stops before port separates",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 1.7,
+      "end_s": 4.5,
+      "composition_id": "eject_2",
+      "source_id": "activity",
+      "visual_state": "close external drive busy light and laptop",
+      "observable_event": "activity pulses as transfer incomplete; no guarantee from LED alone",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7.2,
+      "composition_id": "eject_3",
+      "source_id": "transfer",
+      "visual_state": "generic blank screen with progress overlay",
+      "observable_event": "copy reaches complete",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.5,
+      "composition_id": "eject_4",
+      "source_id": "files",
+      "visual_state": "generic window closing two neutral file cards",
+      "observable_event": "close open files first",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 9.5,
+      "end_s": 12.1,
+      "composition_id": "eject_5",
+      "source_id": "eject",
+      "visual_state": "simulated generic task-area UI label",
+      "observable_event": "safely remove icon and menu appear",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 12.1,
+      "end_s": 14.8,
+      "composition_id": "eject_6",
+      "source_id": "which",
+      "visual_state": "two physically distinct drives beside laptop",
+      "observable_event": "select correct drive using editable neutral label",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 14.8,
+      "end_s": 17.4,
+      "composition_id": "eject_7",
+      "source_id": "safe",
+      "visual_state": "generic confirmation appears and drive idle",
+      "observable_event": "wait for actual notification not mere light",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 17.4,
+      "end_s": 20.2,
+      "composition_id": "eject_8",
+      "source_id": "busy",
+      "visual_state": "generic device-in-use status and open program indicator",
+      "observable_event": "disconnect remains blocked",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 20.2,
+      "end_s": 22.9,
+      "composition_id": "eject_9",
+      "source_id": "retry",
+      "visual_state": "neutral app closes and eject retried",
+      "observable_event": "ready confirmation after retry",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 22.9,
+      "end_s": 25.3,
+      "composition_id": "eject_10",
+      "source_id": "disconnect",
+      "visual_state": "drive moves away from port after ready status",
+      "observable_event": "safe step demonstrated without hand",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    },
+    {
+      "start_s": 25.3,
+      "end_s": 27,
+      "composition_id": "eject_11",
+      "source_id": "recap",
+      "visual_state": "two separate drive/laptop objects, no active transfer",
+      "observable_event": "sequence completed and backup reminder visually only if consistent",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual motion, generic and visibly illustrative UI, correct sequence; no data or human."
+    }
+  ]
+}

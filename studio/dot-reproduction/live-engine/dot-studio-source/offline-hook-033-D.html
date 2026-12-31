@@ -1,0 +1,22 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="2.8" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:1080px;height:1920px;background:#261e19;color:white;font-family:Arial}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.64)}
+#title{position:absolute;top:95px;width:100%;text-align:center;font:800 76px Arial;text-shadow:0 3px 8px #000}
+.phone{position:absolute;top:320px;width:468px;height:944px;background:linear-gradient(120deg,#373b3e,#101112 30%,#303437 100%);border:4px solid #1d2020;border-radius:61px;padding:17px;box-shadow:0 25px 38px #000a;transform-origin:50% 55%}
+#p0{left:56px}#p1{left:556px}
+.screen{height:100%;width:100%;background:#f4f0e9;border-radius:45px;position:relative;color:#243a40;overflow:hidden}
+.status{position:absolute;left:25px;right:25px;top:28px;font:800 30px Arial}
+.map{position:absolute;top:135px;width:100%;height:596px;object-fit:cover;object-position:50% 25%}
+.lost{position:absolute;top:135px;width:100%;height:596px;display:flex;align-items:center;justify-content:center;background:#e1dfd7;color:#344348;text-align:center;font:800 42px Arial}
+.label{position:absolute;bottom:24px;left:25px;right:25px;border-radius:18px;text-align:center;font:800 36px Arial;padding:24px 8px;color:white;background:#4c5960}
+#p1 .label{background:#176854}
+#compare{position:absolute;top:209px;width:100%;display:flex;justify-content:space-around;text-align:center;align-items:center;font:800 44px Arial;text-shadow:0 2px 6px black}
+#tag{position:absolute;right:55px;top:33px;font:600 24px Arial;letter-spacing:2px}
+</style></head><body>
+<img id="bg" src="projects/offline_maps_before_trip/work/road.png">
+<div id="title">NO SIGNAL?</div><div id="compare"><span>ONLINE ONLY</span><span>SAVED MAP</span></div><div id="tag">ILLUSTRATION</div>
+<div class="phone" id="p0"><div class="screen"><div class="status">4G</div><img class="map" src="projects/offline_maps_before_trip/work/aerial.png"><div class="lost">MAP NOT<br>AVAILABLE</div><div class="label">ONLINE MAP</div></div></div>
+<div class="phone" id="p1"><div class="screen"><div class="status">4G</div><img class="map" src="projects/offline_maps_before_trip/work/aerial.png"><div class="label">MAP SAVED</div></div></div>
+<script>const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+gm.onFrame(t=>{const u=e((t-.06)/.51),v=e((t-.68)/.7),w=e((t-1.72)/.85);document.querySelectorAll('.status').forEach(x=>x.textContent=u>.45?'NO SIGNAL':'4G');document.querySelector('.lost').style.opacity=u;document.querySelector('#p0 .label').textContent=u>.8?'NOT LOADED':'ONLINE MAP';document.querySelector('#p0').style.transform='translateX('+(-24*v-70*w)+'px) rotateY('+(7*v)+'deg) scale('+(1-.13*v-.08*w)+')';document.querySelector('#p1').style.transform='translateX('+(-27*v-70*w)+'px) translateY('+(-10*v-45*w)+'px) scale('+(1+.10*v+.07*w)+')';document.querySelector('#p0').style.opacity=1-.3*w;document.querySelector('#title').textContent=u>.75?'MAP STILL AVAILABLE':'NO SIGNAL?';document.querySelector('#bg').style.transform='scale('+(1+.05*v+.06*w)+')';});
+</script></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="25.5333333333" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#15272b;font-family:Arial;color:#fff}
+.scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}.rig{position:absolute;inset:0;transform-origin:50% 42%;}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#badge{position:absolute;left:50px;top:45px;background:#0b746f;border-radius:10px;padding:14px 19px;font:800 32px Arial}
+#stage{position:absolute;right:55px;top:55px;font:800 37px Arial;color:#fff;text-shadow:0 3px 8px #000,0 0 3px #000}
+#title{position:absolute;left:60px;right:60px;top:1110px;text-align:center;font:800 80px Arial;line-height:1.06;text-shadow:0 4px 8px #111,0 0 5px #111,-2px -2px #111,2px 2px #111}
+#subtitle{position:absolute;left:60px;right:60px;top:1250px;text-align:center;font:700 44px Arial;text-shadow:0 3px 6px #111}
+#stationboard{position:absolute;left:160px;top:330px;width:812px;height:250px;display:grid;place-content:center;text-align:center;perspective:680px}
+#stationlabel{font:700 43px Arial;color:#b7dedb;letter-spacing:2px}
+#stationvalue{font:800 105px monospace;color:#ffeeae;transform-origin:center;line-height:1.15}
+#stationTrain{position:absolute;left:95px;top:835px;width:985px;height:340px;background:url('projects/english_how_long_does_it_take/work/station.png') no-repeat;background-size:1080px 1920px;background-position:-95px -835px;opacity:0}
+#analogRig{transform-origin:49% 42%;}.needle{position:absolute;top:658px;left:501px;width:20px;height:256px;transform-origin:10px 10px;border-radius:11px;background:linear-gradient(90deg,#ad661f,#d99b51,#925d29);box-shadow:1px 4px 9px #0006}.cap{position:absolute;left:469px;top:624px;width:85px;height:85px;border-radius:50%;background:linear-gradient(125deg,#eee2c6,#ae9273);box-shadow:0 5px 7px #0004}
+#analogTitle{position:absolute;left:90px;right:90px;top:1045px;text-align:center;font:800 65px Arial;text-shadow:0 3px 8px #000}
+#timerRig{transform-origin:50% 37%}#timerPhoto{position:absolute;top:120px;left:0;width:1080px;height:auto;object-fit:contain}
+.num{position:absolute;top:520px;height:174px;width:342px;display:flex;align-items:center;justify-content:center;font:800 94px monospace;letter-spacing:-4px;color:#243228;text-shadow:0 1px 0 #ffffff30}
+#n0{left:120px}#n1{left:617px}
+#l0,#l1{position:absolute;top:800px;width:390px;text-align:center;font:800 40px Arial;text-shadow:0 2px 6px #111}#l0{left:95px}#l1{left:596px}
+#downloadScreen{position:absolute;left:95px;top:330px;width:755px;height:390px;color:#1e333c;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#dllabel{font:700 38px Arial;letter-spacing:2px}#dltime{font:800 95px monospace}#dltrack{height:35px;background:#aebfc8;width:590px;margin:0 auto;border-radius:19px;overflow:hidden}#dlprogress{height:100%;background:#007e82;border-radius:19px}#dlsmall{font:600 31px Arial}
+#tilesRig{transform-origin:50% 40%;}#tileText{position:absolute;inset:0;pointer-events:none}.tileword{position:absolute;color:#263734;display:grid;place-content:center;transform:rotate(-5deg);font:800 51px Arial;text-shadow:0 1px 0 #fff5;white-space:nowrap}.tileword.active{color:#0b746f;font-weight:900;text-shadow:0 2px 0 #def1e3}
+#slabDesk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#364d4f,#132729 78%)}
+#blocks{position:absolute;top:365px;left:90px;right:90px;height:670px;perspective:1100px}
+.block{position:absolute;width:405px;height:215px;background:linear-gradient(145deg,#f4d9ac,#cbb491);border:5px solid #e6d2af;border-radius:39px;box-shadow:0 14px 0 #9b8060,0 23px 30px #0008,inset 0 3px 5px #fff8;color:#233639;display:grid;place-content:center;font:800 62px Arial;transform-origin:center;will-change:transform}
+.block:nth-child(1){left:0;top:0}.block:nth-child(2){right:0;top:0}.block:nth-child(3){left:0;top:290px}.block:nth-child(4){right:0;top:290px}
+.block.em{background:linear-gradient(145deg,#b2d7cc,#6aab99);border-color:#92c2b3;box-shadow:0 14px 0 #39796a,0 23px 30px #0008}
+#end{position:absolute;left:170px;right:170px;top:1220px;padding:24px 12px;border-radius:16px;background:#0a746f;color:white;font:800 42px Arial;text-align:center;visibility:hidden;text-shadow:0 1px 2px #000}
+#timers{background:#333333 url('projects/english_how_long_does_it_take/work/two-timers.png') center center/cover no-repeat}#timerPhoto{mask-image:linear-gradient(transparent 0%,black 9%,black 87%,transparent 99%);}
+#trainWindow{position:absolute;inset:0;clip-path:polygon(0% 8.5%,48% 18.8%,49% 35.7%,47% 38.0%,0 40%);overflow:hidden}
+#trainOutside{position:absolute;inset:0;background:url('projects/english_how_long_does_it_take/work/train-interior.png') left top/1080px 1920px no-repeat;transform-origin:0 0;}
+#tabletPanel{position:absolute;left:199px;top:236px;width:680px;height:850px;display:grid;place-content:center;text-align:center;gap:40px;color:#193638;font:800 68px Arial}
+#tabletNumber{font:800 130px monospace;color:#0b746f;line-height:1.05;}#tabletLine{font:700 38px Arial;color:#385352}
+#tabletPanel strong{font:800 72px Arial}
+</style></head><body>
+<div class="scene" id="station"><div class="rig" id="stationRig"><img class="photo" src="projects/english_how_long_does_it_take/work/station.png"><div id="stationboard"><div id="stationlabel">EXAMPLE TRIP DURATION</div><div id="stationvalue"></div></div><div id="stationTrain"></div></div></div>
+<div class="scene" id="analog"><div class="rig" id="analogRig"><img class="photo" src="projects/english_how_long_does_it_take/work/analog-timer.png"><div class="needle"></div><div class="cap"></div></div><div id="analogTitle"></div></div>
+<div class="scene" id="timers"><div class="rig" id="timerRig"><img id="timerPhoto" src="projects/english_how_long_does_it_take/work/two-timers.png"><div class="num" id="n0"></div><div class="num" id="n1"></div><div id="l0"></div><div id="l1"></div></div></div>
+<div class="scene" id="download"><div class="rig" id="downloadRig"><img class="photo" src="projects/english_how_long_does_it_take/work/download-laptop.png"><div id="downloadScreen"><div id="dllabel">EXAMPLE DOWNLOAD</div><div id="dltime"></div><div id="dltrack"><div id="dlprogress"></div></div><div id="dlsmall"></div></div></div></div>
+<div class="scene" id="tiles"><div class="rig" id="tilesRig"><img class="photo" src="projects/english_how_long_does_it_take/work/word-tiles.png"><div id="tileText"></div></div></div>
+<div class="scene" id="slabs"><div id="slabDesk"></div><div id="blocks"><div class="block"></div><div class="block"></div><div class="block"></div><div class="block"></div></div></div>
+<div class="scene" id="trainInside"><div class="rig" id="trainRig"><img class="photo" src="projects/english_how_long_does_it_take/work/train-interior.png"><div id="trainWindow"><div id="trainOutside"></div></div></div></div>
+<div class="scene" id="tablet"><div class="rig" id="tabletRig"><img class="photo" src="projects/english_how_long_does_it_take/work/tablet.png"><div id="tabletPanel"><div id="tabletLine">EXAMPLE DOWNLOAD</div><strong>IT TAKES</strong><div id="tabletNumber">15</div><strong>MINUTES</strong></div></div></div>
+<div id="badge">LEARN ENGLISH DAILY</div><div id="stage"></div><div id="title"></div><div id="subtitle"></div><div id="end">SUBSCRIBE • FOLLOW</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],cl=x=>Math.max(0,Math.min(1,x)),e=x=>{x=cl(x);return x*x*(3-2*x)},p=(t,a,b)=>cl((t-a)/(b-a));
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+const centers=[[215,314],[606,293],[253,500],[669,475],[371,811],[806,783],[420,1015],[875,980]];
+centers.forEach(([x,y])=>{let q=document.createElement('div');q.className='tileword';q.style.left=(x-145)+'px';q.style.top=(y-46)+'px';q.style.width='290px';q.style.height='92px';$('#tileText').appendChild(q)});
+const vis=(id)=>{$(id).style.visibility='visible'},title=(s,main,sub='')=>{$('#stage').textContent=s;$('#title').textContent=main;$('#subtitle').textContent=sub};
+function station(q,phase){vis('#station');let v=$('#stationvalue');v.textContent=phase===0&&q<.18?'— MIN':'25 MIN';let a=phase===0?(q<.18?70*e(q/.18):-65*(1-e((q-.18)/.34))):0;v.style.transform='rotateX('+a+'deg)';v.style.opacity=phase===0?.55+.45*e(q/.6):1;$('#stationRig').style.transform=phase===0?'scale('+(1+.065*q)+')':'scale('+(1.12+.17*q)+') translateY('+(-60*q)+'px)';}
+function inside(q){vis('#trainInside');$('#trainRig').style.transform='scale('+(1.02+.13*q)+') translateX('+(-30*q)+'px)';$('#trainOutside').style.transform='scale(1.12) translateX('+(-68*q)+'px)';}
+function tablet(q){vis('#tablet');$('#tabletRig').style.transform='scale('+(1+.045*q)+')';$('#tabletNumber').style.transform='scale('+(0.65+.35*e(q/.5))+')';$('#tabletNumber').style.opacity=.35+.65*e(q/.48);}
+function analog(q,a,b){vis('#analog');$('#analogRig').style.transform='scale('+(1.15+.15*q)+') translateY('+(-55*q)+'px)';$('.needle').style.transform='rotate('+(a+(b-a)*e(q))+'deg)';$('#analogTitle').textContent='';}
+function timers(q,a,b,mode){vis('#timers');$('#timerRig').style.transform='scale('+(1+.12*q)+') translateX('+((mode===1?35:-25)*q)+'px)';$('#n0').textContent=a;$('#n1').textContent=b;$('#l0').textContent=mode===1?'EXAMPLE A':'TEN MINUTES';$('#l1').textContent=mode===1?'EXAMPLE B':'FIFTEEN MINUTES';}
+function download(q,phase){vis('#download');$('#downloadRig').style.transform='scale('+(1.02+.10*q)+')';$('#dltime').textContent=phase?'15 MIN':(q>.8?'READY':'15 MIN');$('#dlprogress').style.width=(phase?35+65*e(q):18+68*e(q))+'%';$('#dlsmall').textContent='EXAMPLE ESTIMATE';}
+function tileWords(q,mode){vis('#tiles');const words=mode===0?['HOW LONG','DOES','IT','TAKE?','','','','']:['HOW LONG','DOES','IT','TAKE?','IT','TAKES','10','MINUTES'];all('.tileword').forEach((w,i)=>{w.textContent=words[i];w.style.opacity=words[i]?e((q-i*.065)/.22):0;w.classList.toggle('active',mode===0?i===1||i===3:i===5);});$('#tilesRig').style.transform='scale('+(1+.12*q)+') translateY('+(-25*q)+'px)';}
+function slabs(q,words,em){vis('#slabs');all('.block').forEach((b,i)=>{let a=e((q-i*.08)/.52);b.textContent=words[i];b.classList.toggle('em',em.includes(i));b.style.opacity=words[i]?(.4+.6*a):0;b.style.transform='translate3d('+((i%2?1:-1)*180*(1-a))+'px,'+(-170*(1-a)-((em.includes(i)?64:18)*e(q)))+'px,0) rotateX('+(42*(1-a)+5*e(q))+'deg) rotateZ('+((i%2?1:-1)*9*(1-a))+'deg) scale('+(1+(em.includes(i)?.07:.025)*e(q))+')';});}
+gm.onFrame(t=>{
+all('.scene').forEach(s=>s.style.visibility='hidden');$('#end').style.visibility='hidden';let q;
+if(t<1.55){q=p(t,0,1.55);station(q,0);title('LISTEN','HOW LONG DOES IT TAKE?');}
+else if(t<3.13){q=p(t,1.55,3.13);inside(q);title('SEE','EXAMPLE TRIP');}
+else if(t<4.78){q=p(t,3.13,4.78);station(q,0.7);title('SEE','IT TAKES 25 MINUTES');}
+else if(t<7.2){q=p(t,4.78,7.2);analog(q,180,320);title('SEE','HOW LONG DOES IT TAKE?');}
+else if(t<8.7){q=p(t,7.2,8.7);tileWords(q,0);title('BUILD','AFTER DOES: TAKE');}
+else if(t<9.58){q=p(t,8.7,9.58);slabs(q,['DOES','TAKE','',''],[1]);title('BUILD','TAKE — NOT TAKES');}
+else if(t<12.57){q=p(t,9.58,12.57);slabs(q,['IT','TAKES','25','MINUTES'],[1]);title('BUILD','IT TAKES + DURATION');}
+else if(t<13.65){q=p(t,12.57,13.65);timers(q,'10:00','15:00',1);title('YOUR TURN','ASK ABOUT TIMER A');}
+else if(t<15.0){q=p(t,13.65,15.0);analog(q,20,60);title('YOUR TURN','HOW LONG DOES IT TAKE?');}
+else if(t<16.42){q=p(t,15.0,16.42);timers(q,'10:00','15:00',0);title('YOUR TURN','IT TAKES 10 MINUTES');}
+else if(t<18.0){q=p(t,16.42,18.0);download(q,0);title('USE ELSEWHERE','EXAMPLE DOWNLOAD');}
+else if(t<19.64){q=p(t,18.0,19.64);download(q,1);title('USE ELSEWHERE','HOW LONG DOES IT TAKE?');}
+else if(t<21.49){q=p(t,19.64,21.49);tablet(q);title('USE ELSEWHERE','IT TAKES 15 MINUTES');}
+else if(t<23.2){q=p(t,21.49,23.2);timers(q,Math.round(10+5*e(q))+':00','25:00',1);title('REMEMBER','CHANGE THE NUMBER');}
+else{q=p(t,23.2,25.5333333333);tileWords(q,1);title('REMEMBER','QUESTION + ANSWER');$('#end').style.visibility='visible';$('#end').style.transform='scale('+(0.96+.04*e(q/.4))+')';}
+});
+</script></body></html>

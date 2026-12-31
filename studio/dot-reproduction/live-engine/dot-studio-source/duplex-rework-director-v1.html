@@ -1,0 +1,85 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="25.0"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#203d3e}#board{position:absolute;inset:0;background-image:url('projects/double_sided_printing/work/rework-empty-desk.png');background-size:1080px 1920px}
+#scene{position:absolute;inset:0;perspective:1300px}
+.sheet{position:absolute;width:435px;height:560px;transform-style:preserve-3d;transform-origin:center;filter:none}
+.face{position:absolute;inset:0;background-image:url('projects/double_sided_printing/work/rework-four-sheets.png');background-size:1080px 1620px;backface-visibility:hidden;overflow:hidden;border-radius:1px;box-shadow:2px 12px 9px #112a2b80}
+.back{transform:rotateY(180deg)}.white{background:#eee;transform:rotateY(180deg)}
+.num{position:absolute;bottom:13px;right:20px;color:#184240;background:#f5f4ec;font:bold 70px Arial;padding:0 8px;border-radius:6px}
+#header{position:absolute;top:58px;left:0;width:100%;text-align:center;font:700 53px Arial;color:#fff;letter-spacing:.8px;text-shadow:0 3px 7px #183332}
+#stat{position:absolute;top:1280px;left:0;width:100%;text-align:center;font:800 72px Arial;color:#fff;text-shadow:0 5px 15px #132e2a}
+#small{position:absolute;top:122px;left:0;width:100%;text-align:center;font:700 39px Arial;color:#ceebe9;text-shadow:0 2px 5px #122}
+#printPhoto{position:absolute;inset:0;visibility:hidden;overflow:hidden;transform-origin:50% 47%}
+#printerEmpty,#printerSheet{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#laptopScene,#otherPhoto{position:absolute;inset:0;visibility:hidden;overflow:hidden;transform-origin:50% 42%}
+#laptopScene img,#otherPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ui{position:absolute;left:70px;top:483px;width:939px;height:580px;background:#e8edf0;color:#24353b;border-radius:2px;overflow:hidden;font:600 44px Arial}
+#uiHead{padding:23px 35px;background:#d1dae0;border-bottom:3px solid #aebdc7;font:bold 51px Arial}
+#uiBody{padding:30px 36px}#row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:3px solid #c8d3db;border-radius:9px;padding:26px;font-size:43px}
+#toggle{display:inline-block;width:144px;height:64px;background:#9ba9b0;border-radius:36px;position:relative;vertical-align:middle}
+#knob{position:absolute;width:50px;height:50px;border-radius:50%;top:7px;left:8px;background:#fff;box-shadow:0 3px 5px #1235}
+#previewUI{position:absolute;inset:0;visibility:hidden;background:#e8edf0;padding:28px 30px;font:600 41px Arial}
+#previews{display:flex;gap:26px;justify-content:center;margin-top:38px}
+.pageIcon{width:178px;height:254px;border:4px solid #98a9ad;background:#fff;box-shadow:3px 4px 7px #1122;text-align:center;padding-top:12px;font:bold 54px Arial}
+#previewLabel{margin-top:30px;text-align:center;font:700 42px Arial;color:#225b58}
+#tag{position:absolute;bottom:100px;right:60px;color:#c7dddd;font:600 25px Arial}
+</style></head><body><div id="board"></div><div id="scene"></div><div id="header">HALF THE PAPER</div><div id="small">Same 4 pages • one side</div><div id="stat">4 sheets</div><div id="printPhoto"><img id="printerEmpty" src="projects/double_sided_printing/work/rework-printer-empty.png"><img id="printerSheet" src="projects/double_sided_printing/work/rework-printer-sheet.png"></div><div id="laptopScene"><img src="projects/double_sided_printing/work/rework-laptop.png"><div id="ui"><div id="uiHead">Print settings</div><div id="uiBody"><div id="row">Print on both sides <div id="toggle"><div id="knob"></div></div></div><p id="settingHint" style="font-size:35px;color:#465d66">Example — available on supported printers</p></div><div id="previewUI"><div style="font:bold 50px Arial">Print preview</div><div id="previews"><div class="pageIcon">1</div><div class="pageIcon">2</div><div class="pageIcon">3</div><div class="pageIcon">4</div></div><p id="previewLabel">4 pages • 2 sheets</p></div></div></div><div id="otherPhoto"><img id="draftPhoto" src="projects/double_sided_printing/work/paper-desk.png"><img id="formPhoto" src="projects/double_sided_printing/work/paper-types.png"><img id="stackPhoto" src="projects/double_sided_printing/work/output-stack.png"></div><div id="tag">ILLUSTRATION</div><script>
+const MODE='A',scene=document.querySelector('#scene'),e=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const coords=[[91,70],[557,70],[93,654],[558,654]];
+function face(n,cl=''){let a=document.createElement('div');a.className='face '+cl;a.style.backgroundPosition='-'+coords[n][0]+'px -'+coords[n][1]+'px';a.innerHTML='<span class="num">'+(n+1)+'</span>';return a}
+let sheets=[];for(let n=0;n<4;n++){let t=document.createElement('div');t.className='sheet';t.append(face(n));if(n===0||n===2)t.append(face(n+1,'back'));else{let a=document.createElement('div');a.className='face white';t.append(a)}scene.append(t);sheets.push(t)}
+const header=document.querySelector('#header'),stat=document.querySelector('#stat'),small=document.querySelector('#small');
+gm.wait(Promise.all(['projects/double_sided_printing/work/rework-empty-desk.png','projects/double_sided_printing/work/rework-four-sheets.png','projects/double_sided_printing/work/rework-printer-empty.png','projects/double_sided_printing/work/rework-printer-sheet.png','projects/double_sided_printing/work/rework-laptop.png','projects/double_sided_printing/work/paper-desk.png','projects/double_sided_printing/work/paper-types.png','projects/double_sided_printing/work/output-stack.png'].map(src=>{let x=new Image();x.src=src;return x.decode()})));
+function set(t,x,y,ry=0,sc=1,z=0){t.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+ry+'deg) scale('+sc+')'}
+const laptop=document.querySelector('#laptopScene'),printer=document.querySelector('#printPhoto'),extra=document.querySelector('#otherPhoto'),base=document.querySelector('#board'),preview=document.querySelector('#previewUI');const photoEls=[document.querySelector('#draftPhoto'),document.querySelector('#formPhoto'),document.querySelector('#stackPhoto')];function visible(x,on){x.style.visibility=on?'visible':'hidden'};
+gm.onFrame(t=>{
+let q=e((t-.08)/.70),flip=e((t-.78)/.65),fade=e((t-.55)/.22);
+if(MODE==='A'||MODE==='C'){
+ let c=MODE==='C'?e((t-.04)/.57):q;
+ set(sheets[0],90,170+242*c,180*flip,.94,4);
+ set(sheets[1],555-465*c,170+242*c,0,.94,2);
+ set(sheets[2],90+465*c,720-308*c,180*flip,.94,5);
+ set(sheets[3],555,720-308*c,0,.94,1);
+ sheets[1].style.opacity=1-fade;sheets[3].style.opacity=1-fade;
+ if(t>.75){sheets[1].style.visibility='hidden';sheets[3].style.visibility='hidden';header.textContent='HALF THE PAPER';stat.textContent='2 sheets';small.textContent='Same 4 pages • both sides'}
+}else{
+ let b=e((t-.03)/.47),q2=e((t-.75)/.60);
+ set(sheets[0],90,190+222*q2,180*b*(1-q2),1,4);
+ set(sheets[1],555-465*q2,190+222*q2,180*b*(1-q2),1,2);
+ set(sheets[2],90+465*q2,771-359*q2,180*b*(1-q2),1,5);
+ set(sheets[3],555,771-359*q2,180*b*(1-q2),1,1);
+ if(t>.45){header.textContent='USE BOTH SIDES';small.textContent='Same document';stat.textContent='4 pages'}
+ if(t>1.22){sheets[1].style.visibility='hidden';sheets[3].style.visibility='hidden';header.textContent='PRINTING BOTH SIDES';stat.textContent='2 sheets'}
+}
+const pr=e((t-1.48)/.64),view=t>=1.48;document.querySelector('#printPhoto').style.visibility=view?'visible':'hidden';document.querySelector('#printerSheet').style.clipPath='inset(0 0 '+(100-100*pr)+'% 0)';document.querySelector('#printPhoto').style.transform='scale('+(1+.075*pr)+')';document.querySelector('#header').style.visibility=view?'hidden':'visible';document.querySelector('#small').style.visibility=view?'hidden':'visible';document.querySelector('#stat').style.visibility=view?'hidden':'visible';if(t>=2.65){
+ visible(printer,false);visible(laptop,false);visible(extra,false);visible(scene,false);visible(base,true);visible(header,false);visible(small,false);visible(stat,false);scene.style.transform='none';
+ if(t<4.0){
+   // Distinct realistic document detail, same four-page content visible as preview.
+   visible(laptop,true);visible(preview,true);laptop.style.transform='scale('+ (1.04+.08*e((t-2.65)/1.35))+')';document.querySelector('#previewLabel').textContent='ONE SIDED • 4 SHEETS';document.querySelector('#previewLabel').style.color='#714323';
+   document.querySelectorAll('.pageIcon').forEach((p,i)=>{p.style.transform='translateY('+(-12*Math.sin(Math.PI*e((t-2.65-i*.12)/.7)))+'px)';p.style.opacity=1});
+ }else if(t<7.18){
+   // Two sheets, alternating fronts/backs, more purposeful angled close-up.
+   visible(scene,true);visible(header,true);visible(small,true);visible(stat,true);header.textContent='PRINT BOTH SIDES';small.textContent='Same 4 pages • no pages lost';stat.textContent='2 sheets';scene.style.transform='scale(1.04) translateY(-90px)';
+   let a=e((t-4.10)/.62),b=e((t-5.45)/.65),c=e((t-6.23)/.65);
+   visible(sheets[0],true);visible(sheets[2],true);visible(sheets[1],false);visible(sheets[3],false);
+   sheets[0].style.opacity=1;sheets[2].style.opacity=1;set(sheets[0],90,390,180*a*(1-c),.94,3);set(sheets[2],555,390,180*b,.94,4);
+ }else if(t<9.7){
+   visible(laptop,true);visible(preview,false);laptop.style.transform='scale('+(1+.11*e((t-7.18)/2.2))+')';document.querySelector('#toggle').style.background='#9ba9b0';document.querySelector('#knob').style.transform='translateX(0px)';document.querySelector('#uiHead').textContent='Print settings';document.querySelector('#settingHint').textContent='Look for two-sided printing';
+ }else if(t<12.43){
+   visible(laptop,true);visible(preview,false);let x=e((t-9.7)/.40);laptop.style.transform='scale('+(1.10+.05*x)+') translateY(-10px)';document.querySelector('#toggle').style.background=x>.5?'#238763':'#9ba9b0';document.querySelector('#knob').style.transform='translateX('+(78*x)+'px)';document.querySelector('#settingHint').textContent='ON • if your printer supports it';
+ }else if(t<13.70){
+   visible(laptop,true);visible(preview,true);laptop.style.transform='scale(1.06)';document.querySelector('#previewLabel').textContent='4 PAGES • 2 SHEETS';document.querySelector('#previewLabel').style.color='#225b58';document.querySelectorAll('.pageIcon').forEach((p,i)=>{p.style.transform='translateY(0px)';p.style.opacity=1});
+ }else if(t<15.0){
+   visible(scene,true);visible(sheets[0],true);visible(sheets[1],false);visible(sheets[2],false);visible(sheets[3],false);visible(header,true);visible(small,true);header.textContent='CHECK THE PAGE DIRECTION';small.textContent='Flip on the correct edge';let a=e((t-13.7)/.9);set(sheets[0],322,380,180*a,1.28,3);sheets[0].style.opacity=1;
+ }else if(t<17.55){
+   visible(extra,true);photoEls.forEach((p,i)=>visible(p,i===0));extra.style.transform='scale('+(1.08+.07*e((t-15.0)/2.55))+')';visible(header,true);header.textContent='NOTES AND DRAFTS';header.style.fontSize='48px';
+ }else if(t<20.3){
+   visible(extra,true);photoEls.forEach((p,i)=>visible(p,i===1));extra.style.transform='scale('+(1.02+.10*e((t-17.55)/2.75))+')';visible(header,true);header.textContent='SOME FORMS NEED ONE SIDE';header.style.fontSize='42px';
+ }else if(t<22.8){
+   visible(printer,true);printer.style.transform='scale('+(1.0+.07*e((t-20.3)/2.5))+')';document.querySelector('#printerSheet').style.clipPath='inset(0 0 '+(100-100*e((t-20.3)/1.0))+'% 0)';visible(header,true);header.textContent='FOR EVERYDAY PRINTING';header.style.fontSize='48px';
+ }else{
+   visible(extra,true);photoEls.forEach((p,i)=>visible(p,i===2));extra.style.transform='scale('+(1.0+.07*e((t-22.8)/2.2))+')';visible(header,true);header.textContent='LESS PAPER • SAME PAGES';header.style.fontSize='47px';
+ }
+}
+if(MODE==='C'&&t>=1.52){document.querySelector('#scene').style.transform='scale('+(1+.15*e((t-1.52)/.8))+')';}
+});
+</script></body></html>

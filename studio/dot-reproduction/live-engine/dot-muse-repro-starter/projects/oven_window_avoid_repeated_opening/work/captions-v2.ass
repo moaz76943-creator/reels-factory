@@ -1,0 +1,89 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Montserrat,94,&H00FFFFFF,&H00FFFFFF,&H00201C19,&HFF000000,-1,0,0,0,100,100,0,0,1,3,0,5,80,80,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.36,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Stop{\c&HFFFFFF&} wasting
+Dialogue: 0,0:00:00.36,0:00:00.72,Caption,,0,0,0,,{\an5\pos(540,1450)}Stop {\c&H00C8FF&}wasting{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.72,0:00:01.16,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}oven{\c&HFFFFFF&} heat.
+Dialogue: 0,0:00:01.16,0:00:01.48,Caption,,0,0,0,,{\an5\pos(540,1450)}oven {\c&H00C8FF&}heat.{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.60,0:00:01.84,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Every{\c&HFFFFFF&} time you\Nopen the door to
+Dialogue: 0,0:00:01.84,0:00:02.08,Caption,,0,0,0,,{\an5\pos(540,1450)}Every {\c&H00C8FF&}time{\c&HFFFFFF&} you\Nopen the door to
+Dialogue: 0,0:00:02.08,0:00:02.28,Caption,,0,0,0,,{\an5\pos(540,1450)}Every time {\c&H00C8FF&}you{\c&HFFFFFF&}\Nopen the door to
+Dialogue: 0,0:00:02.28,0:00:02.48,Caption,,0,0,0,,{\an5\pos(540,1450)}Every time you\N{\c&H00C8FF&}open{\c&HFFFFFF&} the door to
+Dialogue: 0,0:00:02.48,0:00:02.70,Caption,,0,0,0,,{\an5\pos(540,1450)}Every time you\Nopen {\c&H00C8FF&}the{\c&HFFFFFF&} door to
+Dialogue: 0,0:00:02.70,0:00:02.78,Caption,,0,0,0,,{\an5\pos(540,1450)}Every time you\Nopen the {\c&H00C8FF&}door{\c&HFFFFFF&} to
+Dialogue: 0,0:00:02.78,0:00:03.04,Caption,,0,0,0,,{\an5\pos(540,1450)}Every time you\Nopen the door {\c&H00C8FF&}to{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.04,0:00:03.28,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}check{\c&HFFFFFF&} progress,
+Dialogue: 0,0:00:03.28,0:00:03.82,Caption,,0,0,0,,{\an5\pos(540,1450)}check {\c&H00C8FF&}progress,{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.24,0:00:04.42,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}some{\c&HFFFFFF&} hot\Nair escapes.
+Dialogue: 0,0:00:04.42,0:00:04.72,Caption,,0,0,0,,{\an5\pos(540,1450)}some {\c&H00C8FF&}hot{\c&HFFFFFF&}\Nair escapes.
+Dialogue: 0,0:00:04.72,0:00:04.98,Caption,,0,0,0,,{\an5\pos(540,1450)}some hot\N{\c&H00C8FF&}air{\c&HFFFFFF&} escapes.
+Dialogue: 0,0:00:04.98,0:00:05.40,Caption,,0,0,0,,{\an5\pos(540,1450)}some hot\Nair {\c&H00C8FF&}escapes.{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.80,0:00:05.94,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}The{\c&HFFFFFF&} oven may\Nneed extra
+Dialogue: 0,0:00:05.94,0:00:06.18,Caption,,0,0,0,,{\an5\pos(540,1450)}The {\c&H00C8FF&}oven{\c&HFFFFFF&} may\Nneed extra
+Dialogue: 0,0:00:06.18,0:00:06.38,Caption,,0,0,0,,{\an5\pos(540,1450)}The oven {\c&H00C8FF&}may{\c&HFFFFFF&}\Nneed extra
+Dialogue: 0,0:00:06.38,0:00:06.70,Caption,,0,0,0,,{\an5\pos(540,1450)}The oven may\N{\c&H00C8FF&}need{\c&HFFFFFF&} extra
+Dialogue: 0,0:00:06.70,0:00:06.96,Caption,,0,0,0,,{\an5\pos(540,1450)}The oven may\Nneed {\c&H00C8FF&}extra{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.96,0:00:07.36,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}energy{\c&HFFFFFF&} to
+Dialogue: 0,0:00:07.36,0:00:07.70,Caption,,0,0,0,,{\an5\pos(540,1450)}energy {\c&H00C8FF&}to{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.70,0:00:07.94,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}recover{\c&HFFFFFF&} its
+Dialogue: 0,0:00:07.94,0:00:08.22,Caption,,0,0,0,,{\an5\pos(540,1450)}recover {\c&H00C8FF&}its{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.22,0:00:08.70,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}temperature.{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.02,0:00:09.18,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Instead{\c&HFFFFFF&} of
+Dialogue: 0,0:00:09.18,0:00:09.80,Caption,,0,0,0,,{\an5\pos(540,1450)}Instead {\c&H00C8FF&}of{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.80,0:00:09.94,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}constantly{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.94,0:00:10.26,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}opening{\c&HFFFFFF&} the
+Dialogue: 0,0:00:10.26,0:00:10.50,Caption,,0,0,0,,{\an5\pos(540,1450)}opening {\c&H00C8FF&}the{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.50,0:00:10.72,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}door,{\c&HFFFFFF&} use the\Nwindow and
+Dialogue: 0,0:00:10.82,0:00:11.22,Caption,,0,0,0,,{\an5\pos(540,1450)}door, {\c&H00C8FF&}use{\c&HFFFFFF&} the\Nwindow and
+Dialogue: 0,0:00:11.22,0:00:11.52,Caption,,0,0,0,,{\an5\pos(540,1450)}door, use {\c&H00C8FF&}the{\c&HFFFFFF&}\Nwindow and
+Dialogue: 0,0:00:11.52,0:00:11.70,Caption,,0,0,0,,{\an5\pos(540,1450)}door, use the\N{\c&H00C8FF&}window{\c&HFFFFFF&} and
+Dialogue: 0,0:00:11.70,0:00:11.98,Caption,,0,0,0,,{\an5\pos(540,1450)}door, use the\Nwindow {\c&H00C8FF&}and{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.98,0:00:12.24,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}oven{\c&HFFFFFF&} light\Nwhen available.
+Dialogue: 0,0:00:12.24,0:00:12.50,Caption,,0,0,0,,{\an5\pos(540,1450)}oven {\c&H00C8FF&}light{\c&HFFFFFF&}\Nwhen available.
+Dialogue: 0,0:00:12.50,0:00:12.62,Caption,,0,0,0,,{\an5\pos(540,1450)}oven light\N{\c&H00C8FF&}when{\c&HFFFFFF&} available.
+Dialogue: 0,0:00:12.68,0:00:13.14,Caption,,0,0,0,,{\an5\pos(540,1450)}oven light\Nwhen {\c&H00C8FF&}available.{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.44,0:00:13.60,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}If{\c&HFFFFFF&} the window\Nneeds cleaning,
+Dialogue: 0,0:00:13.60,0:00:13.76,Caption,,0,0,0,,{\an5\pos(540,1450)}If {\c&H00C8FF&}the{\c&HFFFFFF&} window\Nneeds cleaning,
+Dialogue: 0,0:00:13.76,0:00:13.92,Caption,,0,0,0,,{\an5\pos(540,1450)}If the {\c&H00C8FF&}window{\c&HFFFFFF&}\Nneeds cleaning,
+Dialogue: 0,0:00:13.92,0:00:14.38,Caption,,0,0,0,,{\an5\pos(540,1450)}If the window\N{\c&H00C8FF&}needs{\c&HFFFFFF&} cleaning,
+Dialogue: 0,0:00:14.38,0:00:14.78,Caption,,0,0,0,,{\an5\pos(540,1450)}If the window\Nneeds {\c&H00C8FF&}cleaning,{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.28,0:00:15.38,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}follow{\c&HFFFFFF&} the
+Dialogue: 0,0:00:15.38,0:00:15.72,Caption,,0,0,0,,{\an5\pos(540,1450)}follow {\c&H00C8FF&}the{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.72,0:00:15.96,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}manual{\c&HFFFFFF&} after\Nthe oven cools.
+Dialogue: 0,0:00:15.96,0:00:16.36,Caption,,0,0,0,,{\an5\pos(540,1450)}manual {\c&H00C8FF&}after{\c&HFFFFFF&}\Nthe oven cools.
+Dialogue: 0,0:00:16.36,0:00:16.52,Caption,,0,0,0,,{\an5\pos(540,1450)}manual after\N{\c&H00C8FF&}the{\c&HFFFFFF&} oven cools.
+Dialogue: 0,0:00:16.52,0:00:16.76,Caption,,0,0,0,,{\an5\pos(540,1450)}manual after\Nthe {\c&H00C8FF&}oven{\c&HFFFFFF&} cools.
+Dialogue: 0,0:00:16.76,0:00:17.50,Caption,,0,0,0,,{\an5\pos(540,1450)}manual after\Nthe oven {\c&H00C8FF&}cools.{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.56,0:00:17.80,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}Follow{\c&HFFFFFF&} the
+Dialogue: 0,0:00:17.80,0:00:18.10,Caption,,0,0,0,,{\an5\pos(540,1450)}Follow {\c&H00C8FF&}the{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.10,0:00:18.44,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}recipe,{\c&HFFFFFF&} and\Nopen when you
+Dialogue: 0,0:00:18.44,0:00:19.04,Caption,,0,0,0,,{\an5\pos(540,1450)}recipe, {\c&H00C8FF&}and{\c&HFFFFFF&}\Nopen when you
+Dialogue: 0,0:00:19.04,0:00:19.32,Caption,,0,0,0,,{\an5\pos(540,1450)}recipe, and\N{\c&H00C8FF&}open{\c&HFFFFFF&} when you
+Dialogue: 0,0:00:19.32,0:00:19.58,Caption,,0,0,0,,{\an5\pos(540,1450)}recipe, and\Nopen {\c&H00C8FF&}when{\c&HFFFFFF&} you
+Dialogue: 0,0:00:19.58,0:00:19.94,Caption,,0,0,0,,{\an5\pos(540,1450)}recipe, and\Nopen when {\c&H00C8FF&}you{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.94,0:00:20.12,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}actually{\c&HFFFFFF&} need to.
+Dialogue: 0,0:00:20.12,0:00:20.38,Caption,,0,0,0,,{\an5\pos(540,1450)}actually {\c&H00C8FF&}need{\c&HFFFFFF&} to.
+Dialogue: 0,0:00:20.38,0:00:20.62,Caption,,0,0,0,,{\an5\pos(540,1450)}actually need {\c&H00C8FF&}to.{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.82,0:00:20.96,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}The{\c&HFFFFFF&} amount of\Nenergy saved
+Dialogue: 0,0:00:20.96,0:00:21.22,Caption,,0,0,0,,{\an5\pos(540,1450)}The {\c&H00C8FF&}amount{\c&HFFFFFF&} of\Nenergy saved
+Dialogue: 0,0:00:21.22,0:00:21.68,Caption,,0,0,0,,{\an5\pos(540,1450)}The amount {\c&H00C8FF&}of{\c&HFFFFFF&}\Nenergy saved
+Dialogue: 0,0:00:21.68,0:00:21.90,Caption,,0,0,0,,{\an5\pos(540,1450)}The amount of\N{\c&H00C8FF&}energy{\c&HFFFFFF&} saved
+Dialogue: 0,0:00:21.90,0:00:22.30,Caption,,0,0,0,,{\an5\pos(540,1450)}The amount of\Nenergy {\c&H00C8FF&}saved{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.30,0:00:22.74,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}varies,{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.06,0:00:23.18,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}but{\c&HFFFFFF&} skipping
+Dialogue: 0,0:00:23.18,0:00:23.50,Caption,,0,0,0,,{\an5\pos(540,1450)}but {\c&H00C8FF&}skipping{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.50,0:00:24.32,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}unnecessary{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.32,0:00:24.78,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}door{\c&HFFFFFF&} openings
+Dialogue: 0,0:00:24.78,0:00:25.14,Caption,,0,0,0,,{\an5\pos(540,1450)}door {\c&H00C8FF&}openings{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.14,0:00:25.60,Caption,,0,0,0,,{\an5\pos(540,1450)}{\c&H00C8FF&}keeps{\c&HFFFFFF&} more\Nheat inside.
+Dialogue: 0,0:00:25.60,0:00:25.92,Caption,,0,0,0,,{\an5\pos(540,1450)}keeps {\c&H00C8FF&}more{\c&HFFFFFF&}\Nheat inside.
+Dialogue: 0,0:00:25.92,0:00:26.18,Caption,,0,0,0,,{\an5\pos(540,1450)}keeps more\N{\c&H00C8FF&}heat{\c&HFFFFFF&} inside.
+Dialogue: 0,0:00:26.18,0:00:26.60,Caption,,0,0,0,,{\an5\pos(540,1450)}keeps more\Nheat {\c&H00C8FF&}inside.{\c&HFFFFFF&}

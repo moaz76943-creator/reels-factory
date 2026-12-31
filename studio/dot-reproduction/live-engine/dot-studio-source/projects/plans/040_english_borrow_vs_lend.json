@@ -1,0 +1,194 @@
+{
+  "topic_id": "english_borrow_vs_lend",
+  "category": "learning",
+  "viewer_problem": "Learners confuse borrowing with lending because they describe opposite roles in the same temporary transfer.",
+  "viewer_action": "Use borrow when receiving temporarily, lend when giving temporarily. Practice both sides of an object exchange.",
+  "benefit": "Useful everyday English without confusing roles.",
+  "caveat": "Use only original examples involving a book or other safe inanimate items. No financial loans, banks, people or hands. Explicit 6 lesson stages and upper-left badge; no baked text.",
+  "sources": [
+    {
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/borrow-or-lend",
+      "supports": "Borrow is receiving temporarily; lend is providing temporarily expecting return."
+    },
+    {
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-choice-lend-and-borrow",
+      "supports": "Differentiates the two verbs in opposite roles."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Common spoken English mistake"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Simple role test and practice"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Easily reusable pattern"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Authoritative dictionary grammar, original examples"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Borrow and lend are opposites.",
+      "visual_event": "One book moves from an owner-marked tray to a receiving tray, two perspective labels appear independently.",
+      "surprise": "One physical event, two different verbs.",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Can I borrow your book?",
+      "visual_event": "Book moves into receiver tray and the borrow label changes from incorrect to correct after a tactile word tile flip.",
+      "surprise": "The receiver uses borrow.",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "C",
+      "line": "You lend. I borrow.",
+      "visual_event": "Two distinct inanimate desks exchange book, camera orbits toward receiver and then owner, separate verb labels.",
+      "surprise": "Perspective changes the verb.",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "C",
+  "hook_selection_reason": "Short contrasting line, physical direction rather than arrow; native audition required.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 27,
+  "english_script": "You lend. I borrow. Imagine your book moves to my desk for a short time. I ask: Can I borrow your book? You say: I can lend you my book. Borrow means receive temporarily. Lend means give temporarily. Your turn. I receive the book. Do I borrow or lend it? I borrow it. Try the same pattern with a charger. Remember: the giver lends, the receiver borrows.",
+  "arabic_translation": "إنت بتعير، وأنا بستعير. تخيّل كتابك انتقل لمكتبي لفترة قصيرة. بسألك: Can I borrow your book? يعني ممكن أستعير كتابك؟ وإنت بتقول: I can lend you my book. بعيرك كتابي. Borrow يعني تستعير إشي مؤقتًا، وlend يعني تعير إشي مؤقتًا. دورك: أنا بستلم الكتاب، بستعيره ولا بعيره؟ بستعيره. جرّب نفس الصيغة مع شاحن. تذكر: اللي بيعطي بعير، واللي بياخد بستعير.",
+  "asset_plan": "Original empty work desks/trays, one intact closed book on transparent background, generic rounded charger, same object moves physically without human. Editable owner/receiver and word labels, 3D tactile tiles. CC0 book landing soft sound, Kokoro am_michael, no music.",
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "Distinct from earlier how-long lesson and prior local topics; external publication ledger unavailable.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.6,
+      "composition_id": "borrow_1",
+      "source_id": "book-hook",
+      "visual_state": "one book on two adjacent trays",
+      "observable_event": "actual book travels from giver tray to receiver",
+      "event_type": "physical_change",
+      "lesson_stage": "Listen",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 1.6,
+      "end_s": 4.2,
+      "composition_id": "borrow_2",
+      "source_id": "owner",
+      "visual_state": "book on owner desk then leaving desk",
+      "observable_event": "temporary exchange context",
+      "event_type": "comparison",
+      "lesson_stage": "See",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 4.2,
+      "end_s": 7.0,
+      "composition_id": "borrow_3",
+      "source_id": "receive",
+      "visual_state": "book arrives at receiving desk",
+      "observable_event": "question Can I borrow your book appears",
+      "event_type": "result",
+      "lesson_stage": "See",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 7.0,
+      "end_s": 9.6,
+      "composition_id": "borrow_4",
+      "source_id": "give",
+      "visual_state": "giver perspective of original book transfer",
+      "observable_event": "reply I can lend you my book appears",
+      "event_type": "comparison",
+      "lesson_stage": "Build",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 9.6,
+      "end_s": 12.1,
+      "composition_id": "borrow_5",
+      "source_id": "word-borrow",
+      "visual_state": "physical word tiles align receiver with borrow",
+      "observable_event": "verb pattern assembled",
+      "event_type": "mechanism_reveal",
+      "lesson_stage": "Build",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 12.1,
+      "end_s": 14.6,
+      "composition_id": "borrow_6",
+      "source_id": "word-lend",
+      "visual_state": "new frame with giver and lend tile",
+      "observable_event": "opposite role pattern assembled",
+      "event_type": "mechanism_reveal",
+      "lesson_stage": "Build",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 14.6,
+      "end_s": 17.2,
+      "composition_id": "borrow_7",
+      "source_id": "practice",
+      "visual_state": "book moves to receiver and question shows",
+      "observable_event": "practice prompt asks select verb",
+      "event_type": "physical_change",
+      "lesson_stage": "Your turn",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 17.2,
+      "end_s": 19.6,
+      "composition_id": "borrow_8",
+      "source_id": "practice-answer",
+      "visual_state": "book settles and correct borrow tile revealed",
+      "observable_event": "answer shown in sync",
+      "event_type": "result",
+      "lesson_stage": "Your turn",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 19.6,
+      "end_s": 22.0,
+      "composition_id": "borrow_9",
+      "source_id": "charger",
+      "visual_state": "a rounded charger moves between two trays",
+      "observable_event": "apply same verb roles to another object",
+      "event_type": "physical_change",
+      "lesson_stage": "Use elsewhere",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 22.0,
+      "end_s": 24.6,
+      "composition_id": "borrow_10",
+      "source_id": "recap-giver",
+      "visual_state": "object returns to original tray with giver perspective",
+      "observable_event": "giver lends recap",
+      "event_type": "comparison",
+      "lesson_stage": "Remember",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    },
+    {
+      "start_s": 24.6,
+      "end_s": 27,
+      "composition_id": "borrow_11",
+      "source_id": "recap-receiver",
+      "visual_state": "original exchange replay and two editable labels",
+      "observable_event": "receiver borrows and subscribe follow",
+      "event_type": "result",
+      "lesson_stage": "Remember",
+      "evidence_probe": "Inspect actual motion of same inanimate object and correct role labels; no people, arrows, baked text or private data."
+    }
+  ]
+}

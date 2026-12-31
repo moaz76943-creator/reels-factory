@@ -1,0 +1,23 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#161a20}
+.frame{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#dead{position:absolute;inset:0;background:linear-gradient(125deg,#141a21,#06090b 63%,#111923);clip-path:polygon(11% 29.1%,89.6% 29.1%,90% 57.6%,10.4% 57.6%);opacity:0}
+#tag{position:absolute;right:85px;top:90px;color:#eee;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+</style></head><body>
+<div id="a" class="frame"><img src="./projects/three_two_one_backup/work/laptop-files.png"><div id="dead"></div></div>
+<div id="b" class="frame"><img src="./projects/three_two_one_backup/work/external-backups.png"></div>
+<div id="tag">ILLUSTRATION</div>
+<script>
+let a=document.querySelector('#a'),b=document.querySelector('#b'),dead=document.querySelector('#dead');
+gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+let clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ let q=ease(t/.38),p=ease((t-.84)/1.81);
+ a.style.visibility=t<.84?'visible':'hidden';b.style.visibility=t<.84?'hidden':'visible';
+ dead.style.opacity=q;
+ a.style.transform='scale('+(1.02+.07*q)+') translate(0px,'+(-22*q)+'px)';
+ b.style.transform='scale('+(1.03+.16*p)+') translate('+(-30*p)+'px,'+(10*p)+'px)';
+});
+</script></body></html>

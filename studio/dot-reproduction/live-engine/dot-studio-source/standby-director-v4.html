@@ -1,0 +1,165 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.2">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 42% 30%,#6f8190,#25394b 65%,#101923)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;inset:0;transform-origin:50% 50%;overflow:hidden;visibility:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#glow{position:absolute;inset:0;background:linear-gradient(125deg,#7295a9,#203949 40%,#648ea0 61%,#21364a);mix-blend-mode:screen;clip-path:polygon(12.9% 9.8%,100% 5%,100% 58%,12.9% 56.6%);}
+#lcd{position:absolute;inset:0;clip-path:polygon(43.3% 21%,70.7% 19.6%,70.8% 29.7%,43.3% 31.4%);background:linear-gradient(150deg,#648c64,#244f32);opacity:.77}
+#bars{position:absolute;left:46.3%;top:23.2%;width:21%;height:5.3%;display:flex;align-items:flex-end;gap:8px;transform:skewY(-5deg);filter:drop-shadow(0 0 6px #b7db88);opacity:.88}
+#bars i{display:block;width:14%;background:#d0e8ac;border-radius:2px}
+#macroGlow{position:absolute;left:80.6%;top:50%;width:1.4%;height:.8%;border-radius:50%;background:#ffbb42;box-shadow:0 0 28px 13px #e7a33c;opacity:.2}
+#tag{position:absolute;right:85px;top:90px;color:#f2f2ec;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #222}
+
+#tag{position:absolute;right:85px;top:90px;color:#ebedf1;font:600 25px Arial;letter-spacing:2px}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas><div id="a" class="frame"><img src="./projects/standby_electronics_power/work/dark-tv.png"><div id="glow"></div></div><div id="b" class="frame"><img src="./projects/standby_electronics_power/work/power-meter.png"><div id="lcd"></div><div id="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div id="c" class="frame"><img src="./projects/standby_electronics_power/work/standby-macro.png"><div id="macroGlow"></div></div><div id="d" class="frame"><img src="./projects/standby_electronics_power/work/device-settings.png"></div><div id="e" class="frame"><img src="./projects/standby_electronics_power/work/power-strip.png"></div><div id="f" class="frame"><img src="./projects/standby_electronics_power/work/critical-device.png"></div><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,R=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+R.setPixelRatio(1);R.setSize(W,H,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,W/H,.1,80);
+const pm=new T.PMREMGenerator(R),room=new RoomEnvironment();scene.environment=pm.fromScene(room,.14).texture;room.dispose();pm.dispose();
+scene.add(new T.HemisphereLight(0xe1eaf4,0x31353c,1.5));
+for(const [c,i,p] of [[0xffe4c5,2.4,[-4,5,8]],[0xa9d8ff,2,[3,3,-2]]]){let l=new T.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
+const mat=(c,m=0,r=.6)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const body=mat(0x253039,.27,.33),edge=mat(0x151a20,.52,.38),metal=mat(0x9ba4ae,.83,.32),plaster=mat(0x474342,.0,.8),plastic=mat(0xc7cbd1,.06,.45),slot=mat(0x192128,.1,.65);
+const signal=new T.MeshStandardMaterial({color:0xff6b40,emissive:0xff3f11,emissiveIntensity:2.6,roughness:.35}),offSignal=mat(0x32180d,.05,.64);
+function mesh(g,geo,m,x=0,y=0,z=0){let a=new T.Mesh(geo,m);a.position.set(x,y,z);g.add(a);return a}
+function box(g,w,h,d,m,x=0,y=0,z=0,rad=.035){return mesh(g,new RoundedBoxGeometry(w,h,d,2,rad),m,x,y,z)}
+function tv(){
+ const g=new T.Group();scene.add(g);
+ box(g,2.55,1.49,.13,edge,0,0,0,.045);
+ const display=new T.MeshPhysicalMaterial({color:0x21323f,metalness:.38,roughness:.19,clearcoat:1,emissive:0x5cacdb,emissiveIntensity:1.2});
+ const glass=box(g,2.42,1.36,.03,display,0,.025,.085,.012);
+ box(g,.15,.34,.18,metal,0,-.90,-.05);box(g,1.05,.06,.52,body,0,-1.08,.08,.025);
+ const led=mesh(g,new T.SphereGeometry(.025,12,8),signal,1.04,-.69,.088);led.scale.z=.45;
+ return {g,display,glass,led};
+}
+function device(){
+ const g=new T.Group();scene.add(g);box(g,1.75,.58,.95,body,0,0,0,.075);
+ box(g,1.64,.46,.045,edge,0,0,.49,.035);
+ for(let i=0;i<8;i++)box(g,.073,.027,.019,slot,-.65+i*.13,.10,.522,.010);
+ const indicator=mesh(g,new T.SphereGeometry(.046,16,10),signal,.60,-.015,.532);indicator.scale.z=.4;
+ box(g,.16,.058,.025,metal,.39,-.12,.52,.015);
+ return {g,indicator};
+}
+function strip(){
+ const g=new T.Group();scene.add(g);box(g,2.1,.38,.74,plastic,0,0,0,.10);box(g,2.02,.10,.70,body,0,-.13,0,.045);
+ for(let j=0;j<3;j++){
+ const x=-.65+j*.51;mesh(g,new T.CylinderGeometry(.19,.19,.018,24),edge,x,.20,0);
+ for(let sign of [-1,1])box(g,.05,.025,.10,slot,x+sign*.067,.216,0,.008)
+ }
+ const sw=new T.Group();g.add(sw);sw.position.set(.77,.20,0);box(sw,.27,.08,.37,body,0,0,0,.025);
+ const light=box(sw,.16,.025,.12,signal,0,.051,.055,.016);
+ return{g,sw,light};
+}
+function shelf(y){const g=new T.Group();scene.add(g);box(g,3.14,.12,1.45,plaster,0,y,0,.045);return g}
+function powerMeter(){
+ const g=new T.Group();scene.add(g);
+ box(g,1.31,1.19,.43,plastic,0,0,0,.105);
+ box(g,1.17,.61,.055,body,0,.17,.24,.04);
+ const lcd=new T.MeshStandardMaterial({color:0x314b3e,roughness:.26,metalness:.08,emissive:0x2f5139,emissiveIntensity:.62});
+ box(g,1.02,.45,.055,lcd,0,.17,.285,.028);
+ const base=[];for(let i=0;i<8;i++){
+ const h=.12+.028*i;
+ const b=box(g,.076,h,.018,new T.MeshStandardMaterial({color:0xaad66f,emissive:0x78ad3e,emissiveIntensity:.55,roughness:.5}),-.38+i*.11,.04+h/2,.321,.012);
+ base.push(b);
+ }
+ for(let i=0;i<3;i++)box(g,.18,.12,.035,edge,-.25+i*.25,-.24,.24,.035);
+ const socket=mesh(g,new T.CylinderGeometry(.25,.25,.045,32),body,0,-.40,.23);socket.rotation.x=Math.PI/2;
+ // Attached opaque plug body; no exposed conductors, no handling.
+ const plug=box(g,.36,.28,.24,edge,0,-.40,.43,.045);
+ const cordCurve=new T.CatmullRomCurve3([new T.Vector3(0,-.48,.49),new T.Vector3(.18,-.63,.47),new T.Vector3(.63,-.67,.27),new T.Vector3(.98,-.52,.03)]);
+ mesh(g,new T.TubeGeometry(cordCurve,20,.04,8,false),slot);
+ return {g,base};
+}
+const meter=powerMeter();
+
+const monitor=tv(),console1=device(),console2=device(),switcher=strip(),topShelf=shelf(-.1),baseShelf=shelf(-1.82);
+
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+const tag=document.querySelector('#tag'),frameNames=['a','b','c','d','e','f'];
+const frames=Object.fromEntries(frameNames.map(k=>[k,document.querySelector('#'+k)]));
+gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const glow=document.querySelector('#glow'),bars=[...document.querySelectorAll('#bars i')],macroGlow=document.querySelector('#macroGlow');
+const green=new T.MeshStandardMaterial({color:0x79c965,emissive:0x376928,emissiveIntensity:1.15,roughness:.4});
+const gold=mat(0xcda26c,.48,.39),paper=mat(0xe0d9bf,0,.9);
+const laptop=new T.Group();scene.add(laptop);
+box(laptop,2.25,.14,1.48,metal,0,0,0,.04);
+for(let y=0;y<4;y++)for(let x=0;x<10;x++)box(laptop,.15,.025,.115,edge,-.79+x*.175,.085,-.45+y*.16,.013);
+box(laptop,.73,.028,.39,body,0,.086,.42,.02);
+const lid=new T.Group();laptop.add(lid);lid.position.set(0,.10,-.70);
+box(lid,2.25,1.40,.09,metal,0,.70,0,.035);
+const laptopDisplay=new T.MeshPhysicalMaterial({color:0x354b5b,metalness:.2,roughness:.18,emissive:0x689cc0,emissiveIntensity:1.2});
+box(lid,2.08,1.24,.025,laptopDisplay,0,.70,.061,.025);
+const manual=new T.Group();scene.add(manual);
+box(manual,1.45,.07,1.89,body,0,-.03,0,.04);box(manual,1.37,.24,1.78,paper,0,.12,0,.03);
+const cover=new T.Group();manual.add(cover);cover.position.set(-.7,.26,0);
+box(cover,1.42,.05,1.88,body,.70,0,0,.04);
+const pageLines=new T.Group();manual.add(pageLines);
+for(let i=0;i<10;i++){box(pageLines,.9-(i%3)*.09,.006,.015,mat(0xaaa59b),.05,.246,-.60+i*.13,.002)}
+const alarm=new T.Group();scene.add(alarm);box(alarm,1.58,1.13,.34,plastic,0,0,0,.11);
+box(alarm,1.34,.36,.03,edge,0,.18,.19,.04);
+for(let i=0;i<10;i++)box(alarm,.07,.04,.025,slot,-.46+i*.10,-.23,.19,.012);
+const alarmLamp=mesh(alarm,new T.SphereGeometry(.046,12,8),green,.51,.19,.22);
+const network=new T.Group();scene.add(network);box(network,1.81,.32,.95,plastic,0,0,0,.085);
+for(let i=0;i<2;i++){const ant=mesh(network,new T.CapsuleGeometry(.04,.90,4,12),plastic,-.65+1.3*i,.66,-.35);ant.rotation.z=i===0?.14:-.14}
+for(let i=0;i<4;i++)mesh(network,new T.SphereGeometry(.025,10,8),green,-.33+i*.22,-.015,.488);
+const phone=new T.Group();scene.add(phone);box(phone,.92,1.63,.11,metal,0,0,0,.11);
+const phoneScreen=new T.MeshPhysicalMaterial({color:0x243e50,metalness:.15,roughness:.20,emissive:0x74a7bd,emissiveIntensity:1.25});
+box(phone,.82,1.49,.027,phoneScreen,0,0,.075,.085);
+box(phone,.46,.035,.022,edge,0,.64,.10,.012);
+const toggleBack=box(phone,.47,.19,.032,body,0,-.06,.109,.075);
+const toggleKnob=mesh(phone,new T.SphereGeometry(.078,24,12),paper,-.15,-.06,.14);toggleKnob.scale.z=.5;
+const wall=new T.Group();scene.add(wall);box(wall,2.92,3.85,.10,plaster,0,0,-.48,.035);
+const tray=new T.Group();scene.add(tray);box(tray,3.1,.12,1.7,plaster,0,-.7,0,.05);
+const attached=box(switcher.g,.28,.30,.28,edge,-.65,.32,0,.055);
+const cablePath=new T.CatmullRomCurve3([new T.Vector3(-.65,.39,0),new T.Vector3(-.78,.42,.48),new T.Vector3(-1.3,.35,.70),new T.Vector3(-1.55,.23,.45)]);
+mesh(switcher.g,new T.TubeGeometry(cablePath,30,.045,8,false),edge);
+const canvas=document.querySelector("canvas");let photoVisible=false;
+const endCable=new T.Group();scene.add(endCable);const endCurve=new T.CatmullRomCurve3([new T.Vector3(-.58,-.81,.32),new T.Vector3(-.95,-.64,.18),new T.Vector3(-1.02,-.25,-.03),new T.Vector3(-.88,.50,-.13),new T.Vector3(-.72,.88,-.10)]);mesh(endCable,new T.TubeGeometry(endCurve,32,.047,10,false),edge);
+const all=[endCable,monitor.g,console1.g,console2.g,switcher.g,topShelf,baseShelf,meter.g,laptop,manual,alarm,network,tray,phone,wall];
+function reset(){photoVisible=false;canvas.style.visibility='visible';for(let o of all){o.visible=false;o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.setScalar(1)}for(let f of Object.values(frames))f.style.visibility='hidden';
+ monitor.display.emissiveIntensity=0;monitor.led.material=signal;console1.indicator.material=signal;console2.indicator.material=offSignal;
+ switcher.light.material=signal;switcher.sw.rotation.x=.24;lid.rotation.x=0;cover.rotation.z=0;phoneScreen.emissiveIntensity=1.3;toggleKnob.position.x=-.15;
+ tag.style.color='#f2f2ec';tag.style.textShadow='0 2px 6px #222';
+}
+function photo(n,t,scale=1.04,dx=0,dy=0,bright=false){photoVisible=true;canvas.style.visibility='hidden';let f=frames[n];f.style.visibility='visible';f.style.transform='scale('+(scale+.055*smooth(t))+') translate('+(dx*smooth(t))+'px,'+(dy*smooth(t))+'px)';if(bright){tag.style.color='#223329';tag.style.textShadow='0 1px 3px #eee'}}
+let targetY=0;function camera(x,y,z,lookY=0){targetY=lookY;cam.position.set(x,y,z);cam.lookAt(0,lookY,0)}
+gm.onFrame(t=>{
+ reset();let q,p;const marks=[.70,1.8,4.35,6.35,8.75,10.57,12.31,14.08,16.74,19.15,20.72,21.55,23.26,26.2];const end=marks.find(x=>x>t)||26.2;const exit=smooth((t-end+.44)/.44);
+ if(t<.70){q=smooth(t/.42);photo('a',q,1.025,0,-12);glow.style.opacity=(1-q)*.95}
+ else if(t<1.8){p=smooth((t-.70)/1.10);photo('b',p,1.06,-16,19,true);bars.forEach((e,i)=>{e.style.height=(28+i*11)+'%';e.style.opacity=(i+Math.floor(t*6))%6<4?'1':'.25'})}
+ else if(t<4.35){p=smooth((t-1.8)/2.55);photo('c',p,1.035,-16,-25);macroGlow.style.opacity=.14+.10*Math.sin(t*3)}
+ else if(t<6.35){p=smooth((t-4.35)/2.0);monitor.g.visible=tray.visible=true;monitor.g.position.set(0,.27,0);monitor.g.rotation.y=-.16+.13*p;monitor.display.emissiveIntensity=0;tray.position.y=-.11;camera(.45-.2*p,.58,8.35-.35*p,-.15)}
+ else if(t<8.75){p=smooth((t-6.35)/2.4);console1.g.visible=console2.g.visible=meter.g.visible=topShelf.visible=baseShelf.visible=wall.visible=true;wall.position.z=-.10;topShelf.position.y=.85;baseShelf.position.y=1.57;console1.g.position.set(0,1.02,0);console2.g.position.set(0,.03,0);console1.g.rotation.y=.22;console2.g.rotation.y=-.14;console2.indicator.material=green;meter.g.position.set(0,-1.32,.12);meter.g.scale.setScalar(1.13);meter.g.rotation.y=.14;
+ for(let i=0;i<meter.base.length;i++){let b=meter.base[i];b.material.emissiveIntensity=(i<Math.round(6-3*p))?1.2:.12;b.material.color.setHex(i<Math.round(6-3*p)?0xb7e37c:0x567c43)}
+ camera(.5-.30*p,.6,7.5-.25*p,0)}
+ else if(t<10.57){p=smooth((t-8.75)/1.82);photo('d',p,1.02,9,-22)}
+ else if(t<12.31){p=smooth((t-10.57)/1.74);laptop.visible=tray.visible=true;laptop.position.set(0,.15,.10);laptop.rotation.y=-.25+.12*p;lid.rotation.x=Math.PI/2*smooth((t-11.1)/.83);laptopDisplay.emissiveIntensity=1.18*(1-smooth((t-10.57)/.55));tray.position.y=.15;camera(.58-.3*p,2.2,7.55-.35*p,.30)}
+ else if(t<14.08){p=smooth((t-12.31)/1.77);manual.visible=tray.visible=true;manual.position.set(0,.02,0);manual.rotation.y=-.13+.18*p;cover.rotation.z=Math.PI*.94*smooth((t-12.35)/.80);tray.position.y=.02;camera(.5-.3*p,3.9,6.25-.3*p,.10)}
+ else if(t<16.74){p=smooth((t-14.08)/2.66);photo('e',p,1.018,-8,-19)}
+ else if(t<19.15){p=smooth((t-16.74)/2.41);phone.visible=true;phone.position.set(0,0,.05);phone.rotation.y=-.28+.20*p;phone.rotation.z=.08-.13*p;phone.scale.setScalar(1.69);q=smooth((t-17.48)/.47);toggleKnob.position.x=-.15+.30*q;toggleBack.material=q>.5?green:body;phoneScreen.emissiveIntensity=1.2-.83*q;camera(.52-.30*p,.55,6.5-.35*p,0)}
+ else if(t<20.72){p=smooth((t-19.15)/1.57);photo('f',p,1.00,-4,-12,true)}
+ else if(t<21.55){p=smooth((t-20.72)/.83);alarm.visible=true;alarm.rotation.y=.24-.15*p;alarm.scale.setScalar(1.15);wall.visible=true;camera(.36-.15*p,.4,6.8-.25*p,0)}
+ else if(t<23.26){p=smooth((t-21.55)/1.71);network.visible=tray.visible=true;network.position.set(0,.25,.15);network.rotation.y=.28-.13*p;network.scale.setScalar(1.03);tray.position.y=.70;camera(.65-.35*p,1.1,7.1-.30*p,.32)}
+ else{
+ p=smooth((t-23.26)/2.94);q=smooth((t-23.84)/.42);
+ switcher.g.visible=console1.g.visible=wall.visible=topShelf.visible=baseShelf.visible=endCable.visible=true;wall.position.z=-.10;topShelf.position.y=.94;baseShelf.position.y=.67;
+ console1.g.position.set(0,1.18,0);console1.g.rotation.y=.10;console1.g.scale.setScalar(1.25);console1.indicator.material=q<.75?signal:offSignal;
+ meter.g.position.set(0,.05,.13);meter.g.scale.setScalar(.89);meter.g.rotation.y=.12;
+ switcher.g.position.set(0,-1.10,.25);switcher.g.rotation.x=.38;switcher.g.rotation.y=0;switcher.g.scale.setScalar(1.08);switcher.sw.rotation.x=.24*(1-2*q);switcher.light.material=q<.75?signal:offSignal;
+ for(let i=0;i<meter.base.length;i++){let b=meter.base[i];b.material.emissiveIntensity=q<.75?.95:.05;b.material.color.setHex(q<.75?0xaed570:0x39543b)}
+ camera(.50-.22*p,.73,7.45-.22*p,0)
+ }
+ if(photoVisible){
+  const visible=Object.values(frames).find(f=>f.style.visibility==='visible');
+  if(visible)visible.style.transform+=' scale('+(1+.13*exit)+') translate('+(-75*exit)+'px,'+(30*exit)+'px)';
+ }else{
+  cam.position.x+=.52*exit;cam.position.z-=.11*exit;cam.lookAt(0,targetY,0);
+  R.render(scene,cam);
+ }
+});
+</script></body></html>

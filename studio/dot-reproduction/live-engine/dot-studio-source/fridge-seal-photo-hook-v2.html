@@ -1,0 +1,18 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.5"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;margin:0;background:#cab49b}
+#hero{position:absolute;inset:0;transform-origin:53% 49%}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;will-change:transform,opacity}
+#paper{clip-path:polygon(72.05% 39.0%,94.0% 40.6%,92.8% 45.45%,72.05% 43.55%);transform-origin:83% 42%}
+</style></head><body><div id="hero"><img class="photo" id="base" src="projects/fridge_door_seal/work/fridge-wide-empty.png"><img class="photo" id="paper" src="projects/fridge_door_seal/work/fridge-wide-v2.png"></div>
+<script>
+const $=id=>document.getElementById(id),hero=$("hero"),paper=$("paper");
+gm.wait(Promise.all([...document.images].map(x=>x.decode())));
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ let slip=ease((t-.08)/.28), fall=clamp((t-.35)/1.07), landing=ease((t-1.42)/.42);
+ let x=45*slip-40*landing,y=880*(fall*fall)+35*landing;
+ let angle=65*fall-55*landing;
+ paper.style.transform='translate('+x+'px,'+y+'px) rotate('+angle+'deg) scaleY('+(1-.25*landing)+')';
+ hero.style.transform='scale('+(1.0+.04*ease(t/2.5))+')';
+});
+</script></body></html>

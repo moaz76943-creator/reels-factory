@@ -1,0 +1,64 @@
+{
+  "timezone": "Asia/Amman",
+  "min_batch": 5,
+  "max_batch": 10,
+  "max_parallel": 10,
+  "schedule_hours": [
+    12,
+    20
+  ],
+  "language": "en",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": [
+    25,
+    30
+  ],
+  "max_hook_words": 12,
+  "voice_engines": [
+    "kokoro_am_michael"
+  ],
+  "lufs_min": -14.5,
+  "lufs_max": -13.5,
+  "true_peak_max": -1.0,
+  "max_silence_s": 0.45,
+  "silence_threshold_db": -42,
+  "caption_font_size": 94,
+  "caption_safe_x": [
+    80,
+    1000
+  ],
+  "caption_safe_y": [
+    1280,
+    1620
+  ],
+  "vision_score_min": 85,
+  "max_sev0": 0,
+  "min_measured_oss_tools": 20,
+  "banned_licenses": [
+    "AGPL-3.0",
+    "NC",
+    "CC-BY-NC"
+  ],
+  "forbidden_visual_terms": [
+    "face",
+    "human",
+    "woman",
+    "hand",
+    "person",
+    "animal",
+    "knife",
+    "weapon",
+    "planet",
+    "galaxy",
+    "evolution",
+    "diagram",
+    "arrow"
+  ],
+  "music_allowed": false,
+  "foley_license": "CC0",
+  "publication": "official_api_only",
+  "voice_id": "am_michael",
+  "voice_required_since": "2026-12-31T04:45:35+03:00"
+}

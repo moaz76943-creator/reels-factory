@@ -1,0 +1,173 @@
+{
+  "topic_id": "keep_verification_code_private",
+  "category": "daily_errors",
+  "viewer_problem": "Unexpected caller asks for a one-time login code",
+  "viewer_action": "Never share unexpected-request codes; independently contact official service through its app or trusted number.",
+  "benefit": "Protect account access and reduce impersonation fraud risk.",
+  "caveat": "Do not show actual codes, account information, bank brands, scam scripts, exploit method or guarantees of security. General consumer safety advice.",
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it",
+      "supports": "Keep verification codes private and use trusted contact route"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/01/how-handle-unexpected-calls-claim-your-money-risk",
+      "supports": "Verify claims through official channel; do not share account codes"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Many account holders receive verification messages"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Immediate safe behavior"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Potential account takeover avoidance"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "FTC primary fraud prevention guidance"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Never hand someone your login code.",
+      "visual_event": "A physical security token tries to leave a locked phone; protective lock closes",
+      "surprise": "Small token represents access",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "B",
+      "line": "This little code protects your account.",
+      "visual_event": "Two-step lock stays shut with password token alone",
+      "surprise": "Unexpected code value",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    },
+    {
+      "id": "C",
+      "line": "A support caller doesn't need your login code.",
+      "visual_event": "Generic incoming signal and private token remain separated",
+      "surprise": "Independent verification is safer",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.5
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Practical consequence in opening, actual physical contrast planned; hypothesis until all three actual hook auditions are reviewed.",
+  "benefit_clear_by_s": 2.8,
+  "duration_s": 27.8,
+  "english_script": "Never hand someone your login code. A verification code is an extra step designed to confirm that you are signing in. If an unexpected caller asks for it, don't share it, even if they claim to be support. Stop the conversation and contact the company yourself through its official app or a trusted number. Only enter the code in the login process you initiated. Keeping it private helps protect your account from someone else trying to get in.",
+  "arabic_translation": "لا تعطِ أي شخص رمز تسجيل الدخول الخاص بك. رمز التحقق خطوة إضافية تؤكد أنك أنت من يحاول تسجيل الدخول. إذا طلبه متصل غير متوقع، فلا تشاركه حتى لو ادعى أنه من الدعم الفني. أوقف المحادثة وتواصل مع الشركة بنفسك عبر تطبيقها الرسمي أو رقم موثوق. أدخل الرمز فقط ضمن عملية تسجيل الدخول التي بدأتها بنفسك. إبقاء الرمز خاصًا يساعد في حماية حسابك من محاولة شخص آخر الدخول إليه.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "keep_verification_code_private_1",
+      "source_id": "token_hook",
+      "visual_state": "three-dimensional device and rounded token",
+      "observable_event": "Protective lid closes before token leaves",
+      "event_type": "physical_change",
+      "evidence_probe": "Private token held in place immediately"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.8,
+      "composition_id": "keep_verification_code_private_2",
+      "source_id": "two_stage_lock",
+      "visual_state": "two sequential rounded security locks",
+      "observable_event": "First opens, second remains locked",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Abstract metaphor labelled, no actual code"
+    },
+    {
+      "start_s": 4.8,
+      "end_s": 7.6,
+      "composition_id": "keep_verification_code_private_3",
+      "source_id": "phone_signal",
+      "visual_state": "unbranded phone receiving abstract signal",
+      "observable_event": "Generic notification pulse arrives from outside",
+      "event_type": "physical_change",
+      "evidence_probe": "No fake SMS or actual code"
+    },
+    {
+      "start_s": 7.6,
+      "end_s": 10.4,
+      "composition_id": "keep_verification_code_private_4",
+      "source_id": "lock_close",
+      "visual_state": "security token held near private device",
+      "observable_event": "Token stays protected while incoming signal recedes",
+      "event_type": "result",
+      "evidence_probe": "No person or phishing script"
+    },
+    {
+      "start_s": 10.4,
+      "end_s": 13.2,
+      "composition_id": "keep_verification_code_private_5",
+      "source_id": "unexpected_signal",
+      "visual_state": "second incoming generic request pulse",
+      "observable_event": "Signal is dismissed, private token remains",
+      "event_type": "physical_change",
+      "evidence_probe": "No details of scam procedure"
+    },
+    {
+      "start_s": 13.2,
+      "end_s": 16.0,
+      "composition_id": "keep_verification_code_private_6",
+      "source_id": "independent_route",
+      "visual_state": "closed device turns to authorized service symbol",
+      "observable_event": "Independent device opens trusted app container",
+      "event_type": "physical_change",
+      "evidence_probe": "No external link or logo"
+    },
+    {
+      "start_s": 16.0,
+      "end_s": 18.8,
+      "composition_id": "keep_verification_code_private_7",
+      "source_id": "official_contact",
+      "visual_state": "unbranded phone shown separate from incoming signal",
+      "observable_event": "Only own device makes direct connection",
+      "event_type": "result",
+      "evidence_probe": "No actual contact info"
+    },
+    {
+      "start_s": 18.8,
+      "end_s": 21.6,
+      "composition_id": "keep_verification_code_private_8",
+      "source_id": "own_login",
+      "visual_state": "two-stage model in distinct perspective",
+      "observable_event": "Two locks open only inside model when owner initiates token movement",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Protective teaching metaphor, no bypass"
+    },
+    {
+      "start_s": 21.6,
+      "end_s": 24.4,
+      "composition_id": "keep_verification_code_private_9",
+      "source_id": "token_secure",
+      "visual_state": "small lock box closes around token",
+      "observable_event": "Security token stays on private side",
+      "event_type": "physical_change",
+      "evidence_probe": "No real secret"
+    },
+    {
+      "start_s": 24.4,
+      "end_s": 27.8,
+      "composition_id": "keep_verification_code_private_10",
+      "source_id": "final_secure_device",
+      "visual_state": "fully closed device and token",
+      "observable_event": "End on recognized secure state",
+      "event_type": "result",
+      "evidence_probe": "Clear takeaway"
+    }
+  ],
+  "assets": "Use original 3D smartphone shape, rounded metal containers and tokens, no human/faces, actual credentials, numerical codes, arrows, logos or scam scenario. Distinct physical analogy labelled illustration, no unsupported UI.",
+  "foley": "Exact native Kokoro am_michael only, quiet CC0 physical contact linked to visible action; Kenney impactSoft_heavy_000.ogg SHA 49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1 if suitable. No music. Final -14 LUFS, TP<=-1.",
+  "status": "PLAN_ONLY_ASSETS_PENDING_DUPE_REGISTRY_UNVERIFIED"
+}

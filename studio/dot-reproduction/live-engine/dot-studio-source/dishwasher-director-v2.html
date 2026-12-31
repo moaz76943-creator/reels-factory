@@ -1,0 +1,125 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.4">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 42% 18%,#576775,#29323a 68%,#121b22)}
+canvas{position:absolute;inset:0}
+.photo{position:absolute;inset:0;visibility:hidden;overflow:hidden;transform-origin:50% 45%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#full{clip-path:inset(0 100% 0 0)}
+#edge{position:absolute;top:0;bottom:0;width:14px;box-shadow:0 0 20px #fff8;background:linear-gradient(90deg,transparent,#c4b2a199,transparent);opacity:0}
+#tag{position:absolute;right:85px;top:90px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 6px #111}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas></canvas>
+<div class="photo" id="load"><img src="./projects/dishwasher_full_load/work/half-load.png"><img id="full" src="./projects/dishwasher_full_load/work/full-load.png"><div id="edge"></div></div>
+<div class="photo" id="closed"><img src="./projects/dishwasher_full_load/work/closed-cycle.png"></div>
+<div class="photo" id="spacing"><img src="./projects/dishwasher_full_load/work/plate-spacing-macro.png"></div>
+<div class="photo" id="cups"><img src="./projects/dishwasher_full_load/work/inverted-cups.png"></div>
+<div class="photo" id="counter"><img src="./projects/dishwasher_full_load/work/counter-stack.png"></div>
+<div id="tag">ILLUSTRATION</div>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {PhotoVisibility} from './engine/photo_visibility.mjs';
+const canvas=document.querySelector('canvas'),R=new T.WebGLRenderer({canvas,alpha:true,antialias:false});R.setSize(1080,1920,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(34,1080/1920,.1,50),pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.14).texture;room.dispose();pm.dispose();
+s.add(new T.HemisphereLight(0xe7edf2,0x4b4946,.82));
+for(const [c,int,p] of [[0xffe4cb,1.35,[-4,5,7]],[0xa5d2f7,1.05,[3,2,-2]]]){const l=new T.DirectionalLight(c,int);l.position.set(...p);s.add(l)}
+const mat=(c,m=0,r=.5)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const steel=mat(0x7d858b,.85,.38),dark=mat(0x35414a,.35,.61),ceramic=mat(0xe9e1d2,.035,.23),base=mat(0x777269,.07,.69),blue=mat(0x51b5d3,.13,.28),rim=mat(0xa2aeb3,.60,.32);
+const liquid=new T.MeshStandardMaterial({color:0x4cbbd1,metalness:.12,roughness:.19,transparent:true,opacity:.79});
+const glass=new T.MeshStandardMaterial({color:0xb8e0eb,metalness:.08,roughness:.24,transparent:true,opacity:.21,side:T.DoubleSide,depthWrite:false});
+function mesh(g,geo,material,x=0,y=0,z=0){const o=new T.Mesh(geo,material);o.position.set(x,y,z);g.add(o);return o}
+function box(g,w,h,d,m,x=0,y=0,z=0,r=.035){return mesh(g,new RoundedBoxGeometry(w,h,d,2,r),m,x,y,z)}
+function group(){const g=new T.Group();s.add(g);return g}
+const dishGeo=new T.LatheGeometry([[0,0],[.35,0],[.53,.04],[.61,.125],[.61,.16],[.53,.10],[.35,.055],[0,.055]].map(([x,y])=>new T.Vector2(x,y)),64);
+function dish(parent,x,y,z,standing=false){let d=mesh(parent,dishGeo,ceramic,x,y,z);if(standing)d.rotation.z=Math.PI/2;return d}
+function platform(g,w,d,y){box(g,w,.11,d,base,0,y,0,.04)}
+function stack(n){const g=group();for(let i=0;i<n;i++)dish(g,0,.06+i*.112,0);return g}
+const stackA=stack(3),stackB=stack(7),stackC=stack(3),stackD=stack(6);
+const tankSet=group();
+function tank(g,x,y,z){
+ const v=new T.Group();g.add(v);v.position.set(x,y,z);
+ mesh(v,new T.CylinderGeometry(.36,.36,1.08,48,1,true),glass,0,.54,0);
+ mesh(v,new T.TorusGeometry(.36,.022,10,48),rim,0,1.08,0).rotation.x=Math.PI/2;
+ mesh(v,new T.CylinderGeometry(.37,.37,.055,48),rim,0,.026,0);
+ const water=mesh(v,new T.CylinderGeometry(.33,.33,1,48),liquid,0,.35,0);
+ return {v,water};
+}
+const tankA=tank(tankSet,-.70,-.44,.03),tankB=tank(tankSet,.70,-.44,.03);
+const compBase=group();platform(compBase,3.0,1.35,-.49);const stackShelf=group();platform(stackShelf,2.90,1.35,.97);const endingBase=group();platform(endingBase,2.90,1.45,-.46);
+const control=group();box(control,2.55,1.30,.30,steel,0,0,0,.10);
+const dial=mesh(control,new T.CylinderGeometry(.43,.43,.13,48),rim,-.50,0,.20);dial.rotation.x=Math.PI/2;
+const pointer=new T.Group();control.add(pointer);pointer.position.set(-.50,0,.285);box(pointer,.04,.24,.033,dark,0,.14,0,.009);
+const lamps=[];for(let i=0;i<3;i++){const m=new T.MeshStandardMaterial({color:0x77d7ae,emissive:0x238c65,emissiveIntensity:.08,roughness:.4});lamps.push(mesh(control,new T.SphereGeometry(.055,16,12),m,.30+i*.23,.06,.19))}
+const rackG=group();platform(rackG,2.72,1.46,-.72);for(let i=0;i<11;i++)box(rackG,.026,.026,1.25,rim,-1.12+i*.22,-.39,0,.009);
+for(let i=0;i<5;i++)box(rackG,2.48,.025,.025,rim,0,-.37,-.55+i*.27,.009);
+for(const x of [-1.18,1.18]){box(rackG,.035,.55,.035,steel,x,-.09,.55,.009);box(rackG,.035,.55,.035,steel,x,-.09,-.55,.009)}
+box(rackG,2.40,.03,.035,steel,0,.17,.56,.009);box(rackG,2.40,.03,.035,steel,0,.17,-.56,.009);
+const rackPlates=[];for(let i=0;i<5;i++)rackPlates.push(dish(rackG,-.8+i*.40,.18,0,true));
+const spray=new T.Group();rackG.add(spray);spray.position.set(0,-.61,0);
+box(spray,1.95,.085,.20,dark,0,0,0,.055);mesh(spray,new T.CylinderGeometry(.14,.14,.15,24),steel,0,0,0);
+for(let i=0;i<9;i++)mesh(spray,new T.CylinderGeometry(.024,.024,.018,16),blue,-.82+i*.205,.053,0);
+const drops=new T.InstancedMesh(new T.SphereGeometry(.023,8,6),new T.MeshStandardMaterial({color:0x77cfe3,metalness:.05,roughness:.10,transparent:true,opacity:.85}),72);
+drops.frustumCulled=false;rackG.add(drops);const dummy=new T.Object3D();
+const photoFrames={};for(const k of ['load','closed','spacing','cups','counter'])photoFrames[k]={element:document.querySelector('#'+k),opaqueRGB:true};
+const photos=new PhotoVisibility(canvas,photoFrames);gm.wait(Promise.all([photos.preload(),document.querySelector('#full').decode()]));
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const full=document.querySelector('#full'),edge=document.querySelector('#edge');
+function photo(k,scale,origin='50% 45%',dx=0,dy=0){
+ let el=photos.select(k);el.style.transformOrigin=origin;el.style.transform='scale('+scale+') translate('+dx+'px,'+dy+'px)';
+}
+function waterLevel(tank,height){tank.water.scale.y=height;tank.water.position.y=.055+height/2}
+const cuts=[0,1.10,1.94,4.55,6.04,8.98,11.70,13.40,15.86,17.32,19.22,22.44,26.4];
+gm.onFrame(t=>{
+ photos.reset();for(const g of [stackA,stackB,stackC,stackD,tankSet,compBase,stackShelf,endingBase,control,rackG]){g.visible=false;g.position.set(0,0,0);g.rotation.set(0,0,0);g.scale.setScalar(1)}
+ drops.visible=false;spray.visible=false;edge.style.opacity=0;
+ const i=Math.min(cuts.length-2,Math.max(0,cuts.findIndex((a,j)=>j<cuts.length-1&&t>=a&&t<cuts[j+1])));
+ const a=cuts[i],b=cuts[i+1],p=clamp((t-a)/(b-a)),q=ease((t-a)/.8);
+ cam.position.set(.58-.4*p,1.18+.45*p,7.7-.85*p);cam.lookAt(0,.0,0);
+ if(i===0){
+   const u=ease((t-.12)/.62);photo('load',1.04+.11*clamp(t/2.65),'50% 45%',-12*p,-16*p);
+   full.style.clipPath='inset(0 '+(100*(1-u))+'% 0 0)';edge.style.left=(1080*u-7)+'px';edge.style.opacity=t>.12&&t<.74?1:0;
+ }else if(i===1){
+   photo('closed',1+.035*p,'50% 45%');
+ }else if(i===2||i===3){
+   stackA.visible=stackB.visible=tankSet.visible=compBase.visible=stackShelf.visible=true;
+   stackA.position.set(-.70,1.00,.02);stackB.position.set(.70,1.00,.02);stackA.scale.setScalar(.55);stackB.scale.setScalar(.55);
+   waterLevel(tankA,.70);waterLevel(tankB,.70);tankSet.position.y=-.27;
+   compBase.position.y=-.22;
+   cam.position.set(.60-1.15*p,1.65-.35*p,8.7-.75*p);cam.lookAt(0,.38,0);
+   if(i===3){cam.position.set(-1.1+.65*p,.85+.35*p,6.8-.55*p);cam.lookAt(0,.14,0)}
+ }else if(i===4){
+   control.visible=true;control.rotation.y=.38-.68*p;pointer.rotation.z=-.78+1.56*ease(p);
+   for(let j=0;j<3;j++)lamps[j].material.emissiveIntensity=(j===Math.min(2,Math.floor(p*3)))?1.5:.08;
+   cam.position.set(.6-.75*p,.7+.45*p,6.0-.55*p);cam.lookAt(0,.0,0);
+ }else if(i===5){
+   photo('counter',1.34+.12*p,'55% 73%',-18*p,0);
+ }else if(i===6){photo('spacing',1.025+.12*p,'49% 41%',-16*p,-15*p)}
+ else if(i===7){photo('cups',1.02+.14*p,'53% 43%',18*p,-10*p)}
+ else if(i===8||i===9||i===10){
+   rackG.visible=true;for(let j=0;j<5;j++)rackPlates[j].position.x=-.8+j*.40;
+   if(i===8){for(let j=0;j<5;j++)rackPlates[j].position.x=(-.45+j*.225)*(1-q)+(-.8+j*.4)*q}
+   if(i===9||i===10){
+     spray.visible=true;spray.rotation.y=(t-a)*3.4;
+     if(i===9){drops.visible=true;
+       for(let j=0;j<72;j++){
+         const phase=((j*.137+(t-a)*1.9)%1),gap=j%4;
+         dummy.position.set(-.60+gap*.40+.035*Math.sin(j),-.55+1.37*phase,.32*Math.sin(j*.51+phase*1.8));
+         dummy.scale.setScalar(.75+.32*Math.sin(j*2.2));dummy.updateMatrix();drops.setMatrixAt(j,dummy.matrix)
+       }drops.instanceMatrix.needsUpdate=true;
+     }
+   }
+   if(i===8){cam.position.set(1.05-.72*p,1.03+.32*p,7.25-.60*p);cam.lookAt(0,-.05,0)}
+   if(i===9){cam.position.set(1.42-1.0*p,1.11-.25*p,6.3-.43*p);cam.lookAt(0,-.08,0)}
+   if(i===10){cam.position.set(.72-1.05*p,.22+.33*p,5.55-.36*p);cam.lookAt(0,-.48,0)}
+ }else{
+   endingBase.visible=true;
+   stackA.scale.setScalar(.75);stackC.scale.setScalar(.75);stackD.scale.setScalar(.75);
+   stackA.position.set(-.70,-.44,.1);stackC.position.set(.70,-.44,.1);stackD.position.set(0,-.44,.15);
+   stackA.visible=stackC.visible=p<.44;stackD.visible=p>=.44;
+   if(p<.44){cam.position.set(.9-1.4*p,1.65-.58*p,7.6-.65*p);cam.lookAt(0,-.08,0)}
+   else{const u=(p-.44)/.56;cam.position.set(-.5+1.25*u,1.25+.24*u,6.1-.55*u);cam.lookAt(0,.0,0)}
+ }
+ photos.draw3D(()=>R.render(s,cam));
+});
+</script></body></html>

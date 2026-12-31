@@ -1,0 +1,68 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.5" data-variant="B">
+<head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;background:#e6dbc9;overflow:hidden}canvas{display:block;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head>
+<body><canvas id="scene"></canvas><script type="module">
+import * as T from "three";
+import {RoundedBoxGeometry} from "./tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js";
+const W=1080,H=1920, variant=document.documentElement.dataset.variant;
+const renderer=new T.WebGLRenderer({canvas:document.getElementById("scene"),antialias:false,alpha:false});
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+const clamp=x=>Math.max(0,Math.min(1,x)), smoother=x=>{x=clamp(x);return x*x*(3-2*x)};
+const material=(color,roughness=.55,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const steel=material(0xd9dfdf,.46,.45), white=material(0xeceeee,.6,.1), rubber=material(0x2f3437,.95), gold=material(0xffcc55,.88), floor=material(0xb29a7e,.83), dark=material(0x34444a,.7);
+const round=(a,b,c,r,m)=>new T.Mesh(new RoundedBoxGeometry(a,b,c,2,r),m);
+function box(a,b,c,r,m,x,y,z,parent){const o=round(a,b,c,r,m);o.position.set(x,y,z);parent.add(o);return o}
+function create(bad){
+ let s=new T.Scene();s.background=new T.Color(0xe5d9c4);
+ s.add(new T.HemisphereLight(0xfffcf1,0x747f80,2.1));
+ const key=new T.DirectionalLight(0xfff1d9,3.4);key.position.set(3,5,6);s.add(key);
+ const fill=new T.DirectionalLight(0xc4def7,1.5);fill.position.set(-4,2,-1);s.add(fill);
+ box(20,.12,20,.025,floor,0,-1.52,0,s);
+ const cabinet=box(2.05,2.85,1.32,.07,steel,0,0,0,s);
+ box(1.94,2.73,.06,.025,dark,0,0,.689,s);
+ const pivot=new T.Group();pivot.position.set(-1.02,0,.726);s.add(pivot);
+ box(2.02,2.78,.20,.045,white,1.01,0,.12,pivot);
+ // Four gasket bars on the rear of the door, rounded rubber and a localized worn segment.
+ const depth=.055, rightX=1.96;
+ for(const x of [.055,rightX]) {
+  if(bad && x===rightX){box(.07,1.1,depth,.022,rubber,x,.79,-.018,pivot);box(.07,1.1,depth,.022,rubber,x,-.79,-.018,pivot);box(.044,.43,.018,.008,rubber,x,0,-.018,pivot)}
+  else box(.079,2.63,depth,.026,rubber,x,0,-.018,pivot);
+ }
+ for(const y of [-1.30,1.30])box(1.84,.075,depth,.025,rubber,1.01,y,-.018,pivot);
+ const handle=box(.1,.79,.16,.042,steel,1.78,.2,.27,pivot);
+ box(.3,.13,.10,.02,dark,-.70,-1.43,0,s);box(.3,.13,.10,.02,dark,.70,-1.43,0,s);
+ // Paper strip occupies the rear seal plane; extension out side is always real 3D geometry.
+ const paper=box(.76,.29,.012,.005,gold,1.15,0,.734,s);
+ return {s,pivot,paper,bad}
+}
+const models=[create(true),create(false)];
+const cam=new T.OrthographicCamera();
+function orient(m, t, type){
+ let q=smoother(t/.30);
+ m.pivot.rotation.y=-.16*(1-q)+(m.bad?-.023:0)*q;
+ let falling=m.bad?smoother((t-.42)/.7):0;
+ m.paper.position.set(1.15+.52*falling, -.88*falling,.734+.15*falling);
+ m.paper.rotation.z=-.48*falling;
+ if(type==="B"){m.paper.position.x+=.12*smoother((t-.12)/.3);}
+}
+function camera(viewW,viewH,t,mode){
+ let aspect=viewW/viewH, h=mode==="C"?1.34:mode==="B"?1.92:2.25;
+ let zoom=1+.05*smoother(t/2.5);h/=zoom;
+ cam.left=-h*aspect/2;cam.right=h*aspect/2;cam.top=h/2;cam.bottom=-h/2;
+ cam.near=.1;cam.far=50;
+ const target=new T.Vector3(.78,-.08,.68);
+ let ang=mode==="C"?1.19:mode==="B"?.96:.72;
+ cam.position.set(target.x+5*Math.sin(ang), target.y+1.35,target.z+5*Math.cos(ang));cam.lookAt(target);cam.updateProjectionMatrix();
+}
+gm.onFrame(t=>{
+ renderer.setScissorTest(true);
+ if(variant==="A"){
+  models.forEach((m,i)=>{orient(m,t,"A");let y=(1-i)*H/2;renderer.setViewport(0,y,W,H/2);renderer.setScissor(0,y,W,H/2);camera(W,H/2,t,"A");renderer.render(m.s,cam);});
+ }else if(variant==="B"){
+  const m=models[0];orient(m,t,"B");renderer.setViewport(0,0,W,H);renderer.setScissor(0,0,W,H);camera(W,H,t,"B");renderer.render(m.s,cam);
+ }else{
+  const m=models[0];orient(m,t,"C");renderer.setViewport(0,0,W,H);renderer.setScissor(0,0,W,H);camera(W,H,t,"C");renderer.render(m.s,cam);
+ }
+ renderer.setScissorTest(false);
+});
+</script></body></html>

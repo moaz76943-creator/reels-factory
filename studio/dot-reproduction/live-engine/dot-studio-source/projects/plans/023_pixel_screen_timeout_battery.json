@@ -1,0 +1,181 @@
+{
+  "topic_id": "pixel_screen_timeout_battery",
+  "category": "practical_technology",
+  "viewer_problem": "Phone drains battery while screen remains bright and on unnecessarily",
+  "viewer_action": "On Pixel, choose a comfortable lower brightness and shorter screen timeout if convenient; adaptive brightness can help.",
+  "benefit": "Reduce avoidable display power drain; other factors also affect battery life.",
+  "caveat": "No health claims or exact savings; keep screen legible/accessibility; settings vary by model and OS.",
+  "sources": [
+    {
+      "url": "https://support.google.com/pixelphone/answer/6090612?hl=en",
+      "supports": "Google Pixel reduce screen brightness and use less battery"
+    },
+    {
+      "url": "https://support.google.com/pixelphone/answer/6111557?hl=en",
+      "supports": "Google Pixel screen timeout and adaptive brightness settings"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common real everyday problem"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "specific safe step without unnecessary purchase"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "plausible practical benefit with stated limits"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "official primary consumer guidance verified"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Bright screen. Faster drain.",
+      "visual_event": "Two identical phone models light at visibly different intensity; brighter display consumes illustrative energy more rapidly without numbers.",
+      "surprise": "Display brightness matters.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Dim it. Save battery.",
+      "visual_event": "A real 3D phone display visibly dims, no fabricated percent.",
+      "surprise": "A simple setting can reduce display drain.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "C",
+      "line": "Your screen stays on too long?",
+      "visual_event": "Unused phone remains lit while a matched separate phone fades.",
+      "surprise": "Timeout saves unnecessary on-screen time.",
+      "event_start_s": 0.0,
+      "event_visible_s": 1.2
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Editorial hypothesis only; three distinct actual voiced hook samples and strict observed gate required before selection.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.2,
+  "english_script": "Bright screen. Faster drain. On a Pixel phone, screen brightness is one setting you can change to reduce battery use. Choose a level that is comfortable and easy to read. Adaptive brightness can adjust to the light around you. You can also shorten the screen timeout so an unused display turns off sooner. These changes may help a charge last longer, but your apps and how you use your phone matter too.",
+  "arabic_translation": "شاشة ساطعة، واستهلاك أسرع. في هاتف بيكسل، سطوع الشاشة أحد الإعدادات التي يمكنك تغييرها لتقليل استهلاك البطارية. اختر مستوى مريحاً وسهل القراءة. ويمكن للسطوع التكيفي أن يتغير وفق الضوء المحيط بك. ويمكنك أيضاً تقصير مهلة إطفاء الشاشة لتُطفأ أسرع عندما لا تستخدمها. قد تساعد هذه التعديلات في إطالة مدة الشحنة، لكن تطبيقاتك وطريقة استخدام هاتفك تؤثران أيضاً.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "pixel_screen_timeout_battery_1",
+      "source_id": "twin_display",
+      "visual_state": "two identical portrait phones in contrasting illumination",
+      "observable_event": "brighter and dimmer screens diverge, no measured energy numbers",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.5,
+      "composition_id": "pixel_screen_timeout_battery_2",
+      "source_id": "phone_photo",
+      "visual_state": "generic smartphone on solid indoor desk",
+      "observable_event": "screen state transitions from lit to lower brightness",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 4.5,
+      "end_s": 7.2,
+      "composition_id": "pixel_screen_timeout_battery_3",
+      "source_id": "slider_macro",
+      "visual_state": "3D phone controls, simple post-render slider styling",
+      "observable_event": "control knob moves to lower brightness, brightness fades",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.8,
+      "composition_id": "pixel_screen_timeout_battery_4",
+      "source_id": "readability",
+      "visual_state": "two physical phones in dim and brighter light",
+      "observable_event": "both remain legible at appropriate luminance, no baked-in writing",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.4,
+      "composition_id": "pixel_screen_timeout_battery_5",
+      "source_id": "ambient_light",
+      "visual_state": "phone under changing studio lamp illumination",
+      "observable_event": "adaptive illustrative response gradually changes brightness",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 12.4,
+      "end_s": 15.0,
+      "composition_id": "pixel_screen_timeout_battery_6",
+      "source_id": "timeout",
+      "visual_state": "same generic device displayed idle on stand",
+      "observable_event": "screen gradually turns off after conceptual idle interval",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 15.0,
+      "end_s": 17.7,
+      "composition_id": "pixel_screen_timeout_battery_7",
+      "source_id": "compare_timeout",
+      "visual_state": "two matched idle phones",
+      "observable_event": "one turns off earlier, other stays illuminated",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 17.7,
+      "end_s": 20.4,
+      "composition_id": "pixel_screen_timeout_battery_8",
+      "source_id": "apps",
+      "visual_state": "phone and separate chip/device models",
+      "observable_event": "different app-use illumination patterns without data claims",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 20.4,
+      "end_s": 23.7,
+      "composition_id": "pixel_screen_timeout_battery_9",
+      "source_id": "battery",
+      "visual_state": "generic sealed battery illustration, no opened electronics",
+      "observable_event": "charge indicator represented by safe light state, no percentages",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27.2,
+      "composition_id": "pixel_screen_timeout_battery_10",
+      "source_id": "final",
+      "visual_state": "phone lit comfortably then screen turns off",
+      "observable_event": "complete user action with safe practical conditional result",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual decoded event and unique state; no numerical result claimed or implied beyond primary source."
+    }
+  ],
+  "asset_plan": "Original portrait isolated phones, solid studio walls and simple empty screens; actual Three.js illumination and safe UI overlay (not baked text). No logos, no personal screen, no sharp objects.",
+  "audio_plan": {
+    "voice": "Kokoro-82M am_michael, local native verified",
+    "foley": "CC0 soft plastic selection click and physical stand contact; no music or UI chimes.",
+    "music": "0%",
+    "rights": "CC0 physically motivated source hashes required; not generated music"
+  },
+  "output": "9:16, 1080x1920 30fps master, 94px transparent safe caption, mobile copy <4.85MB",
+  "status": "PLAN_ONLY_ASSETS_REQUIRED",
+  "dedup_scope": "Distinct from existing Dot local topics, Muse/publisher live registry not accessible; do not claim global dedup verified.",
+  "visual_constraints": "No humans, faces, hands, animals, living plants, outside greenery, sharp/dangerous items, logos, baked-in text, flat diagrams/arrows. Motion via real 3D objects and source-licensed photo anchors, no fake measurements."
+}

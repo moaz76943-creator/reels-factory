@@ -1,0 +1,64 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="3">
+<head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;background:#101417;overflow:hidden}canvas{display:block}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js","three/addons/":"./tools/three/package/examples/jsm/"}}</script></head>
+<body><canvas id="stage"></canvas><script type="module">
+import * as THREE from "three";
+import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
+const W=1080,H=1920,renderer=new THREE.WebGLRenderer({canvas:document.querySelector("#stage"),antialias:false});
+renderer.setSize(W,H,false);renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x111518);
+const camera=new THREE.PerspectiveCamera(37,W/H,.1,60);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x191f23,roughness:.68}));
+floor.rotation.x=-Math.PI/2;scene.add(floor);scene.add(new THREE.HemisphereLight(0xa3c8dc,0x25282b,1.7));
+const key=new THREE.DirectionalLight(0xffffff,2.0);key.position.set(-3,7,3);scene.add(key);
+const size=new THREE.Vector3(3.8,.50,2.6);
+const geom=new RoundedBoxGeometry(size.x,size.y,size.z,3,.075);
+const material=new THREE.ShaderMaterial({
+ uniforms:{halfDim:{value:size.clone().multiplyScalar(.5)},absorb:{value:new THREE.Vector3(.43,.035,.31)},eyeLocal:{value:new THREE.Vector3()},basis:{value:new THREE.Matrix3()}},
+ vertexShader:`varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+ fragmentShader:`
+ uniform vec3 halfDim,absorb,eyeLocal;uniform mat3 basis;
+ varying vec3 p,n;
+ vec3 studio(vec3 d){
+  d=normalize(d);
+  float strip=exp(-pow((abs(d.x+.15)-.46)*8.,2.))*smoothstep(.1,.48,d.y);
+  float soft=exp(-pow((d.y-.58)*5.,2.))*exp(-pow(d.z*1.5,2.));
+  float rim=exp(-pow((d.z+.75)*11.,2.))*smoothstep(-.1,.5,d.y);
+  float base=.055+.075*max(0.,d.y);
+  return vec3(base)+strip*vec3(1.15,1.20,1.25)+soft*vec3(.75,.79,.80)+rim*vec3(.38,.43,.47);
+ }
+ void main(){
+  vec3 N=normalize(n);vec3 I=normalize(p-eyeLocal);
+  vec3 T=refract(I,N,1./1.52);
+  // Analytic slab intersection: distance from entry to the opposing face.
+  vec3 eps=sign(T)*max(abs(T),vec3(.0001));
+  vec3 bound=mix(-halfDim,halfDim,step(0.,eps));
+  vec3 dist=max((bound-p)/eps,vec3(.005));
+  float lengthInside=min(min(dist.x,dist.y),dist.z);
+  vec3 exitP=p+T*lengthInside;
+  vec3 ratio=abs(exitP/halfDim),exitN=vec3(0.);
+  if(ratio.x>=ratio.y&&ratio.x>=ratio.z)exitN.x=sign(exitP.x);
+  else if(ratio.y>=ratio.z)exitN.y=sign(exitP.y);else exitN.z=sign(exitP.z);
+  vec3 tout=refract(T,-exitN,1.52);
+  if(length(tout)<.05)tout=reflect(T,exitN);
+  float f=.042+.958*pow(1.-max(0.,dot(N,-I)),5.);
+  vec3 attenuation=exp(-absorb*lengthInside);
+  vec3 transmitted=studio(basis*tout)*attenuation;
+  vec3 reflected=studio(basis*reflect(I,N));
+  vec3 col=mix(transmitted,reflected,f);
+  gl_FragColor=vec4(col,1.);
+  #include <colorspace_fragment>
+ }`
+});
+const glass=new THREE.Mesh(geom,material);glass.position.set(0,.27,0);scene.add(glass);
+const pool=new THREE.Mesh(new THREE.PlaneGeometry(4.3,3.1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:"varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 q;void main(){float r=length((q-.5)*2.);gl_FragColor=vec4(.01,.015,.018,.6*(1.-smoothstep(.55,1.,r)));}"}));pool.rotation.x=-Math.PI/2;pool.position.y=.002;scene.add(pool);
+const s=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const u=s(t/2.5);camera.position.set(.2,6.3-4.8*u,8.2+1.5*u);camera.lookAt(0,.38,0);
+ glass.rotation.y=-.5+.65*u;glass.updateMatrixWorld(true);material.uniforms.eyeLocal.value.copy(glass.worldToLocal(camera.position.clone()));
+ material.uniforms.basis.value.setFromMatrix4(glass.matrixWorld);
+ renderer.render(scene,camera);
+});
+gm.log('QUALITATIVE 3D slab path absorption test; not measured glass data.');
+</script></body></html>

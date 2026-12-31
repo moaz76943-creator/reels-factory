@@ -1,0 +1,194 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="26.0" data-hook="A"><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#526875,#23313e 60%,#10181f)}canvas{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:2}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1;transform-origin:center}#tag{position:absolute;z-index:3;top:90px;right:90px;color:white;font:600 26px Arial;letter-spacing:2px}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><img class="photo" id="washer" src="projects/cold_wash_energy/work/washer-product.png"><img class="photo" id="detergent" src="projects/cold_wash_energy/work/washer-detergent.png"><img class="photo" id="label" src="projects/cold_wash_energy/work/washer-label.png"><img class="photo" id="selector" src="projects/cold_wash_energy/work/washer-selector.png"><img class="photo" id="swatches" src="projects/cold_wash_energy/work/washer-swatches.png"><img class="photo" id="detergentBack" src="projects/cold_wash_energy/work/washer-detergent-back.png"><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920,r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+r.setPixelRatio(Math.min(1,window.devicePixelRatio||1));r.setSize(W,H,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,100);
+const pmrem=new T.PMREMGenerator(r),envRoom=new RoomEnvironment();
+const reflectiveEnv=pmrem.fromScene(envRoom,.12).texture;envRoom.dispose();pmrem.dispose();
+scene.add(new T.HemisphereLight(0xe2f1ff,0x24313e,1.6));function lamp(c,i,p){const l=new T.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}lamp(0xffecd2,2.3,[-4,6,5]);lamp(0x9adaff,1.7,[4,2,-3]);
+const mat=(c,rough=.4,metal=.1)=>new T.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
+const white=mat(0xe8e7e2,.4,.05),chrome=mat(0x9aaab4,.38,.38),rubber=mat(0x27343d,.67,.1),drumMat=mat(0x536675,.42,.3);
+const clothMats=[mat(0x9eb6cc,.86,0),mat(0xd5d6cc,.95,0),mat(0x3f7182,.85,0)];
+const cool=new T.MeshStandardMaterial({color:0x50c5e8,emissive:0x10405a,emissiveIntensity:.28,transparent:true,opacity:.67,roughness:.34,depthWrite:false,side:T.DoubleSide});
+const warm=new T.MeshStandardMaterial({color:0xffa34f,emissive:0xa84b18,emissiveIntensity:.42,transparent:true,opacity:.68,roughness:.4,depthWrite:false,side:T.DoubleSide});
+function mesh(g,geo,m,x=0,y=0,z=0){const a=new T.Mesh(geo,m);a.position.set(x,y,z);g.add(a);return a}
+function box(g,w,h,d,x,y,z,m,rad=.035){return mesh(g,rad>.02?new RoundedBoxGeometry(w,h,d,2,rad):new T.BoxGeometry(w,h,d),m,x,y,z)}
+function ring(g,radius,tube,y,z,material){return mesh(g,new T.TorusGeometry(radius,tube,10,48),material,0,y,z)}
+function machine(x,y,isHot){
+ const g=new T.Group();scene.add(g);g.position.set(x,y,0);
+ const chassis=new T.Group();g.add(chassis);
+ box(chassis,1.64,.14,.68,0,-.82,0,white,.08);box(chassis,1.64,.22,.68,0,.77,0,white,.06);box(chassis,.13,1.5,.68,-.75,-.02,0,white,.06);box(chassis,.13,1.5,.68,.75,-.02,0,white,.06);
+ box(chassis,1.48,1.50,.10,0,0,-.40,white,.04);
+ const panel=box(chassis,1.40,.075,.05,0,.76,.38,rubber,.018);
+ const knob=mesh(chassis,new T.CylinderGeometry(.095,.095,.08,24),chrome,.54,.75,.43);knob.rotation.x=Math.PI/2;
+ const back=mesh(g,new T.CylinderGeometry(.63,.63,.44,48,1,true),drumMat,0,-.10,0);back.rotation.x=Math.PI/2;back.material.side=T.DoubleSide;
+ const drum=new T.Group();g.add(drum);drum.position.set(0,-.10,.045);
+ ring(drum,.59,.028,0,.30,chrome);ring(drum,.59,.028,0,-.16,chrome);
+ for(let k=0;k<14;k++){const a=k*Math.PI*2/14;const rib=box(drum,.025,.025,.43,.55*Math.cos(a),.55*Math.sin(a),.03,chrome,.008);rib.rotation.z=a;}
+ const clothing=new T.Group();drum.add(clothing);
+ const fabrics=[];
+ for(let k=0;k<6;k++){
+  const a=k*Math.PI*2/6;const geo=new T.PlaneGeometry(.43,.34,14,10),pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++){let x=pos.getX(i),y=pos.getY(i);pos.setZ(i,.055*Math.sin(19*x+2*k)*Math.cos(14*y)+.065*Math.sin(8*x+13*y+k));}
+  geo.computeVertexNormals();clothMats[k%3].side=T.DoubleSide;const o=mesh(clothing,geo,clothMats[k%3],.24*Math.cos(a),.25*Math.sin(a),.045+(k%2)*.09);
+  o.rotation.set(.45+k*.32,.19*k,a);fabrics.push(o);
+ }
+ ring(g,.65,.058,-.10,.38,rubber);
+ const door=ring(g,.69,.04,-.10,.43,chrome);
+ const water=mesh(g,new T.SphereGeometry(.57,32,20,0,Math.PI*2,Math.PI*.5,Math.PI*.5),isHot?warm:cool,0,-.10,.25);water.scale.set(1,.60,.34);
+ // Enclosed heat jacket shown in the base as an illustrative thermal block; no exposed wiring.
+ const jacketBase=box(g,1.15,.22,.48,0,-.70,.10,rubber,.035);
+ const therm=new T.MeshStandardMaterial({color:isHot?0xf99b56:0x577480,emissive:isHot?0xa7470e:0x10242f,emissiveIntensity:isHot?.25:0,roughness:.5});
+ const heating=box(g,1.05,.12,.42,0,-.66,.13,therm,.025);
+ // Sealed heating chamber, exposed only in conceptual cutaway.
+ box(g,.45,.09,.39,.99,.34,.06,rubber,.022);
+ box(g,.45,.09,.39,.99,-.58,.06,rubber,.022);
+ for(const sign of [-1,1])box(g,.07,.89,.40,.99+.19*sign,-.12,.06,rubber,.019);
+ box(g,.34,.84,.06,.99,-.12,-.12,rubber,.021);
+ const shellGlass=new T.MeshStandardMaterial({color:0x9cc5d7,transparent:true,opacity:.20,roughness:.3,depthWrite:false});
+ box(g,.35,.83,.025,.99,-.12,.37,shellGlass,.014);
+ const innerHeat=box(g,.27,.65,.25,.99,-.15,.18,therm,.06);
+ const collar=box(g,.40,.11,.44,.99,-.61,.03,chrome,.028);
+ 
+ let thermal=new T.Group();g.add(thermal);const dots=new T.InstancedMesh(new T.SphereGeometry(.024,7,5),isHot?new T.MeshStandardMaterial({color:0xffb369,emissive:0xb43c09,emissiveIntensity:.4}):mat(0x79d8ea,.45,.02),28);thermal.add(dots);
+ return{g,drum,clothing,fabrics,water,thermal,dots,heating,innerHeat,therm,isHot,chassis,door};
+}
+const hot=machine(0,1.0,true),cold=machine(0,-1.0,false),tmp=new T.Object3D();
+const clamp=x=>Math.max(0,Math.min(1,x));
+function motion(o,t){
+ o.drum.rotation.z=-t*2.6;o.clothing.rotation.z=.18*Math.sin(4*t);
+ o.water.scale.y=.60+.045*Math.sin(t*5);if(o.isHot){o.water.material.color.setRGB(.25+.75*clamp(t/.55),.58+.04*clamp(t/.55),.73-.42*clamp(t/.55));}o.fabrics.forEach((f,i)=>{f.rotation.x=.45+i*.32+.35*Math.sin(3*t+i);f.rotation.y=.19*i+.35*Math.sin(2.7*t-i);});o.water.rotation.z=.065*Math.sin(t*4);
+ if(o.isHot)o.therm.emissiveIntensity=.45+1.35*clamp(t/.45);
+ for(let k=0;k<28;k++){const u=(k/28+t*(o.isHot?.85:.44))%1;const phase=k*2.4;tmp.position.set(.51*Math.sin(phase)*(.8-.3*u),-.60+u*.43,.15+.16*Math.cos(phase));tmp.scale.setScalar(.5+.5*u);tmp.updateMatrix();o.dots.setMatrixAt(k,tmp.matrix)}
+ o.dots.instanceMatrix.needsUpdate=true;
+}
+
+
+// Independent physical props and events, not repeated image pans.
+const floor=mat(0x4e5860,.88,.06);
+const fabricGroup=new T.Group();scene.add(fabricGroup);
+function fold(g,m,w,h,x,y,z,phase=0){
+ const geo=new T.PlaneGeometry(w,h,24,18),a=geo.attributes.position;
+ for(let i=0;i<a.count;i++){
+  const X=a.getX(i),Y=a.getY(i);
+  a.setZ(i,.058*Math.sin(X*12+phase)*Math.cos(Y*11)+.055*Math.sin(Y*5+phase));
+ }
+ geo.computeVertexNormals();m.side=T.DoubleSide;
+ const f=mesh(g,geo,m,x,y,z);f.rotation.x=-Math.PI/2+.15;return f;
+}
+const tray=box(fabricGroup,1.70,.10,1.05,0,-.42,0,floor,.045);
+const bundles=[];
+const texturePixels=new Uint8Array(128*128*4);
+for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+ let n=(Math.sin(x*3.123+y*8.123)*43758.5453)%1,word=150+28*Math.sin(x*2.20)*Math.sin(y*2.07)+35*Math.abs(n);
+ let i=(y*128+x)*4;texturePixels[i]=texturePixels[i+1]=texturePixels[i+2]=word;texturePixels[i+3]=255;
+}
+const fabricTex=new T.DataTexture(texturePixels,128,128);fabricTex.needsUpdate=true;fabricTex.wrapS=fabricTex.wrapT=T.RepeatWrapping;fabricTex.repeat.set(3,3);
+const fabricMats=[0x233e59,0xb7a68b,0xd4d0c7].map(c=>new T.MeshStandardMaterial({color:c,map:fabricTex,roughness:1,metalness:0,side:T.DoubleSide}));
+for(let i=0;i<3;i++){
+ let g=new T.Group();fabricGroup.add(g);
+ let m=fabricMats[i];box(g,1.20,.15,.75,0,0,0,m,.065);
+ fold(g,m,1.19,.73,0,.07,0,i*.9);
+ box(g,1.16,.018,.025,0,-.025,.379,m,.005);
+ bundles.push(g);
+}
+const samples=new T.Group();scene.add(samples);
+const stainMat=new T.MeshStandardMaterial({color:0x805e46,roughness:1,metalness:0,transparent:true,opacity:.7,side:T.DoubleSide});
+const lightcloth=mat(0xbab2a0,.94,0);
+const darkcloth=mat(0x2b4f69,.96,0);
+const aSample=new T.Group(),bSample=new T.Group();samples.add(aSample,bSample);
+aSample.position.z=-.65;bSample.position.z=.65;
+for(const [g,m] of [[aSample,fabricMats[1]],[bSample,fabricMats[0]]]){
+ box(g,1.26,.13,.96,0,0,0,m,.055);fold(g,m,1.25,.93,0,.073,0,.6);
+}
+const streak=mesh(aSample,new T.CircleGeometry(.18,28),stainMat,-.10,.15,.04);streak.rotation.x=-Math.PI/2;streak.scale.set(1.45,.90,1);
+const speck=mesh(aSample,new T.CircleGeometry(.055,18),stainMat,.07,.156,.17);speck.rotation.x=-Math.PI/2;
+const bottleGroup=new T.Group();scene.add(bottleGroup);
+box(bottleGroup,.88,1.26,.44,0,0,0,white,.16);
+box(bottleGroup,.56,.34,.39,0,.67,0,white,.13);
+mesh(bottleGroup,new T.CylinderGeometry(.19,.20,.22,36),rubber,0,.90,0);
+const backLabel=box(bottleGroup,.62,.64,.021,0,-.05,.231,mat(0xced9d9,.93,0),.02);
+const knobGroup=new T.Group();scene.add(knobGroup);
+box(knobGroup,2.3,1.65,.15,0,0,-.14,mat(0x4e5d67,.43,.65),.075);
+const dial=new T.Group();knobGroup.add(dial);
+const steelPixels=new Uint8Array(256*256*4);
+for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+ const a=Math.atan2(y-128,x-128),rr=Math.hypot(x-128,y-128);
+ const grain=103+32*Math.sin(a*115+rr*.11)+19*Math.sin(rr*2.9+a*49)+10*Math.sin(a*231);
+ let i=(y*256+x)*4;steelPixels[i]=grain;steelPixels[i+1]=grain+4;steelPixels[i+2]=grain+8;steelPixels[i+3]=255;
+}
+const steelTex=new T.DataTexture(steelPixels,256,256);steelTex.needsUpdate=true;steelTex.magFilter=T.LinearFilter;
+const dialMat=new T.MeshPhysicalMaterial({color:0x7c8b93,map:steelTex,roughness:.28,metalness:.88,clearcoat:.25,envMapIntensity:.72});
+const dialbody=mesh(dial,new T.CylinderGeometry(.57,.59,.32,64),dialMat,0,0,.17);dialbody.rotation.x=Math.PI/2;mesh(dial,new T.TorusGeometry(.565,.018,10,64),mat(0x657680,.29,.8),0,0,.326);
+box(dial,.045,.20,.025,0,.40,.345,rubber,.007);
+const leds=[];
+for(let i=0;i<7;i++){
+ let a=-Math.PI*.76+i*Math.PI*1.52/6;
+ leds.push(mesh(knobGroup,new T.SphereGeometry(.038,12,8),new T.MeshStandardMaterial({color:0x879ca7,emissive:0x123542,emissiveIntensity:.12}),.80*Math.sin(a),.80*Math.cos(a),.012));
+}
+const pics=[...document.querySelectorAll('img.photo')];
+// Keep every image decoded and resident before the first frame.
+gm.wait(Promise.all(pics.map(e=>e.decode())));
+const tag=document.getElementById('tag');
+function photo(e,p,zoom=.12,dy=0,dx=0){
+ e.style.opacity='1'; if(e===detergent)e.style.objectPosition="right center";
+ e.style.transform='scale('+(1.03+zoom*p)+') translate('+dx*p+'px,'+dy*p+'px)';
+ tag.style.opacity='0';
+}
+function reset(){
+ for(const e of pics){e.style.opacity='0';e.style.transform='scale(1.03)';}
+ tag.style.opacity='1';scene.environment=null;hot.g.visible=cold.g.visible=false;fabricGroup.visible=samples.visible=bottleGroup.visible=knobGroup.visible=false;
+ for(const o of [hot,cold]){o.g.scale.setScalar(1);o.g.rotation.set(0,0,0);o.g.position.set(0,0,0);o.chassis.visible=true;o.drum.visible=true;}
+}
+function twin(t){
+ let p=clamp(t/2.3);hot.g.visible=cold.g.visible=true;
+ motion(hot,t);motion(cold,t);hot.g.position.set(0,1.0,0);cold.g.position.set(0,-1.0,0);
+ hot.g.rotation.y=.12-.07*p;cold.g.rotation.y=.12-.07*p;
+ cam.position.set(.85-.30*p,.22,7.9-.35*p);cam.lookAt(.15,0,0);
+}
+gm.onFrame(t=>{
+ reset();let p;
+ if(t<2.0){twin(t);}
+ else if(t<3.85){p=clamp((t-2.0)/1.85);photo(washer,p,.12,-50,0);}
+ else if(t<5.95){
+  p=clamp((t-3.85)/2.1);hot.g.visible=true;motion(hot,t-3.85+.27);hot.g.rotation.y=.27+.20*p;
+  cam.position.set(2.1-.35*p,.25,3.55-.2*p);cam.lookAt(.64,-.24,0);
+ }else if(t<7.25){
+  p=clamp((t-5.95)/1.3);cold.g.visible=true;motion(cold,t-5.95);cold.chassis.visible=false;
+  cold.g.rotation.y=.10+.25*p;cam.position.set(.35+.15*p,.25,3.5-.18*p);cam.lookAt(0,-.03,0);
+ }else if(t<9.35){
+  p=clamp((t-7.25)/2.1);fabricGroup.visible=true;fabricGroup.rotation.y=-.42+.56*p;
+  for(let i=0;i<bundles.length;i++){
+   let q=clamp((p-.02*i)*2.8);bundles[i].position.y=-.29+i*.155+(.82+.18*i)*(1-q)*(1-q);
+   bundles[i].rotation.z=.2*(1-q)*(i-1);
+  }
+  cam.position.set(1.4-.85*p,2.3,4.3-.45*p);cam.lookAt(0,.20,0);
+ }else if(t<11.55){
+  p=clamp((t-9.35)/2.2);photo(detergent,p,.12,-45,-22);
+ }else if(t<14.75){
+  p=clamp((t-11.55)/1.55);
+  if(t<13.10){photo(swatches,p,.11,-10,0);}
+  else{p=clamp((t-13.10)/1.65);samples.visible=true;samples.rotation.y=.11-.12*p;
+  aSample.rotation.y=-.10+.15*p;bSample.rotation.y=.10-.15*p;
+  bSample.position.y=.15*Math.sin(Math.PI*p);
+  cam.position.set(.35-.18*p,4.65,2.2-.22*p);cam.lookAt(0,0,0);}
+ }else if(t<16.45){
+  p=clamp((t-14.75)/1.7);photo(label,p,.15,-24,10);
+ }else if(t<18.15){
+  p=clamp((t-16.45)/1.7);photo(detergentBack,p,.12,-24,6);
+ }else if(t<20.0){
+  p=clamp((t-18.15)/1.85);photo(selector,p,.10,-35,-10);
+ }else if(t<22.60){
+  p=clamp((t-20)/2.6);knobGroup.visible=true;scene.environment=reflectiveEnv;knobGroup.rotation.y=.21-.20*p;
+  let q=clamp((p-.035)*2.0);q=q*q*(3-2*q);dial.rotation.z=-1.4+2.10*q;
+  leds.forEach((l,i)=>{l.material.emissiveIntensity=i===3?2.2*(1-q):i===4?2.2*q:.08;l.material.emissive.setHex(i===4?0x2aadf8:0x5a929c);l.material.color.setHex(i===4?0x89dfff:0x879ca7)});
+  cam.position.set(2.1-.85*p,1.0-.30*p,4.6-.30*p);cam.lookAt(0,.05,0);
+ }else{
+  p=clamp((t-22.6)/3.4);cold.g.visible=true;motion(cold,t-22.6+.3);cold.g.rotation.y=.36-.55*p;
+  cam.position.set(1.25-.9*p,.65,5.1-.46*p);cam.lookAt(.15,-.05,0);
+ }
+ r.render(scene,cam);
+});
+</script></body></html>

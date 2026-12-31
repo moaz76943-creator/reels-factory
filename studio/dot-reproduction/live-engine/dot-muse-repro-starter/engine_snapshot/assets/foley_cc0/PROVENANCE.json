@@ -1,0 +1,53 @@
+[
+  {
+    "path": "assets/foley_cc0/impactSoft_heavy_000.ogg",
+    "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+    "license": "CC0-1.0",
+    "creator": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/impact-sounds/impactSoft_heavy_000.ogg",
+    "type": "physical_impact",
+    "review": "library benchmark 2026-12-26; single-file hash matched; not musical"
+  },
+  {
+    "path": "assets/foley_cc0/impactWood_medium_000.ogg",
+    "sha256": "1723a9fd25103ed41af06054814e84e65f4a772bac86ab2dc927da93d9592ff5",
+    "license": "CC0-1.0",
+    "creator": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/impact-sounds/impactWood_medium_000.ogg",
+    "type": "physical_impact",
+    "review": "library benchmark 2026-12-26; single-file hash matched; not musical"
+  },
+  {
+    "path": "assets/foley_cc0/impactGlass_light_000.ogg",
+    "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f",
+    "license": "CC0-1.0",
+    "creator": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/impact-sounds/impactGlass_light_000.ogg",
+    "type": "physical_impact",
+    "review": "Mirror CC0 metadata and exact file SHA matched; official archive fetch returned non-ZIP, prior pack provenance preserved. Glass contact only."
+  },
+  {
+    "path": "assets/foley_cc0/impactMetal_light_000.ogg",
+    "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d",
+    "license": "CC0-1.0",
+    "creator": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/impact-sounds/impactMetal_light_000.ogg",
+    "type": "physical_impact",
+    "review": "CC0 pack indexed SHA exactly matched. Use only physical contact, not transitional whoosh."
+  },
+  {
+    "path": "assets/foley_cc0/joseph-water-drops-1385-excerpt.wav",
+    "sha256": "f37454dd1a9677d3edcd6d773a23b3d29497678df42ba223855824be30b527f0",
+    "license": "CC0-1.0",
+    "creator": "Joseph Sardin",
+    "source": "https://bigsoundbank.com/drops-of-water-2-s1385.html",
+    "download": "https://bigsoundbank.com/UPLOAD/ogg/1385.ogg?v=d",
+    "source_sha256": "1a041d9ba840430cd07b2de063770558d3adf64e7263e7b69d03af24c2b6e7b4",
+    "type": "physical_impact",
+    "review": "Author page verified CC0 for commercial use, actual water droplets recording, 7.40\u20138.00s excerpt with short edge fades; no music."
+  }
+]

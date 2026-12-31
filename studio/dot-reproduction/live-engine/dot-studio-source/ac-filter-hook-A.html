@@ -1,0 +1,179 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.7" data-hook="A"><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 45% 35%,#536475 0%,#24313e 42%,#10151d 85%)}canvas{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:2}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1;transform-origin:center;}
+.filterpiece{position:absolute;left:0;top:9%;width:100%;height:auto;z-index:1;display:none;transform-origin:center;filter:drop-shadow(0 15px 13px #28262455)}
+#dirtyPhoto{clip-path:polygon(1% 13%,82% 3%,96% 39%,11% 50%);}
+#cleanPhoto{clip-path:polygon(2% 54%,86% 44%,100% 80%,14% 95%);}
+#wall{position:absolute;inset:0;display:none;background:radial-gradient(ellipse at 40% 25%,#f4eee4,#c2b7a3);z-index:0}
+#demo{position:absolute;z-index:3;left:714px;top:174px;font:600 25px Montserrat,Arial,sans-serif;letter-spacing:2px;color:white;opacity:.85;display:none}
+.ribbon{position:absolute;z-index:3; width:27px;height:250px;background:linear-gradient(90deg,#c6e6ed,#f6fbf9,#bdccd2);left:420px;top:930px;transform-origin:top center;border-radius:3px 3px 13px 13px;display:none;box-shadow:0 5px 9px #40454c35;}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><div id="wall"></div><img class="photo" id="exterior" src="projects/ac_filter_efficiency/work/ac-exterior.png"><img class="filterpiece" id="dirtyPhoto" src="projects/ac_filter_efficiency/work/ac-filter-pair.png"><img class="filterpiece" id="cleanPhoto" src="projects/ac_filter_efficiency/work/ac-filter-pair.png"><canvas id="scene"></canvas><div id="demo">ILLUSTRATION</div><div id="ribbon" class="ribbon"></div><script type="module">
+import * as T from 'three';
+import {MeshoptDecoder} from './tools/meshopt-lab/node_modules/meshoptimizer/meshopt_decoder.mjs';
+import {RoundedBoxGeometry} from './tools/three/package/examples/jsm/geometries/RoundedBoxGeometry.js';
+const L=1080,H=1920, renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:false,alpha:true});
+renderer.setPixelRatio(Math.min(1,window.devicePixelRatio||1));renderer.setSize(L,H,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.91;
+const scene=new T.Scene();scene.background=null;
+const camera=new T.PerspectiveCamera(36,L/H,.1,100);
+function lamp(color,intensity,pos){const a=new T.DirectionalLight(color,intensity);a.position.set(...pos);scene.add(a);}
+scene.add(new T.HemisphereLight(0xd8eaff,0x253041,1.1));lamp(0xfff1d6,2.0,[1,5,5]);lamp(0x76baff,1.5,[-4,2,-4]);lamp(0xe3eff3,.75,[4,1,1]);
+const mat=(color,roughness,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const shell=mat(0xe2e1d9,.38,.04),rim=mat(0x45535d,.5,.25),rubber=mat(0x252c31,.75),paper=mat(0xd7cead,.92),dirty=mat(0x7d715a,.93),mesh=mat(0x35464d,.5,.4),copper=mat(0xc9905f,.36,.7);
+const rig=new T.Group();scene.add(rig);
+function box(parent,w,h,d,x,y,z,m,r=.03){const a=new T.Mesh(r>.02?new RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d),m);a.position.set(x,y,z);parent.add(a);return a;}
+const housing=new T.Group();rig.add(housing);
+// Offline one-time CPU Boolean output: no CSG computation during rendering.
+const base64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+gm.wait(Promise.all([MeshoptDecoder.ready,fetch('projects/ac_filter_efficiency/housing.meshopt.json').then(r=>{if(!r.ok)throw Error('packed housing missing');return r.json()})]).then(([,g])=>{
+ const geometry=new T.BufferGeometry();
+ for(const [name,attr] of Object.entries(g.attributes)){
+   const a=new Uint8Array(attr.count*attr.size);
+   MeshoptDecoder.decodeVertexBuffer(a,attr.count,attr.size,base64(attr.data));
+   geometry.setAttribute(name,new T.BufferAttribute(new Float32Array(a.buffer),attr.itemSize,attr.normalized));
+ }
+ const idx=new Uint8Array(4*g.index.count);
+ MeshoptDecoder.decodeIndexSequence(idx,g.index.count,4,base64(g.index.data));
+ geometry.setIndex(new T.BufferAttribute(new Uint32Array(idx.buffer),1));
+ for(const group of g.groups) geometry.addGroup(group.start,group.count,group.materialIndex);
+ housing.add(new T.Mesh(geometry,shell));
+}));
+const cover=new T.Group();rig.add(cover);box(cover,2.54,.16,1.25,0,.48,0,shell,.065);
+box(cover,2.51,.76,.13,0,.10,.56,shell,.05);
+box(cover,2.38,.035,.018,0,-.245,.628,rim,.01);
+box(cover,.29,.105,.026,1.02,-.10,.629,rim,.024);
+for(let i=0;i<14;i++)box(cover,.10,.024,.012,-1.05+i*.16,.57,.02,rim,.009);
+const louvres=new T.Group();rig.add(louvres);
+box(louvres,2.30,.07,.13,0,-.46,.605,rubber,.015);
+box(louvres,2.30,.07,.13,0,-.20,.605,rubber,.015);
+for(let i=0;i<14;i++) box(louvres,.12,.24,.11,-1.01+i*.155,-.32,.61,rim,.018);
+function filter(m){
+ const f=new T.Group();rig.add(f);box(f,2.16,.07,.10,0,.05,.48,rim);box(f,2.16,.07,.10,0,.05,-.48,rim);
+ for(let side of [-1,1])box(f,.10,.08,.89,side*1.03,.05,0,rim);
+ const points=[];for(let i=0;i<=48;i++){let x=-.97+i*1.94/48,y=i%2===0?.14:-.05;points.push(new T.Vector2(x,y))}
+ const shape=new T.Shape();shape.moveTo(points[0].x,points[0].y);
+ for(let i=1;i<points.length;i++)shape.lineTo(points[i].x,points[i].y);
+ for(let i=points.length-1;i>=0;i--)shape.lineTo(points[i].x,points[i].y-.018);
+ shape.closePath();const g=new T.ExtrudeGeometry(shape,{depth:.88,bevelEnabled:false});const pleats=new T.Mesh(g,m);pleats.position.z=-.44;f.add(pleats);return f;
+}
+const clean=filter(paper),clog=filter(dirty);
+const coils=new T.Group();rig.add(coils);
+const fins=new T.InstancedMesh(new T.BoxGeometry(.017,.56,.62),mesh,40);
+const fio=new T.Object3D();for(let i=0;i<40;i++){fio.position.set(-.98+i*.050,-.13,-.12);fio.updateMatrix();fins.setMatrixAt(i,fio.matrix)}coils.add(fins);
+for(let i=0;i<3;i++){const pipe=new T.Mesh(new T.CylinderGeometry(.027,.027,2.04,12),copper);pipe.rotation.z=Math.PI/2;pipe.position.set(0,-.3+i*.16,.11);coils.add(pipe)}
+const dust=new T.Group();clog.add(dust);let seed=11;
+const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const crumb=new T.IcosahedronGeometry(.018,0);const flecks=new T.InstancedMesh(crumb,mat(0x696456,.99),950),dummy=new T.Object3D();
+for(let i=0;i<950;i++){let x=-.94+1.88*rand(),z=-.40+.8*rand(),y=.18+rand()*.018;dummy.position.set(x,y,z);dummy.scale.set(.6+rand()*2,.25+rand()*.5,.7+rand()*2);dummy.rotation.set(rand()*3,rand()*3,rand()*3);dummy.updateMatrix();flecks.setMatrixAt(i,dummy.matrix)}dust.add(flecks);
+const clamp=x=>Math.max(0,Math.min(1,x));const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+
+const el=id=>document.getElementById(id),photo=el('exterior'),dp=el('dirtyPhoto'),cp=el('cleanPhoto'),wall=el('wall'),demo=el('demo'),ribbon=el('ribbon');
+gm.wait(Promise.all([...document.images].map(im=>im.decode())));
+const sparkMat=new T.MeshStandardMaterial({color:0x8dd8ed,emissive:0x195166,roughness:.32,transparent:true,opacity:.87});
+const airflow=new T.Group();scene.add(airflow);
+const flow=new T.InstancedMesh(new T.SphereGeometry(.025,7,5),sparkMat,64);airflow.add(flow);
+const guide=new T.Group();scene.add(guide);
+const book=new T.Group();guide.add(book);
+box(book,1.24,.12,1.02,0,0,0,mat(0x415f72,.55),.04);
+const pages=new T.Group();book.add(pages);box(pages,.58,.10,.93,-.30,.10,0,mat(0xf0e8d8,.85),.025);
+const leaf=new T.Group();leaf.position.set(0,.15,0);pages.add(leaf);
+box(leaf,.57,.035,.90,.285,.015,0,mat(0xf1ebdf,.88),.02);
+box(pages,.58,.10,.93,.30,.10,0,mat(0xf0e8d8,.85),.025);
+const service=new T.Group();scene.add(service);
+box(service,1.2,.65,.65,0,.12,0,mat(0x314655,.56),.08);
+box(service,1.1,.10,.58,0,.49,0,mat(0x3c566a,.52),.035);
+box(service,.25,.15,.10,0,.44,.33,rim,.025);
+box(service,.4,.11,.12,0,.61,0,rim,.036);
+const shapes=new T.Group();scene.add(shapes);
+function frameModel(x,y,sz,pleated){
+ const g=new T.Group();g.position.set(x,y,0);g.scale.setScalar(sz);shapes.add(g);
+ box(g,1.6,.10,.15,0,0,.58,rim,.02);box(g,1.6,.10,.15,0,0,-.58,rim,.02);
+ for(let sign of [-1,1])box(g,.10,.1,1.08,sign*.75,0,0,rim,.018);
+ const bars=new T.InstancedMesh(new T.BoxGeometry(.013,.018,1.08),pleated?paper:mesh,64);
+ const ob=new T.Object3D();for(let i=0;i<64;i++){ob.position.set(-.72+i*.0228,.021,0);ob.updateMatrix();bars.setMatrixAt(i,ob.matrix)}g.add(bars);
+ if(!pleated){const cross=new T.InstancedMesh(new T.BoxGeometry(1.4,.018,.013),mesh,48);for(let i=0;i<48;i++){ob.position.set(0,.026,-.54+i*.023);ob.updateMatrix();cross.setMatrixAt(i,ob.matrix)}g.add(cross);}
+ return g;
+}
+const washable=frameModel(0,.1,1,false),replaceable=frameModel(0,.1,1,true);
+const droplets=new T.InstancedMesh(new T.SphereGeometry(.045,9,6),new T.MeshStandardMaterial({color:0x93d9f2,metalness:.15,roughness:.16,transparent:true,opacity:.8}),30);scene.add(droplets);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const show=(o,b)=>o.style.display=b?'block':'none';
+function camTo(x,y,z,tx=0,ty=.35,tz=0){camera.position.set(x,y,z);camera.lookAt(tx,ty,tz);}
+function reset(){
+ for(const o of [photo,dp,cp,wall,demo,ribbon])show(o,false);
+ for(const o of [rig,airflow,guide,service,shapes,droplets])o.visible=false;
+ for(const o of [housing,louvres,cover,coils,clog,clean])o.visible=true;
+ rig.position.set(0,0,0);rig.rotation.set(-.08,.2,-.16);rig.scale.setScalar(1);
+ cover.position.set(0,0,0);cover.rotation.set(0,0,0);
+ clog.position.set(0,.2,.04);clog.rotation.set(0,0,0);clean.position.set(0,.2,.04);clean.rotation.set(0,0,0);
+ coils.position.set(0,.06,.05);
+ guide.position.set(0,0,0);guide.rotation.set(0,0,0);book.rotation.set(0,0,0);leaf.rotation.set(0,0,0);
+ service.position.set(0,0,0);service.rotation.set(0,0,0);service.scale.setScalar(1);
+ washable.position.set(0,.1,0);replaceable.position.set(0,.1,0);washable.rotation.set(0,0,0);replaceable.rotation.set(0,0,0);washable.scale.setScalar(1);replaceable.scale.setScalar(1);
+}
+function cutaway(p,swap=0){
+ rig.visible=true;show(demo,true);
+ cover.position.set(0,1.06*p,-.70*p);cover.rotation.x=-.5*p;
+ clog.position.set(-2.7*swap,.20+.64*p,.04);clean.position.set(2.7*(1-swap),.20+.64*p,.04);
+ clean.visible=swap>0;clog.visible=swap<.995;coils.position.y=.06+.20*p;
+}
+function photoPair(p,kind){
+ show(wall,true);show(dp,true);show(cp,true);
+ if(kind==='reveal'){
+   dp.style.transform='translateY('+Math.round(90*(1-p))+'px) rotate('+(-8*(1-p))+'deg) scale(1.04)';
+   cp.style.transform='translateY('+Math.round(390*(1-p))+'px) rotate('+6*(1-p)+'deg) scale(1.04)';
+ }else{
+   dp.style.transform='translate('+(-p*180)+'px,'+(-p*210)+'px) scale('+(1.10+.34*p)+')';
+   cp.style.transform='translate('+p*90+'px,'+p*60+'px) scale('+(.96+.06*p)+')';
+ }
+}
+function acPhoto(p,air=false){
+ show(photo,true);photo.style.transform='scale('+(1.03+.08*p)+') translateY('+(-20*p)+'px)';
+ if(air){show(ribbon,true);ribbon.style.left='458px';ribbon.style.top='918px';ribbon.style.height='210px';ribbon.style.transform='rotate('+(-10-17*Math.sin(p*10))+'deg) skewX('+7*Math.sin(p*13)+'deg)';}
+}
+function streams(t,cleaner){
+ airflow.visible=true;
+ for(let i=0;i<64;i++){
+   let src=(i%8),lane=Math.floor(i/8), speed=cleaner?1.1:.36, u=(lane/8+t*speed)%1;
+   dummy.position.set(-.85+src*.24,.83-u*1.45,.40+.11*Math.sin(src+u*5));
+   dummy.scale.setScalar(.65+.5*Math.sin(Math.PI*u));dummy.rotation.set(0,0,0);dummy.updateMatrix();flow.setMatrixAt(i,dummy.matrix);
+ }
+ flow.instanceMatrix.needsUpdate=true;
+}
+function singleFilter(isClean,p){
+ rig.visible=true;show(demo,true);housing.visible=cover.visible=coils.visible=louvres.visible=false;
+ clean.visible=isClean;clog.visible=!isClean;let f=isClean?clean:clog;
+ f.position.set(0,.42,.04);rig.rotation.set(.12,lerp(-.48,.38,p),-.15);
+}
+const hook=document.documentElement.dataset.hook||'A';
+gm.onFrame(t=>{
+ reset();let p;
+ if(t<2.7){
+   p=clamp(t/2.7);
+   if(hook==='B')photoPair(smooth(p),'reveal');
+   else if(hook==='C'){singleFilter(false,p);streams(t,false);camTo(1.2-1.4*p,3.7,3.6,0,.47,0);}
+   else {cutaway(smooth(t/1.45));rig.rotation.y=.28-.25*p;camTo(2.5-1.8*p,1.7+3.1*p,8.4-1.8*p,0,.33+.45*p);}
+ }else if(t<5.4){
+   p=clamp((t-2.7)/2.7);photoPair(p,'detail');
+ }else if(t<7.2){
+   p=clamp((t-5.4)/1.8);singleFilter(false,p);streams(t-5.4,false);camTo(1.3-p,3.8,3.9,0,.4);
+ }else if(t<10.65){
+   p=clamp((t-7.2)/3.45);acPhoto(p,true);
+ }else if(t<13.4){
+   p=clamp((t-10.65)/2.75);cutaway(1,smooth(p));rig.rotation.y=.15-.35*p;camTo(1.2,4.15,6.1-.65*p,0,.65);
+ }else if(t<16.65){
+   p=clamp((t-13.4)/3.25);guide.visible=true;show(demo,true);leaf.rotation.z=2.9*(1-smooth(p));book.rotation.y=-.32+.8*p;camTo(1.05,3.3,3.95-.5*p,0,.1);
+ }else if(t<20.1){
+   p=clamp((t-16.65)/3.45);shapes.visible=droplets.visible=true;show(demo,true);
+   washable.position.set(0,.65,.06);replaceable.position.set(0,-.50,-.15);washable.rotation.x=.7;replaceable.rotation.x=.7;
+   for(let i=0;i<30;i++){let u=(i/30+p*2.1)%1;dummy.position.set(-.60+(i%10)*.13,1.5-u*.66,-.35+(Math.floor(i/10))*.32);dummy.scale.setScalar(.65+.35*u);dummy.updateMatrix();droplets.setMatrixAt(i,dummy.matrix)}droplets.instanceMatrix.needsUpdate=true;
+   camTo(1.4-.9*p,2.35,4.35,0,.25);
+ }else if(t<22.3){
+   p=clamp((t-20.1)/2.2);shapes.visible=true;show(demo,true);washable.position.set(-1.65*(1-p),.55,0);replaceable.position.set(1.15,-.35,0);replaceable.scale.setScalar(.80);
+   washable.rotation.y=.45*(1-p);replaceable.rotation.y=-.12;p=clamp(p);camTo(.10,3.25,4.7-.5*p,0,.1);
+ }else if(t<24.5){
+   p=clamp((t-22.3)/2.2);cutaway(1-smooth(p),1);clog.visible=false;cover.position.z=-.70*(1-p);camTo(1.8-.8*p,3.10-.7*p,6.85-.35*p,0,.35);
+ }else{
+   p=clamp((t-24.5)/2.7);acPhoto(p,false);service.visible=true;service.position.set(.12,-.87,0);service.rotation.y=.15+.4*p;service.scale.setScalar(.90);camTo(0,1.0,5.0,0,.0);
+ }
+ renderer.render(scene,camera);
+});
+</script></body></html>

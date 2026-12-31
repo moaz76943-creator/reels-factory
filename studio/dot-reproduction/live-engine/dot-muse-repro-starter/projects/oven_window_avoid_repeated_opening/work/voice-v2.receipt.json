@@ -1,0 +1,13 @@
+{
+  "engine": "kokoro_am_michael",
+  "voice_id": "am_michael",
+  "script_sha256": "a8baa3908ac4de643c250f8f941c76969757408b8227042621d91decd1e82967",
+  "raw_audio_sha256": "462c379f17b4c6884ae1882ed81df6a76988221f25f176f53132179bd6852e88",
+  "runtime_sha256": "83e01265b5bd9bca2b3d1dc5c9032174436f6bdc002a3421bb426946c71bfd58",
+  "model_sha256": "be19298184f1a2577eb20e4689f1e2b315cbf474c39e113f192991fef3c85c6e",
+  "projector_sha256": "071d20f53b7c5d64b08a24bff5dfb77c2ea0df843a7c6c2356998a735ec6929d",
+  "elapsed_s": 49.371,
+  "native_rate": true,
+  "local_only": true,
+  "runtime_log_sha256": "1aae302a2cc739461a7e79b2c94c0333543077170e07aea79c999ecdfdbb38ae"
+}

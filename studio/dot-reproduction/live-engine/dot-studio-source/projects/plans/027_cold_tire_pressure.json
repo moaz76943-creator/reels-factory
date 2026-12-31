@@ -1,0 +1,185 @@
+{
+  "topic_id": "cold_tire_pressure",
+  "category": "money_energy",
+  "viewer_problem": "Using a warm tire reading or maximum sidewall rating instead of the vehicle's recommended cold pressure.",
+  "viewer_action": "Check monthly when parked and tires have not been driven for at least three hours; follow your actual vehicle manufacturer placard or manual.",
+  "benefit": "Correct pressure supports tire life and fuel efficiency, with no fixed saving.",
+  "caveat": "No universal pressure, no actual inflation/deflation steps or driving demonstration. Do not rely on the tire sidewall maximum rating; front/rear may differ. Seek a qualified tire professional if unsure or damaged.",
+  "sources": [
+    {
+      "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+      "supports": "TireWise recommends monthly cold check including spare, vehicle recommended pressure."
+    },
+    {
+      "url": "https://www.nhtsa.gov/summer-driving-tips",
+      "supports": "Wait at least three hours since driving and use vehicle manufacturer recommended cold tire pressure, not sidewall maximum."
+    },
+    {
+      "url": "https://www.energy.gov/articles/tips-your-tank-summer-driving-season",
+      "supports": "Under-inflation can reduce fuel efficiency; no numeric savings claimed."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "common vehicle maintenance"
+    },
+    "actionability": {
+      "score": 4,
+      "reason": "specific safe parked check using vehicle placard"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "conditional fuel use and tire life"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "primary road safety agency and energy department"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Check tire pressure when cold.",
+      "visual_event": "paired parked tire gauge indicators shift with illustrated warmth, no numbers",
+      "surprise": "warm reading differs from reference",
+      "event_start_s": 0,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "B",
+      "line": "The tire's number can mislead.",
+      "visual_event": "tire sidewall close-up followed by actual door placard reveal",
+      "surprise": "maximum is not target",
+      "event_start_s": 0,
+      "event_visible_s": 1.3
+    },
+    {
+      "id": "C",
+      "line": "Your tires may waste fuel.",
+      "visual_event": "one illustrative tire visibly deforms more, then correctly supported tire shown",
+      "surprise": "pressure affects rolling resistance, not an exact saving",
+      "event_start_s": 0,
+      "event_visible_s": 1.3
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Hypothesis only; actual three voiced openings strict gate required.",
+  "benefit_clear_by_s": 1.8,
+  "duration_s": 27.1,
+  "english_script": "Check tire pressure when cold. Heat can change the reading, so check when the vehicle has been parked for at least three hours. Follow the recommended pressure on your car's door label or in the owner's manual, not the maximum number on the tire. Check all your tires monthly, including the spare if equipped. Correct pressure helps tire life and can improve fuel economy. Ask a tire professional if you are unsure.",
+  "arabic_translation": "افحص ضغط الإطارات وهي باردة. قد تغيّر الحرارة قراءة الضغط، لذلك افحصها بعد توقف السيارة عن القيادة لمدة ثلاث ساعات على الأقل. اتبع الضغط الموصى به على ملصق باب سيارتك أو في دليل المالك، وليس الرقم الأقصى المكتوب على الإطار. افحص جميع الإطارات شهرياً، بما فيها الاحتياطي إن وجد. يساعد الضغط الصحيح في إطالة عمر الإطارات وقد يحسّن استهلاك الوقود. اسأل مختص الإطارات إذا لم تكن متأكداً.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "cold_tire_pressure_1",
+      "source_id": "tire warm vs cold",
+      "visual_state": "paired parked tire models and gauge needle",
+      "observable_event": "two illustrated gauge readings diverge after warmth, no numeric readings",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.7,
+      "composition_id": "cold_tire_pressure_2",
+      "source_id": "tire detail",
+      "visual_state": "parked vehicle wheel in safe parking area",
+      "observable_event": "3D surface warmth visual fades to ambient",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 4.7,
+      "end_s": 7.3,
+      "composition_id": "cold_tire_pressure_3",
+      "source_id": "wait cold",
+      "visual_state": "ordinary clock on shelf beside parked vehicle",
+      "observable_event": "clock advances to represent at least three hours no driving",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 7.3,
+      "end_s": 10,
+      "composition_id": "cold_tire_pressure_4",
+      "source_id": "door placard",
+      "visual_state": "parked car door jamb macro",
+      "observable_event": "door opens to reveal manufacturer label; no invented pressure/brand",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 10,
+      "end_s": 12.7,
+      "composition_id": "cold_tire_pressure_5",
+      "source_id": "tire sidewall",
+      "visual_state": "close-up wheel sidewall, no readable data",
+      "observable_event": "contrast sidewall mark to door placard, not the same meaning",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 12.7,
+      "end_s": 15.4,
+      "composition_id": "cold_tire_pressure_6",
+      "source_id": "gauge",
+      "visual_state": "enclosed tire pressure gauge on wheel in safe parked scene",
+      "observable_event": "gauge display responds to measurement, no invented numbers",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 15.4,
+      "end_s": 18.1,
+      "composition_id": "cold_tire_pressure_7",
+      "source_id": "four tires",
+      "visual_state": "parked unbranded car wheel sequence",
+      "observable_event": "two different front/rear tires examined, not universal setting",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 18.1,
+      "end_s": 20.9,
+      "composition_id": "cold_tire_pressure_8",
+      "source_id": "spare",
+      "visual_state": "closed spare compartment opens",
+      "observable_event": "spare wheel revealed if equipped",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 20.9,
+      "end_s": 23.7,
+      "composition_id": "cold_tire_pressure_9",
+      "source_id": "monthly calendar",
+      "visual_state": "simple physical calendar leaves without baked text",
+      "observable_event": "one page turns to show routine monthly reminder",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    },
+    {
+      "start_s": 23.7,
+      "end_s": 27.1,
+      "composition_id": "cold_tire_pressure_10",
+      "source_id": "payoff",
+      "visual_state": "parked vehicle wheels and correct gauge",
+      "observable_event": "close-up of properly maintained wheel no unsafe action or claim",
+      "event_type": "result",
+      "evidence_probe": "Inspect actual frames, no invented gauge value or risky real demonstration."
+    }
+  ],
+  "asset_plan": "Original stills unbranded parked vehicle and rounded pressure gauge, no readable fabricated placard numbers or people/hands; physical 3D illustration nonnumeric; no driving, exposed tools or sharp objects.",
+  "audio_plan": {
+    "voice": "Kokoro-82M am_michael local native path",
+    "foley": "CC0 physical quiet contact only; no music",
+    "music": "0%",
+    "rights": "source SHA required"
+  },
+  "output": "1080x1920 30fps, 94px transparent captions, mobile <4.85MB",
+  "status": "PLAN_ONLY_ASSETS_REQUIRED",
+  "dedup_scope": "Unique local topic, publisher/Muse registry inaccessible; no global dedup claim",
+  "visual_constraints": "No people, faces, hands, animals, living things, danger, sharp objects, text, logos or flat arrows."
+}

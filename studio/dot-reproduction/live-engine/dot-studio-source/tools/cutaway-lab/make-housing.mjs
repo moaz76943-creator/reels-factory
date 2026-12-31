@@ -1,0 +1,21 @@
+import {BoxGeometry, MeshStandardMaterial, Vector3} from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {Brush, Evaluator, SUBTRACTION, computeMeshVolume} from 'three-bvh-csg';
+import {performance} from 'node:perf_hooks';
+import {writeFileSync} from 'node:fs';
+// Educational simplified chassis. A fixed Boolean cut exposes the cavity; no device-specific disassembly.
+const outer=new Brush(new RoundedBoxGeometry(2.54,1.02,1.25,3,.08),new MeshStandardMaterial());
+const inner=new Brush(new BoxGeometry(2.26,1.15,1.03),new MeshStandardMaterial());
+inner.position.set(0,.18,.18);
+outer.updateMatrixWorld(true);inner.updateMatrixWorld(true);
+const e=new Evaluator();
+const start=performance.now();
+const shell=e.evaluate(outer,inner,SUBTRACTION);
+const generationMs=performance.now()-start;
+const geometry=shell.geometry;geometry.computeBoundingBox();
+const size=geometry.boundingBox.getSize(new Vector3()).toArray();
+const volume=computeMeshVolume(shell);
+if(!Number.isFinite(volume)||volume<=0||volume>=2.54*1.02*1.25)throw Error('Invalid cavity');
+const data=geometry.toJSON();
+writeFileSync('../../projects/ac_filter_efficiency/housing.geo.json',JSON.stringify(data));
+console.log(JSON.stringify({generationMs,size,volume,triangles:(geometry.index?.count??geometry.attributes.position.count)/3}));

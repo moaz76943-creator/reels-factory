@@ -1,0 +1,51 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.65"><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden;background:#29231e;width:100%;height:100%}
+canvas{position:absolute;inset:0}#tag{position:absolute;right:80px;top:90px;color:#fff;font:600 25px Arial;letter-spacing:2px;text-shadow:0 2px 5px #29231e}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas></canvas><div id="tag">ILLUSTRATION</div>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+import {configureResolution} from './engine/render_resolution.mjs';
+const MODE='C',canvas=document.querySelector('canvas'),R=new T.WebGLRenderer({canvas,antialias:false});
+configureResolution(R,1080,1920,window.devicePixelRatio);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const s=new T.Scene();s.background=new T.Color(0x392d26);const camera=new T.PerspectiveCamera(35,1080/1920,.1,30),pm=new T.PMREMGenerator(R),room=new RoomEnvironment();s.environment=pm.fromScene(room,.24).texture;s.environmentIntensity=.4;room.dispose();pm.dispose();
+const light=new T.DirectionalLight(0xffe6c8,2.5);light.position.set(-3,5,6);light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.camera.left=-4;light.shadow.camera.right=4;light.shadow.camera.top=4;light.shadow.camera.bottom=-4;light.shadow.bias=-.0003;s.add(light);
+s.add(new T.HemisphereLight(0xffffff,0x6b5442,.62));
+const table=new T.Mesh(new T.PlaneGeometry(9,12),new T.MeshStandardMaterial({color:0x66442c,roughness:.82}));table.position.z=-.11;table.receiveShadow=true;s.add(table);
+table.material.onBeforeCompile=sh=>{
+ sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat grain=sin(gl_FragCoord.x*.018+sin(gl_FragCoord.y*.012)*3.)*.04+sin(gl_FragCoord.x*.09+sin(gl_FragCoord.y*.03))*.02; diffuseColor.rgb*=1.+grain;');
+};
+const palette=[0x365e72,0x9b562e,0x647d54,0x785a77],white=new T.MeshStandardMaterial({color:0xf6f3ea,roughness:.87});
+function mark(g,n,back,w,h){
+ if(n<0)return;
+ const m=new T.MeshStandardMaterial({color:palette[n],roughness:.91,side:T.DoubleSide});
+ let geo=n===0?new T.CircleGeometry(.27,32):n===1?new T.PlaneGeometry(.50,.39):n===2?new T.CircleGeometry(.29,6):new T.PlaneGeometry(.41,.41);
+ const obj=new T.Mesh(geo,m);obj.scale.setScalar(w/1.16);obj.position.set(0,.19*h,back?-.009:.009);if(n===3)obj.rotation.z=Math.PI/4;g.add(obj);
+ // A small solid stripe matches the original patch; it is not a letter or diagram.
+ const strip=new T.Mesh(new T.PlaneGeometry(.42*w,.065*h),m);strip.position.set(0,-.27*h,back?-.009:.009);g.add(strip)
+}
+function page(w,h,front,back){
+ let g=new T.Group();s.add(g);
+ const paper=new T.Mesh(new T.BoxGeometry(w,h,.013),white);paper.castShadow=true;paper.receiveShadow=true;g.add(paper);
+ mark(g,front,false,w,h);mark(g,back,true,w,h);return g
+}
+const singles=[0,1,2,3].map(i=>page(.89,1.24,i,-1)),duplex=[page(1.07,1.49,0,1),page(1.07,1.49,2,3)];
+const c=x=>Math.max(0,Math.min(1,x)),e=x=>{x=c(x);return x*x*(3-2*x)};
+gm.onFrame(t=>{
+ const p=c(t/2.65),q=.25*p+.75*e(t/.80);
+ camera.position.set(.22-.33*p,.42,8.15-.26*p);camera.lookAt(0,0,0);
+ for(let i=0;i<4;i++){
+  const o=singles[i];const targetX=(i%2-.5)*1.17,targetY=(1-Math.floor(i/2))*.88+.88;
+  o.visible=MODE!=='B'||i<2;o.position.set(targetX*(.28+.72*q),targetY+(i-1.5)*.07*(1-q),.06+i*.033*(1-q));
+  o.rotation.set(-.05,-.03,(-.12+i*.08)*(1-q))
+ }
+ for(let i=0;i<2;i++){
+  const o=duplex[i],flip=MODE==='A'?e((t-.18-i*.12)/.70):MODE==='B'?e((t-.1-i*.16)/.88):e((t-.11-i*.13)/.92);
+  o.visible=MODE!=='B'||i===0;
+  const tx=MODE==='B'?0:(i-.5)*1.29,ty=-1.21;
+  o.position.set(tx,ty,.10+.42*Math.sin(Math.PI*flip));o.rotation.set(.10*Math.sin(Math.PI*flip),Math.PI*flip,0);
+ }
+ R.render(s,camera);
+});
+</script></body></html>

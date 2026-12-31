@@ -1,0 +1,187 @@
+{
+  "topic_id": "fridge_door_seal_energy",
+  "category": "money_energy",
+  "viewer_problem": "Refrigerator door appears shut but a poor seal may let warm room air in.",
+  "viewer_action": "Check whether a plain sheet of paper is gripped by the closed door at different points. If it slides freely or the seal is damaged, follow manufacturer guidance or request service.",
+  "benefit": "A tight door seal helps limit unwanted heat entering the refrigerator and avoids unnecessary cooling work.",
+  "caveat": "A simple indication, not a definitive diagnosis or measured energy saving. Never disassemble electrical equipment; follow manufacturer's guidance. No food-storage claims.",
+  "sources": [
+    {
+      "url": "https://www.energystar.gov/products/refrigerators",
+      "supports": "Airtight door seals as an energy-saving step"
+    },
+    {
+      "url": "https://www.energystar.gov/sites/default/files/2024-06/Energy%20Checklist_Convenience%20Stores_new_2024.pdf#page=7",
+      "supports": "Paper-strip test for compromised refrigeration gaskets"
+    },
+    {
+      "url": "https://www1.eere.energy.gov/buildings/appliance_standards/pdfs/26468.pdf#page=2",
+      "supports": "DOE household refrigerator seal check; old numerical energy claims NOT used"
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Common household refrigerator used every day"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Safe no-cost check with plain paper; no electrical contact"
+    },
+    "benefit": {
+      "score": 4,
+      "reason": "Identifying poor seals may avoid unnecessary energy use; no guaranteed amount"
+    },
+    "evidence": {
+      "score": 5,
+      "reason": "ENERGY STAR consumer guidance plus primary government technical checklist; exact result qualified"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "That tiny fridge gap can waste electricity.",
+      "visual_event": "Paper slips out from already shut door, compared with held paper",
+      "surprise": "Closed-looking door is not necessarily airtight",
+      "event_start_s": 0,
+      "event_visible_s": 1.4
+    },
+    {
+      "id": "B",
+      "line": "A piece of paper can reveal a fridge leak.",
+      "visual_event": "Identical paper strips diverge while two doors close",
+      "surprise": "A simple paper test diagnoses a potential invisible leak",
+      "event_start_s": 0,
+      "event_visible_s": 1.6
+    },
+    {
+      "id": "C",
+      "line": "Your fridge may work harder because of this gap.",
+      "visual_event": "Door appears fully shut while a narrow gasket section opens in macro cross-section",
+      "surprise": "Invisible gap forces extra cooling work",
+      "event_start_s": 0,
+      "event_visible_s": 1.8
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Three 540p 3D auditions actually reviewed and rejected creatively for overcropping and paper clipping; A improved with a matched photoreal plate, single paper falls to floor and appliance recognizable. V3 visually strongest in actual contact sheet; no audience prediction.",
+  "benefit_clear_by_s": 2.7,
+  "duration_s": 26.8,
+  "english_script": "That tiny fridge gap can waste electricity. A door can look closed without sealing properly. Warm room air may enter through a worn seal, making your refrigerator work harder to stay cool. Here's a simple check. Close the door on a piece of paper. If the paper slips out easily, inspect the seal for damage or dirt. Check several spots around the door. A tight seal helps keep the cold inside. Follow your fridge manufacturer's care instructions.",
+  "arabic_translation": "قد تتسبب هذه الفجوة الصغيرة في باب الثلاجة بإهدار الكهرباء. قد يبدو الباب مغلقًا من دون أن يكون محكم الإغلاق. يمكن أن يدخل الهواء الدافئ من الغرفة عبر حشية تالفة، مما يجعل الثلاجة تعمل بجهد أكبر للحفاظ على البرودة. إليك فحصًا بسيطًا: أغلق الباب على قطعة ورق. إذا انزلقت الورقة بسهولة، افحص الحشية بحثًا عن التلف أو الأوساخ. افحص عدة نقاط حول الباب. يساعد الإغلاق المحكم في إبقاء البرودة بالداخل. اتبع تعليمات الشركة المصنعة للثلاجة.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "paper_falls",
+      "source_id": "fridge-wide-empty+fridge-wide-v2",
+      "visual_state": "closed-looking fridge with loose paper",
+      "observable_event": "paper falls after slight slip, lands near floor",
+      "event_type": "physical_change",
+      "evidence_probe": "visible recognizable appliance and coherent paper drop by 1.5s"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.4,
+      "composition_id": "sealed_edge",
+      "source_id": "gasket-macro-v2",
+      "visual_state": "macro of gasket clamping paper",
+      "observable_event": "macro reveal actual rubber contact and tiny edge",
+      "event_type": "material_detail",
+      "evidence_probe": "one paper only, actual gasket visible"
+    },
+    {
+      "start_s": 4.4,
+      "end_s": 6.8,
+      "composition_id": "closed_cutaway",
+      "source_id": "cutaway-closed",
+      "visual_state": "closed door miniature side cutaway",
+      "observable_event": "qualitative warm-air particles move through the narrow gasket seam inward",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "visible closed door; small gap; label illustration only, no quantitative claims"
+    },
+    {
+      "start_s": 6.8,
+      "end_s": 9.2,
+      "composition_id": "cold_inside",
+      "source_id": "fridge-interior",
+      "visual_state": "interior shelves and gasket",
+      "observable_event": "qualitative cool internal airflow inside open interior as explanatory reveal",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "interior distinct, illustration label, no claim actual visible air"
+    },
+    {
+      "start_s": 9.2,
+      "end_s": 11.6,
+      "composition_id": "insulation",
+      "source_id": "cutaway",
+      "visual_state": "physical miniature showing side insulation",
+      "observable_event": "side cutaway reveals thick insulation, light moves along model",
+      "event_type": "material_detail",
+      "evidence_probe": "open door model used only to reveal construction, not claim sealed leak"
+    },
+    {
+      "start_s": 11.6,
+      "end_s": 13.7,
+      "composition_id": "paper_insert",
+      "source_id": "open-gap",
+      "visual_state": "open gasket with paper sliding into gap",
+      "observable_event": "single rectangular paper visualization moves into seam",
+      "event_type": "physical_change",
+      "evidence_probe": "one paper moves to contact"
+    },
+    {
+      "start_s": 13.7,
+      "end_s": 15.7,
+      "composition_id": "rubber_compression",
+      "source_id": "original_3d_gasket_model",
+      "visual_state": "standalone illustration with two slabs and rubber strip",
+      "observable_event": "door slab moves, rubber compresses beside paper",
+      "event_type": "physical_change",
+      "evidence_probe": "actual movement in standalone 3D, no duplicate paper or overlaid photo"
+    },
+    {
+      "start_s": 15.7,
+      "end_s": 18.2,
+      "composition_id": "paper_release",
+      "source_id": "test-paper+test-paper-empty",
+      "visual_state": "different closure test angle with real extracted paper",
+      "observable_event": "paper slides outward and falls",
+      "event_type": "comparison",
+      "evidence_probe": "one paper, visibly leaves seam, matched plate no ghost"
+    },
+    {
+      "start_s": 18.2,
+      "end_s": 20.8,
+      "composition_id": "inspect_gasket",
+      "source_id": "gasket-compare",
+      "visual_state": "two individual gasket samples healthy and flattened",
+      "observable_event": "light reveals different cross-sections, novel real material detail",
+      "event_type": "material_detail",
+      "evidence_probe": "two distinct physical seal profiles, no diagram"
+    },
+    {
+      "start_s": 20.8,
+      "end_s": 23.8,
+      "composition_id": "check_multiple",
+      "source_id": "check-spots",
+      "visual_state": "closed refrigerator with three strips at different seal locations",
+      "observable_event": "three locations exposed in different actual viewing angle",
+      "event_type": "result",
+      "evidence_probe": "all three strips remain physically identifiable, no duplicated ghost"
+    },
+    {
+      "start_s": 23.8,
+      "end_s": 26.8,
+      "composition_id": "final_seal",
+      "source_id": "closed-seal",
+      "visual_state": "low-angle real fully closed seal",
+      "observable_event": "continuous edge revealed from lower to upper profile",
+      "event_type": "result",
+      "evidence_probe": "new angle, close fit, no guaranteed energy claim"
+    }
+  ],
+  "assets": "Original photoreal 3D mini fridge and rubber gasket, actual hinge, paper strips and cutaway; generated original texture references only where helpful. Six distinct compositions and 3 separate actual hook auditions. No branded products, people, text baked into images or unsafe appliances demonstration.",
+  "foley": "Kenney impactSoft_heavy_000.ogg CC0 SHA 49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1 at rubber seal closure only. No music. Kokoro am_michael exact.",
+  "status": "AUDITION_VISUAL_V2_PENDING_LOCAL_QA_NO_PUBLISH"
+}

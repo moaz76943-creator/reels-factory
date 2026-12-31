@@ -1,0 +1,111 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="25.7">
+<head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#231a13}
+#stage{position:absolute;inset:0;width:1080px;height:1920px}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;transform-origin:50% 47%;will-change:transform,clip-path;display:none}
+#comparison{background-image:url(projects/cardboard/work/hook-comparison.png)}
+#macro{background-image:url(projects/cardboard/work/macro-flutes.png)}
+#layers{background-image:url(projects/cardboard/work/exploded-layers.png)}
+#bend{background-image:url(projects/cardboard/work/bent-macro.png)}
+#photoHook{position:absolute;inset:0;overflow:hidden;display:none;background:url(projects/cardboard/work/unloaded-boards.png) center/cover;}
+#photoHook img{position:absolute;width:353px;height:auto;filter:drop-shadow(0 9px 7px #170d0855)}
+#weight1{left:100px;top:784px}#weight2{left:620px;top:764px}
+</style>
+<script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js","three/addons/":"./tools/three/package/examples/jsm/"}}</script></head>
+<body><canvas id="stage"></canvas><div class="photo" id="comparison"></div><div class="photo" id="macro"></div><div class="photo" id="layers"></div><div class="photo" id="bend"></div><div id="photoHook"><img id="weight1" src="projects/cardboard/work/metal-weight.png"><img id="weight2" src="projects/cardboard/work/metal-weight.png"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x32261e);scene.fog=new THREE.Fog(0x32261e,9,25);
+const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#stage'),antialias:false,alpha:false});
+renderer.setSize(1080,1920,false);renderer.setPixelRatio(1);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const camera=new THREE.PerspectiveCamera(48,1080/1920,.05,50);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x32261e,roughness:1}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+scene.add(new THREE.HemisphereLight(0xffe5c1,0x6b4933,.9));
+const key=new THREE.DirectionalLight(0xffd6a4,2.1);key.position.set(-3,5,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xeec5a4,.7);fill.position.set(4,2,-3);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffbe79,1.2);rim.position.set(-1,5,-5);scene.add(rim);
+gm.wait(new THREE.TextureLoader().loadAsync('projects/cardboard/work/kraft-surface.png').then(tex=>{ tex.colorSpace=THREE.SRGBColorSpace;
+const paper=new THREE.MeshStandardMaterial({color:0xffffff,map:tex,roughness:.96,side:THREE.DoubleSide});
+const coreMat=new THREE.MeshStandardMaterial({color:0xe0c5a8,map:tex,roughness:1,side:THREE.DoubleSide});
+const wood=new THREE.MeshStandardMaterial({color:0x885b36,roughness:1});
+const metal=new THREE.MeshStandardMaterial({color:0x8a8277,metalness:.35,roughness:.38});
+const clamp=(x)=>Math.max(0,Math.min(1,x)),smooth=(x)=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,x)=>a+(b-a)*x;
+const patch=(base,amp,mat)=>{
+ const g=new THREE.PlaneGeometry(2.65,1.6,100,12);g.rotateX(-Math.PI/2);
+ const m=new THREE.Mesh(g,mat);m.userData.base=base;m.userData.amp=amp;return m;
+};
+function reshape(mesh,bend,extra=0){
+ const a=mesh.geometry.attributes.position;
+ for(let i=0;i<a.count;i++){const x=a.getX(i),z=a.getZ(i),q=1-Math.min(1,Math.abs(x)/1.1)**2;
+ a.setY(i,mesh.userData.base+extra+mesh.userData.amp*Math.cos(x*2*Math.PI/.35)-bend*q);}
+ a.needsUpdate=true;mesh.geometry.computeVertexNormals();
+}
+function stageBoard(corrugated,offset){
+ const g=new THREE.Group();g.position.x=offset;scene.add(g);
+ const bottom=patch(.40,0,paper);g.add(bottom);
+ const fluted=patch(.54,.14,coreMat);const top=patch(.68,0,paper);
+ if(corrugated){g.add(fluted,top);}
+ const supports=[];for(const x of [-1.14,1.14]){
+  const support=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,1.55,24),wood);
+  support.rotation.x=Math.PI/2;support.position.set(x,.2,0);g.add(support);supports.push(support);
+ }
+ const weight=new THREE.Mesh(new RoundedBoxGeometry(.79,.47,.73,3,.08),metal);g.add(weight);
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.65,1.6),new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 uv0;void main(){uv0=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uv0;void main(){float d=length((uv0-.5)*2.);gl_FragColor=vec4(.06,.035,.02,.43*(1.-smoothstep(.3,1.,d)));}'}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.009;g.add(shadow);
+ return {g,bottom,fluted,top,weight,supports,corrugated};
+}
+const flat=stageBoard(false,-1.47),board=stageBoard(true,1.47);
+function deform(b,load,explode=0,tilt=0){
+ const bend=(b.corrugated?.055:.29)*load;
+ reshape(b.bottom,bend);
+ if(b.corrugated){reshape(b.fluted,bend,explode*.50);reshape(b.top,bend,explode);}
+ b.weight.position.set(0,(b.corrugated?.68:.40)+.235-bend+mix(1.05,0,load),0);
+ b.weight.visible=explode<.05;b.g.rotation.y=tilt;
+}
+const photoHook=document.querySelector('#photoHook'),weights=[document.querySelector('#weight1'),document.querySelector('#weight2')];
+const pics=[document.querySelector('#comparison'),document.querySelector('#macro'),document.querySelector('#layers'),document.querySelector('#bend')];
+function imageCut(i,p,from=1.0,to=1.12){
+ pics.forEach((el,j)=>el.style.display=j===i?'block':'none');
+ if(i<0)return;
+ const el=pics[i];el.style.transform='scale('+mix(from,to,smooth(p))+')';
+ // Mask reveals photographed evidence over the moving 3D geometry; no dissolve or still slideshow.
+ el.style.clipPath='inset(0)';
+}
+gm.onFrame(t=>{
+ let zoom=1,lookX=0,lookY=.72,camX=.25,camY=2.4,camZ=8.7;
+ flat.g.visible=true;board.g.visible=true;flat.g.position.x=-1.47;board.g.position.x=1.47;
+ let load=smooth(t/.72),exp=0,tilt=0,photo=-1,photoP=0;
+ if(t<2.6){camX=mix(-.7,.2,smooth(t/2.6));camY=2.6;camZ=9.2;
+  // The surprising actual event is the unequal deflection following identical loads; real motion precedes photo.
+  if(t>1.05 && t<2.6){photo=0;photoP=(t-1.05)/1.55;}
+ }else if(t<8.25){
+  flat.g.visible=false;board.g.position.x=0;camZ=mix(4.8,4.1,smooth((t-2.6)/5.65));camY=2.5;lookY=.90;load=0;
+  exp=.83*smooth((t-2.6)/1.05)*(1-smooth((t-6.8)/1.45));tilt=-.1-.15*Math.sin((t-2.6)*.8);
+  if(t>4.1 && t<5.5){photo=2;photoP=(t-4.1)/1.4;}
+  if(t>6.0 && t<7.5){photo=1;photoP=(t-6.0)/1.5;}
+ }else if(t<11.8){
+  camX=.15;camY=2.1;camZ=9.2;load=smooth((t-8.25)/.85);
+ }else if(t<18.4){
+  flat.g.visible=false;board.g.position.x=0;camZ=4.3;camY=mix(2.6,1.65,smooth((t-11.8)/6.6));lookY=.65;
+  load=.35+.65*smooth((t-11.8)/1.2);tilt=mix(-.26,.28,smooth((t-11.8)/6.6));
+  if(t>=14.0&&t<15.45){photo=3;photoP=(t-14)/1.45;}
+  if(t>16.8&&t<18.15){photo=1;photoP=(t-16.8)/1.35;}
+ }else if(t<22.4){
+  camZ=9.2;camY=2.45;load=1-smooth((t-18.4)/1.1);
+  if(t>20.0&&t<21.65){photo=0;photoP=(t-20)/1.65;}
+ }else{
+  flat.g.visible=false;board.g.position.x=0;camZ=4.6;camY=2.5;lookY=.75;load=0;
+  exp=.75*smooth((t-22.4)/.75)*(1-smooth((t-23.8)/1.5));tilt=.14;
+  if(t>24.25){photo=1;photoP=clamp((t-24.25)/1.5);}
+ }
+ deform(flat,load,0,-tilt*.5);deform(board,load,exp,tilt);
+ camera.position.set(camX,camY,camZ);camera.lookAt(lookX,lookY,0);renderer.render(scene,camera);
+ if(t<.38){photoHook.style.display='block';const drop=clamp(t/.38);for(const el of weights)el.style.transform='translateY('+(-285*(1-drop*drop))+'px)';imageCut(-1,0);}
+ else if(t<2.6){photoHook.style.display='none';imageCut(0,(t-.38)/2.22,1.00,1.07);if(t>=2.0){const k=clamp((t-2.0)/.6);pics[0].style.transformOrigin='72% 48%';pics[0].style.transform='scale('+mix(1.06,1.55,k)+') translateX('+(-35*k)+'px)';}else pics[0].style.transformOrigin='50% 47%';}
+ else{photoHook.style.display='none';pics[0].style.transformOrigin='50% 47%';imageCut(photo,photoP,photo===0?1.02:1.02,photo===0?1.09:1.10);}
+});
+gm.log('cardboard stage ready, qualitative geometry');
+}));
+</script></body></html>

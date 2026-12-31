@@ -1,0 +1,187 @@
+{
+  "topic_id": "choose_light_bulbs_by_lumens_then_watts",
+  "category": "money_energy",
+  "viewer_problem": "Shoppers confuse electrical watts with brightness when buying energy-efficient replacement bulbs.",
+  "viewer_action": "Choose needed lumens, then compare compatible products by actual input wattage; check socket, fixture ratings, enclosure/dimmer compatibility and desired light appearance on the package.",
+  "benefit": "Similar stated light output can use less electricity, and checking packaging reduces wrong purchases. No guaranteed savings.",
+  "caveat": "Illustrative models only: DOE table lists 800-lumen LED products at 5.9–10.5W and incandescent equivalent at 60W; no actual measured brightness, no universal 9W guarantee, no exposed wiring, electrical handling, broken glass, hot bulb handling or people. Always use a compatible fixture and follow product instructions.",
+  "sources": [
+    {
+      "url": "https://www.energystar.gov/products/learn-about-brightness",
+      "supports": "Brightness measured in lumens, not watts; choose desired lumens then lower wattage, 800 lumens about the traditional 60W equivalent."
+    },
+    {
+      "url": "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-bulbs",
+      "supports": "DOE table lists 800-lumen incandescent at 60 W and LED examples 5.9–10.5 W; watts measure input power, lumens total visible light."
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf#page=40",
+      "supports": "Packaging lists lumens, watts, light appearance, and fixture/dimmer compatibility."
+    }
+  ],
+  "editorial_relevance": {
+    "daily_relevance": {
+      "score": 5,
+      "reason": "Routine bulb replacement"
+    },
+    "actionability": {
+      "score": 5,
+      "reason": "Compare two package fields and compatibility"
+    },
+    "benefit": {
+      "score": 5,
+      "reason": "Avoid wrong brightness and unnecessary watts"
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "Official DOE/ENERGY STAR; illustrated output only"
+    }
+  },
+  "hooks": [
+    {
+      "id": "A",
+      "line": "Same brightness, fewer watts.",
+      "visual_event": "Two enclosed fixture lights switch on together, matched lit surfaces; editable label reveals 800 lumens for each, power labels 60W and illustrative 9W.",
+      "surprise": "Similar stated light output with very different input power.",
+      "event_start_s": 0.05,
+      "event_visible_s": 1.2
+    },
+    {
+      "id": "B",
+      "line": "Stop shopping by watts.",
+      "visual_event": "Real blank bulb boxes open to reveal two different bulb types; physical label flips to lumen field.",
+      "surprise": "The historically familiar watt number is not brightness.",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.35
+    },
+    {
+      "id": "C",
+      "line": "Look for lumens first.",
+      "visual_event": "Compact lamp casts bright pool matching a different fixture; editable package field 800 lumens reveals.",
+      "surprise": "Smaller power number does not establish dimmer light.",
+      "event_start_s": 0.1,
+      "event_visible_s": 1.4
+    }
+  ],
+  "selected_hook": "A",
+  "hook_selection_reason": "Shows concrete difference early, voice benefit in <=2s subject to actual audition. Match identical room geometry and illustrative light levels; no fake test.",
+  "benefit_clear_by_s": 2,
+  "duration_s": 27,
+  "english_script": "Same brightness, fewer watts. Lumens measure light output. Watts measure electrical power. A traditional sixty watt bulb gives about eight hundred lumens. An efficient LED can give similar light using much less power. Look for the lumens you need first, then compare the actual watts. Check the socket, fixture rating, and dimmer compatibility. Choose the light color you prefer. Read the package, not just the old watt number.",
+  "arabic_translation": "نفس مقدار الإضاءة، بواطات أقل. اللومن يقيس كمية الضوء، والواط يقيس القدرة الكهربائية. المصباح التقليدي بقدرة 60 واط بيعطي تقريبًا 800 لومن. مصباح LED كفؤ ممكن يعطي ضوءًا مشابهًا بقدرة أقل بكثير. أول شي اختار اللومن اللي بتحتاجه، وبعدين قارن الواط الفعلي. تأكد من قاعدة المصباح، والقدرة المسموحة لوحدة الإنارة، والتوافق مع مخفّض الإضاءة. اختار لون الضوء اللي بتحبه. اقرأ معلومات العبوة، مش رقم الواط القديم لحاله.",
+  "asset_plan": "Original matched enclosed lamps off/on, unbranded blank bulb cartons, a warm and neutral color fixture visual, visible rounded screw base product photo only (not handling or installing), 3D package label flip and editable overlays. Clearly label illustrative comparison. CC0 physical mechanical switch Foley only, native Kokoro am_michael, no music. No hands or people.",
+  "status": "SOURCE_VERIFIED_PLAN_ONLY",
+  "dedup_scope": "Distinct local topic; Muse publication registry unavailable, verify before scheduling.",
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 1.7,
+      "composition_id": "lumens_1",
+      "source_id": "matched-lamps",
+      "visual_state": "two enclosed lamp fixtures same colored area",
+      "observable_event": "both light on, equal stated lumen value versus different power labels",
+      "event_type": "physical_change",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 1.7,
+      "end_s": 4.1,
+      "composition_id": "lumens_2",
+      "source_id": "light-pool",
+      "visual_state": "warm symmetrical pools of light over identical panels",
+      "observable_event": "show visible illumination field, not actual photometry",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 4.1,
+      "end_s": 6.8,
+      "composition_id": "lumens_3",
+      "source_id": "power-label",
+      "visual_state": "two blank package tags flip to actual watt labels",
+      "observable_event": "input-power distinction exposed",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 6.8,
+      "end_s": 9.3,
+      "composition_id": "lumens_4",
+      "source_id": "traditional-lamp",
+      "visual_state": "traditional 60W example in intact enclosed fixture",
+      "observable_event": "about 800 lumens shown as DOE example",
+      "event_type": "result",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 9.3,
+      "end_s": 11.8,
+      "composition_id": "lumens_5",
+      "source_id": "led-lamp",
+      "visual_state": "different LED bulb opaque diffuser in enclosed fixture",
+      "observable_event": "similar stated light output with lower power illustrated",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 11.8,
+      "end_s": 14.3,
+      "composition_id": "lumens_6",
+      "source_id": "package-lumen",
+      "visual_state": "blank bulb box reveals editable 800 lumen field",
+      "observable_event": "choose needed lumen amount before comparing watts",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 14.3,
+      "end_s": 16.8,
+      "composition_id": "lumens_7",
+      "source_id": "package-watts",
+      "visual_state": "two packaging watt fields flip",
+      "observable_event": "compare actual input power for compatible lamps",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 16.8,
+      "end_s": 19.5,
+      "composition_id": "lumens_8",
+      "source_id": "socket-and-rating",
+      "visual_state": "safe intact bulbs beside unpowered compatible fixture variants",
+      "observable_event": "base size and fixture rating are separate purchase checks, no installation",
+      "event_type": "material_detail",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 19.5,
+      "end_s": 22.0,
+      "composition_id": "lumens_9",
+      "source_id": "dimmer-label",
+      "visual_state": "generic blank carton with editable compatibility text",
+      "observable_event": "check product compatibility not assume dimmable",
+      "event_type": "result",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 22,
+      "end_s": 24.5,
+      "composition_id": "lumens_10",
+      "source_id": "color-light",
+      "visual_state": "two separate room light color examples in fixtures",
+      "observable_event": "warm vs neutral preference shown visually, no safety guarantee",
+      "event_type": "comparison",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    },
+    {
+      "start_s": 24.5,
+      "end_s": 27,
+      "composition_id": "lumens_11",
+      "source_id": "final-box",
+      "visual_state": "selected package rotated to lumen and watt fields",
+      "observable_event": "recap shopping choice: lumens first then watts and compatibility",
+      "event_type": "result",
+      "evidence_probe": "Inspect decoded frames for physical motion and correct labels; illustrative modeled output, no exposed wiring, heat hazard, people or baked text."
+    }
+  ]
+}

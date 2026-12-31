@@ -1,0 +1,15 @@
+[
+  {
+    "path": "assets/foley_cc0/impactSoft_heavy_000.ogg",
+    "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+    "license": "CC0-1.0",
+    "creator": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "mirror": "https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/impact-sounds/impactSoft_heavy_000.ogg",
+    "type": "physical_impact",
+    "review": "library benchmark 2026-12-26; single-file hash matched; not musical",
+    "at_s": 2.38,
+    "gain_db": -32,
+    "physical_event": "Modeled phone gently settles onto stationary dashboard at the move from paired comparison into saved map settings; natural soft contact only."
+  }
+]

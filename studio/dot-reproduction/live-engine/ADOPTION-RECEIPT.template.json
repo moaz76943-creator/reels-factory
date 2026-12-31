@@ -1,0 +1,17 @@
+{
+  "repository": "REPLACE",
+  "agent": "REPLACE",
+  "studio_commit": "REPLACE_WITH_REMOTE_SHA",
+  "lock_check": "NOT_RUN",
+  "runtime_versions": {},
+  "reference_oven_60_sha256": null,
+  "reference_maps_60_sha256": null,
+  "reference_oven_full_master_sha256": null,
+  "exact_match_or_measured_difference": null,
+  "assigned_topic_id": null,
+  "new_reel_qa": "NOT_RUN",
+  "creative_review": "NOT_RUN",
+  "tools_actual_receipts": [],
+  "next_observed_defect": null,
+  "state": "NOT_ADOPTED_UNTIL_PROVEN"
+}

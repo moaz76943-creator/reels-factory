@@ -1,0 +1,116 @@
+{
+  "pass": true,
+  "recipe": {
+    "sha256": "f8ce5a6f244fc5d52a34f669bc1cd45c89122deeba15cfe619c03e5ccf0478d3",
+    "schema": 1,
+    "stage": "verify",
+    "files": {
+      "engine/stage_recipe.py": "003c4df8b0ca66d7315b3daff433120ba3cf973253462398be0e7a76b5d00e23",
+      "engine/review_export.py": "2aa3595299451c2bc2519fa10c8b8ffb1f713797e28e90e6c5ffadc24b322a22",
+      "engine/segment_repair.py": "22df925aff8410aa1c5ca5af398f90e6a79402feb84c8ca7449b90a14e98bb3d",
+      "qa/blank_frame_guard.py": "246dec34201cb93c933a5b212388738e7cadfcb0e482a65de8d24c3d84630f04",
+      "qa/review_asr.py": "b18a033507aa8c04095554ca082b9c8e7774abed784f92ce4ce5e1e70e3f8f07",
+      "qa/hook_review_gate.py": "74881639da2be8d9d2f4537f54541f8b052d7dbbf655e5a5d946629b1359f2ad",
+      "engine/audio_builder.py": "e0a8991a9d46fa662491542fda02ba2e99762f0400c647193b556bc088e37722",
+      "engine/batch.py": "1c4e965cc02a684f671c64a6fe99b21a032143e36f56093bf2f6d40b3cef094e",
+      "studio.py": "85cee66ec3a1fdd92c6fbe3ab8d705d55f976c0b0193b6b56cef2f72598a5cc4",
+      "qa/relevance_hook_gate.py": "5ecf1f9228c97008dc322036e088db52f9d989fa536349f1e1b04d1379a29f64",
+      "qa/visual_story_guard.py": "4bfd6dd10d2a2d5656782c7125b7c880ca3f90fc6d20c0cd66b2441a9952eba8",
+      "engine/mobile_review.py": "40978a86bd0e58dbf9d752eef454486cd1b3cf6b9a52bcaf83c6b3ab6f046318"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "executables": {
+        "ffmpeg": {
+          "sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+          "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with gcc 14 (Debian 14.2.0-19)\nconfiguration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      59. 39.100 / 59. 39.100\nlibavcodec     61. 19.101 / 61. 19.101\nlibavformat    61.  7.103 / 61.  7.103\nlibavdevice    61.  3.100 / 61.  3.100\nlibavfilter    10.  5.100 / 10.  5.100\nlibswscale      8.  3.100 /  8.  3.100\nlibswresample   5.  3.100 /  5.  3.100\nlibpostproc    58.  3.100 / 58.  3.100\n"
+        },
+        "ffprobe": {
+          "sha256": "026397cbb06826b42acfaf121526b77b4b08645ef4dd394a43ac0d0b8233f5b1",
+          "version": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers\nbuilt with gcc 14 (Debian 14.2.0-19)\nconfiguration: --prefix=/usr --extra-version=0+deb13u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      59. 39.100 / 59. 39.100\nlibavcodec     61. 19.101 / 61. 19.101\nlibavformat    61.  7.103 / 61.  7.103\nlibavdevice    61.  3.100 / 61.  3.100\nlibavfilter    10.  5.100 / 10.  5.100\nlibswscale      8.  3.100 /  8.  3.100\nlibswresample   5.  3.100 /  5.  3.100\nlibpostproc    58.  3.100 / 58.  3.100\n"
+        }
+      },
+      "packages": {
+        "numpy": "2.6.0",
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.5",
+        "tokenizers": "0.23.3",
+        "av": "19.1.0",
+        "onnxruntime": "1.32.0"
+      }
+    }
+  },
+  "input_sha256": {
+    "<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/master.mp4": "271eb69ba7ec3616419f037aa025fb138d62ff663ecd9b38b13d41d6a7ecd376",
+    "<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/mobile.mp4": "5d4b4794146cb73368ddea681a4ae7a9c2cc1b49ef89c532c662f09c7bdebdd0",
+    "<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/mobile.receipt.json": "6debd619d638d635d0448aff12b3b5cb7f41c1344a717db8f63aa5c2965f8daf",
+    "<DOT_WORKSPACE>/muse-repro-starter/projects/oven_window_avoid_repeated_opening/work/asr-v2-aligned.json": "fe1458fce73ee4801ac84774b8876a80c379b53cfbb4efa8959e9de814513475",
+    "<DOT_WORKSPACE>/muse-repro-starter/projects/oven_window_avoid_repeated_opening/work/script-v2.txt": "a8baa3908ac4de643c250f8f941c76969757408b8227042621d91decd1e82967",
+    "<DOT_WORKSPACE>/models/whisper-tiny-en/config.json": "14b1b421a90349bc551b881461426b561a874049cb9e4c4864f2ca384f6a7cc5",
+    "<DOT_WORKSPACE>/models/whisper-tiny-en/model.bin": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a",
+    "<DOT_WORKSPACE>/models/whisper-tiny-en/tokenizer.json": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+    "<DOT_WORKSPACE>/models/whisper-tiny-en/vocabulary.txt": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+  },
+  "output_sha256": {
+    "<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/final-review.json": "67206d96b446495489f2b8c4870d1b453161baf3c82c6bd5759f94fc210e862e",
+    "<DOT_WORKSPACE>/muse-repro-starter/jobs/oven-full-proof/decoded-asr.json": "ae7a196bf398a8f39fc6aa8d2f6dc2eaea2a5e92496cca38d854ed3b6d92d557"
+  },
+  "seconds": 39.412,
+  "result": {
+    "pass": true,
+    "master": {
+      "frames": 806,
+      "blank": {
+        "frames": 806,
+        "blank_frames": [],
+        "pass": true
+      },
+      "audio": {
+        "lufs": -14.0,
+        "true_peak_dbtp": -2.8,
+        "silences_over_045s": [],
+        "pass": true
+      },
+      "sha256": "271eb69ba7ec3616419f037aa025fb138d62ff663ecd9b38b13d41d6a7ecd376"
+    },
+    "mobile": {
+      "frames": 806,
+      "blank": {
+        "frames": 806,
+        "blank_frames": [],
+        "pass": true
+      },
+      "audio": {
+        "lufs": -14.1,
+        "true_peak_dbtp": -2.2,
+        "silences_over_045s": [],
+        "pass": true
+      },
+      "sha256": "5d4b4794146cb73368ddea681a4ae7a9c2cc1b49ef89c532c662f09c7bdebdd0"
+    },
+    "asr": {
+      "pass": true,
+      "source_words": 78,
+      "decoded_words": 78,
+      "exact_asr": true,
+      "within_180ms": 76,
+      "outliers": [
+        {
+          "word": "use",
+          "source": 10.82,
+          "decoded": 11.2,
+          "delta": 0.38
+        },
+        {
+          "word": "Follow",
+          "source": 17.56,
+          "decoded": 17.8,
+          "delta": 0.24
+        }
+      ]
+    },
+    "mobile_bytes": 4272305,
+    "status": "LOCAL_REVIEW_TECHNICAL_ONLY; watch actual frames and reject creative defects; never publish"
+  }
+}

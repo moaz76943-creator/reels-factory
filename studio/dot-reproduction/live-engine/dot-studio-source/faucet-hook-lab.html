@@ -1,0 +1,65 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="2.3" data-hook="A"><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 47% 35%,#536779,#202d3b 55%,#101820)}canvas{display:block;width:100%;height:100%}#tag{position:absolute;right:100px;top:160px;letter-spacing:2px;font:600 26px Arial;color:white}</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><canvas></canvas><div id="tag">ILLUSTRATION</div><script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './tools/three/package/examples/jsm/environments/RoomEnvironment.js';
+const W=1080,H=1920,r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:false});
+r.setPixelRatio(Math.min(1,window.devicePixelRatio||1));r.setSize(W,H,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.10;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,100);
+const pmrem=new T.PMREMGenerator(r);const room=new RoomEnvironment();s.environment=pmrem.fromScene(room,.12).texture;room.dispose();pmrem.dispose();
+s.add(new T.HemisphereLight(0xddecff,0x293744,1.1));function lamp(color,intensity,pos){const l=new T.DirectionalLight(color,intensity);l.position.set(...pos);s.add(l);}lamp(0xffecd6,2.5,[-3,5,5]);lamp(0x9ed7ff,1.6,[4,2,-3]);
+const chrome=new T.MeshStandardMaterial({color:0xdce7eb,metalness:.95,roughness:.21,envMapIntensity:1.0});
+const darkmetal=new T.MeshStandardMaterial({color:0x53636f,metalness:.8,roughness:.31});
+const water=new T.MeshStandardMaterial({color:0x69c7df,metalness:.16,roughness:.14,transparent:true,opacity:.68,depthWrite:false});
+const airy=new T.MeshStandardMaterial({color:0xd6edf2,metalness:.04,roughness:.26,transparent:true,opacity:.77,depthWrite:false});
+const glass=new T.MeshPhysicalMaterial({color:0xa2d7e5,metalness:.05,roughness:.13,transparent:true,opacity:.21,side:T.DoubleSide,depthWrite:false});
+const pale=new T.MeshStandardMaterial({color:0xd6f7ff,metalness:.2,roughness:.22});
+function add(g,geo,mat,x=0,y=0,z=0){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m}
+function ring(g,rad,tube,y,mat=chrome){const o=add(g,new T.TorusGeometry(rad,tube,8,48),mat,0,y,0);o.rotation.x=Math.PI/2;return o;}
+const dummy=new T.Object3D();
+function faucet(x,y,z,air){
+ const g=new T.Group();s.add(g);g.position.set(x,y,z);
+ const spout=new T.Group();g.add(spout);
+ const curve=new T.CatmullRomCurve3([new T.Vector3(-.85,1.28,0),new T.Vector3(-.85,1.78,0),new T.Vector3(-.65,2.02,0),new T.Vector3(-.24,2.04,0),new T.Vector3(.03,1.86,0),new T.Vector3(.03,1.63,0)]);
+ add(spout,new T.TubeGeometry(curve,28,.125,12,false),chrome);
+ add(spout,new T.CylinderGeometry(.21,.21,.18,28),chrome,-.85,1.26,0);
+ add(spout,new T.CylinderGeometry(.15,.15,.25,28),chrome,.03,1.58,0);
+ const aer=add(spout,new T.CylinderGeometry(.134,.134,.10,28),darkmetal,.03,1.42,0);
+ const cup=new T.Group();cup.position.set(.03,.05,0);g.add(cup);
+ const outer=add(cup,new T.CylinderGeometry(.34,.29,.74,36,1,true),glass,0,.39,0);ring(cup,.34,.016,.76,chrome);ring(cup,.29,.014,.02,chrome);
+ add(cup,new T.CylinderGeometry(.29,.27,.035,36),darkmetal,0,.025,0);
+ const liquid=add(cup,new T.CylinderGeometry(.287,.284,1,36),water,0,.025,0);
+ const surface=add(cup,new T.CylinderGeometry(.29,.29,.018,36),water,0,.025,0);
+ const tube=add(g,new T.CylinderGeometry(air?.105:.080,air?.092:.067,.65,20,1,true),air?airy:water,.03,1.10,0);
+ const drops=new T.InstancedMesh(new T.SphereGeometry(.016,6,5),air?pale:water,36);g.add(drops);
+ const sediment=new T.InstancedMesh(new T.SphereGeometry(.011,6,5),pale,20);g.add(sediment);
+ return {g,spout,cup,liquid,surface,tube,drops,sediment,aer,air};
+}
+const plain=faucet(-.15,.75,0,false),efficient=faucet(-.15,-1.70,0,true);
+const parts=new T.Group();s.add(parts);
+const barrel=add(parts,new T.CylinderGeometry(.42,.42,.80,48,1,true),chrome,0,.32,0);
+const insert=add(parts,new T.CylinderGeometry(.36,.36,.10,32),darkmetal,0,.10,0);
+const holes=new T.InstancedMesh(new T.CylinderGeometry(.035,.035,.03,8),pale,37);parts.add(holes);
+for(let i=0;i<37;i++){let a=i*2.39996,ra=.304*Math.sqrt(i/36);dummy.position.set(ra*Math.cos(a),.165,ra*Math.sin(a));dummy.updateMatrix();holes.setMatrixAt(i,dummy.matrix)}
+const jet=add(parts,new T.CylinderGeometry(.21,.24,1.15,26,1,true),airy,0,-.68,0);
+const bubble=new T.InstancedMesh(new T.SphereGeometry(.035,7,5),pale,40);parts.add(bubble);
+const mode=document.documentElement.dataset.hook;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function flow(o,t){
+ let level=.055+(o.air?.23:.48)*clamp(t/1.5);
+ o.liquid.scale.y=level;o.liquid.position.y=.04+level/2;o.surface.position.y=.04+level;
+ let top=1.37,bottom=.10+level,len=top-bottom;
+ o.tube.scale.y=len/.65;o.tube.position.y=(top+bottom)/2;
+ for(let i=0;i<36;i++){let u=(i/36+t*(o.air?1.45:1.85))%1;let k=i*2.39996;dummy.position.set(.03+(o.air?.080:.065)*Math.sin(k)*Math.sin(Math.PI*u),top-u*len,(o.air?.075:.050)*Math.cos(k));dummy.scale.setScalar(.8+u*.2);dummy.updateMatrix();o.drops.setMatrixAt(i,dummy.matrix)}o.drops.instanceMatrix.needsUpdate=true;
+ o.sediment.visible=o.air;
+ for(let i=0;i<20;i++){let y=.05+((i/20+t*.5)%1)*level;let a=i*2.39996;dummy.position.set(.03+.22*Math.cos(a),y,.22*Math.sin(a));dummy.scale.setScalar(.8);dummy.updateMatrix();o.sediment.setMatrixAt(i,dummy.matrix)}o.sediment.instanceMatrix.needsUpdate=true;
+}
+gm.onFrame(t=>{
+ const p=clamp(t/2.3);plain.g.visible=efficient.g.visible=mode!=='C';parts.visible=mode==='C';
+ if(mode==='A'){plain.g.position.set(-.10,.68,0);efficient.g.position.set(-.10,-1.62,0);plain.g.rotation.y=.15+.12*p;efficient.g.rotation.y=.15+.12*p;flow(plain,t+.05);flow(efficient,t+.05);cam.position.set(1.3-.25*p,1.0,8.7-1.1*p);cam.lookAt(0,.38,0);}
+ else if(mode==='B'){plain.g.position.set(-.8,0,0);efficient.g.position.set(.8,0,0);plain.g.rotation.y=.04;efficient.g.rotation.y=-.04;plain.spout.position.x=efficient.spout.position.x=.3;flow(plain,t+.05);flow(efficient,t+.05);cam.position.set(.8-.4*p,1.2,8-1.4*p);cam.lookAt(.1,.85,0);}
+ else {parts.rotation.y=.2+.8*p;barrel.position.y=.4+.65*p;insert.position.y=.10-.06*p;holes.position.y=-.06*p;
+ for(let i=0;i<40;i++){let u=(i/40+t*1.6)%1;let k=i*2.4;dummy.position.set(.24*Math.sin(k)*u,.08-u*1.35,.22*Math.cos(k)*u);dummy.scale.setScalar(.5+.7*u);dummy.updateMatrix();bubble.setMatrixAt(i,dummy.matrix)}bubble.instanceMatrix.needsUpdate=true;
+ cam.position.set(1.8-.8*p,1.6-.3*p,4.9-.5*p);cam.lookAt(0,-.15,0);
+ }
+ r.render(s,cam);
+});
+</script></body></html>

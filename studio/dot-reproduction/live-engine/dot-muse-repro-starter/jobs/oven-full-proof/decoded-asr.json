@@ -1,0 +1,808 @@
+{
+  "result": {
+    "pass": true,
+    "source_words": 78,
+    "decoded_words": 78,
+    "exact_asr": true,
+    "within_180ms": 76,
+    "outliers": [
+      {
+        "word": "use",
+        "source": 10.82,
+        "decoded": 11.2,
+        "delta": 0.38
+      },
+      {
+        "word": "Follow",
+        "source": 17.56,
+        "decoded": 17.8,
+        "delta": 0.24
+      }
+    ]
+  },
+  "decoded_words": [
+    {
+      "word": " Stop",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": " wasting",
+      "start": 0.36,
+      "end": 0.74
+    },
+    {
+      "word": " oven",
+      "start": 0.74,
+      "end": 1.16
+    },
+    {
+      "word": " heat.",
+      "start": 1.16,
+      "end": 1.48
+    },
+    {
+      "word": " Every",
+      "start": 1.6,
+      "end": 1.84
+    },
+    {
+      "word": " time",
+      "start": 1.84,
+      "end": 2.08
+    },
+    {
+      "word": " you",
+      "start": 2.08,
+      "end": 2.28
+    },
+    {
+      "word": " open",
+      "start": 2.28,
+      "end": 2.48
+    },
+    {
+      "word": " the",
+      "start": 2.48,
+      "end": 2.68
+    },
+    {
+      "word": " door",
+      "start": 2.68,
+      "end": 2.78
+    },
+    {
+      "word": " to",
+      "start": 2.78,
+      "end": 3.02
+    },
+    {
+      "word": " check",
+      "start": 3.02,
+      "end": 3.28
+    },
+    {
+      "word": " progress,",
+      "start": 3.28,
+      "end": 3.82
+    },
+    {
+      "word": " some",
+      "start": 4.24,
+      "end": 4.42
+    },
+    {
+      "word": " hot",
+      "start": 4.42,
+      "end": 4.72
+    },
+    {
+      "word": " air",
+      "start": 4.72,
+      "end": 4.98
+    },
+    {
+      "word": " escapes.",
+      "start": 4.98,
+      "end": 5.4
+    },
+    {
+      "word": " The",
+      "start": 5.8,
+      "end": 5.94
+    },
+    {
+      "word": " oven",
+      "start": 5.94,
+      "end": 6.18
+    },
+    {
+      "word": " may",
+      "start": 6.18,
+      "end": 6.38
+    },
+    {
+      "word": " need",
+      "start": 6.38,
+      "end": 6.7
+    },
+    {
+      "word": " extra",
+      "start": 6.7,
+      "end": 6.96
+    },
+    {
+      "word": " energy",
+      "start": 6.96,
+      "end": 7.36
+    },
+    {
+      "word": " to",
+      "start": 7.36,
+      "end": 7.7
+    },
+    {
+      "word": " recover",
+      "start": 7.7,
+      "end": 7.94
+    },
+    {
+      "word": " its",
+      "start": 7.94,
+      "end": 8.22
+    },
+    {
+      "word": " temperature.",
+      "start": 8.22,
+      "end": 8.7
+    },
+    {
+      "word": " Instead",
+      "start": 9.04,
+      "end": 9.18
+    },
+    {
+      "word": " of",
+      "start": 9.18,
+      "end": 9.82
+    },
+    {
+      "word": " constantly",
+      "start": 9.82,
+      "end": 9.94
+    },
+    {
+      "word": " opening",
+      "start": 9.94,
+      "end": 10.26
+    },
+    {
+      "word": " the",
+      "start": 10.26,
+      "end": 10.5
+    },
+    {
+      "word": " door,",
+      "start": 10.5,
+      "end": 10.72
+    },
+    {
+      "word": " use",
+      "start": 11.2,
+      "end": 11.2
+    },
+    {
+      "word": " the",
+      "start": 11.2,
+      "end": 11.48
+    },
+    {
+      "word": " window",
+      "start": 11.48,
+      "end": 11.72
+    },
+    {
+      "word": " and",
+      "start": 11.72,
+      "end": 12.0
+    },
+    {
+      "word": " oven",
+      "start": 12.0,
+      "end": 12.24
+    },
+    {
+      "word": " light",
+      "start": 12.24,
+      "end": 12.5
+    },
+    {
+      "word": " when",
+      "start": 12.5,
+      "end": 12.68
+    },
+    {
+      "word": " available.",
+      "start": 12.68,
+      "end": 13.14
+    },
+    {
+      "word": " If",
+      "start": 13.44,
+      "end": 13.6
+    },
+    {
+      "word": " the",
+      "start": 13.6,
+      "end": 13.76
+    },
+    {
+      "word": " window",
+      "start": 13.76,
+      "end": 13.94
+    },
+    {
+      "word": " needs",
+      "start": 13.94,
+      "end": 14.36
+    },
+    {
+      "word": " cleaning,",
+      "start": 14.36,
+      "end": 14.78
+    },
+    {
+      "word": " follow",
+      "start": 15.28,
+      "end": 15.38
+    },
+    {
+      "word": " the",
+      "start": 15.38,
+      "end": 15.72
+    },
+    {
+      "word": " manual",
+      "start": 15.72,
+      "end": 15.96
+    },
+    {
+      "word": " after",
+      "start": 15.96,
+      "end": 16.38
+    },
+    {
+      "word": " the",
+      "start": 16.38,
+      "end": 16.52
+    },
+    {
+      "word": " oven",
+      "start": 16.52,
+      "end": 16.76
+    },
+    {
+      "word": " cools.",
+      "start": 16.76,
+      "end": 17.5
+    },
+    {
+      "word": " Follow",
+      "start": 17.8,
+      "end": 17.8
+    },
+    {
+      "word": " the",
+      "start": 17.8,
+      "end": 18.12
+    },
+    {
+      "word": " recipe",
+      "start": 18.12,
+      "end": 18.44
+    },
+    {
+      "word": " and",
+      "start": 18.44,
+      "end": 19.04
+    },
+    {
+      "word": " open",
+      "start": 19.04,
+      "end": 19.32
+    },
+    {
+      "word": " when",
+      "start": 19.32,
+      "end": 19.58
+    },
+    {
+      "word": " you",
+      "start": 19.58,
+      "end": 19.94
+    },
+    {
+      "word": " actually",
+      "start": 19.94,
+      "end": 20.12
+    },
+    {
+      "word": " need",
+      "start": 20.12,
+      "end": 20.38
+    },
+    {
+      "word": " to.",
+      "start": 20.38,
+      "end": 20.62
+    },
+    {
+      "word": " The",
+      "start": 20.82,
+      "end": 20.96
+    },
+    {
+      "word": " amount",
+      "start": 20.96,
+      "end": 21.22
+    },
+    {
+      "word": " of",
+      "start": 21.22,
+      "end": 21.68
+    },
+    {
+      "word": " energy",
+      "start": 21.68,
+      "end": 21.9
+    },
+    {
+      "word": " saved",
+      "start": 21.9,
+      "end": 22.3
+    },
+    {
+      "word": " varies,",
+      "start": 22.3,
+      "end": 22.74
+    },
+    {
+      "word": " but",
+      "start": 23.06,
+      "end": 23.18
+    },
+    {
+      "word": " skipping",
+      "start": 23.18,
+      "end": 23.5
+    },
+    {
+      "word": " unnecessary",
+      "start": 23.5,
+      "end": 24.32
+    },
+    {
+      "word": " door",
+      "start": 24.32,
+      "end": 24.78
+    },
+    {
+      "word": " openings",
+      "start": 24.78,
+      "end": 25.16
+    },
+    {
+      "word": " keeps",
+      "start": 25.16,
+      "end": 25.6
+    },
+    {
+      "word": " more",
+      "start": 25.6,
+      "end": 25.92
+    },
+    {
+      "word": " heat",
+      "start": 25.92,
+      "end": 26.18
+    },
+    {
+      "word": " inside.",
+      "start": 26.18,
+      "end": 26.6
+    }
+  ],
+  "raw_decoded_words": [
+    {
+      "word": " Stop",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": " wasting",
+      "start": 0.36,
+      "end": 0.74
+    },
+    {
+      "word": " oven",
+      "start": 0.74,
+      "end": 1.16
+    },
+    {
+      "word": " heat.",
+      "start": 1.16,
+      "end": 1.48
+    },
+    {
+      "word": " Every",
+      "start": 1.6,
+      "end": 1.84
+    },
+    {
+      "word": " time",
+      "start": 1.84,
+      "end": 2.08
+    },
+    {
+      "word": " you",
+      "start": 2.08,
+      "end": 2.28
+    },
+    {
+      "word": " open",
+      "start": 2.28,
+      "end": 2.48
+    },
+    {
+      "word": " the",
+      "start": 2.48,
+      "end": 2.68
+    },
+    {
+      "word": " door",
+      "start": 2.68,
+      "end": 2.78
+    },
+    {
+      "word": " to",
+      "start": 2.78,
+      "end": 3.02
+    },
+    {
+      "word": " check",
+      "start": 3.02,
+      "end": 3.28
+    },
+    {
+      "word": " progress,",
+      "start": 3.28,
+      "end": 3.82
+    },
+    {
+      "word": " some",
+      "start": 4.24,
+      "end": 4.42
+    },
+    {
+      "word": " hot",
+      "start": 4.42,
+      "end": 4.72
+    },
+    {
+      "word": " air",
+      "start": 4.72,
+      "end": 4.98
+    },
+    {
+      "word": " escapes.",
+      "start": 4.98,
+      "end": 5.4
+    },
+    {
+      "word": " The",
+      "start": 5.8,
+      "end": 5.94
+    },
+    {
+      "word": " oven",
+      "start": 5.94,
+      "end": 6.18
+    },
+    {
+      "word": " may",
+      "start": 6.18,
+      "end": 6.38
+    },
+    {
+      "word": " need",
+      "start": 6.38,
+      "end": 6.7
+    },
+    {
+      "word": " extra",
+      "start": 6.7,
+      "end": 6.96
+    },
+    {
+      "word": " energy",
+      "start": 6.96,
+      "end": 7.36
+    },
+    {
+      "word": " to",
+      "start": 7.36,
+      "end": 7.7
+    },
+    {
+      "word": " recover",
+      "start": 7.7,
+      "end": 7.94
+    },
+    {
+      "word": " its",
+      "start": 7.94,
+      "end": 8.22
+    },
+    {
+      "word": " temperature.",
+      "start": 8.22,
+      "end": 8.7
+    },
+    {
+      "word": " Instead",
+      "start": 9.04,
+      "end": 9.18
+    },
+    {
+      "word": " of",
+      "start": 9.18,
+      "end": 9.82
+    },
+    {
+      "word": " constantly",
+      "start": 9.82,
+      "end": 9.94
+    },
+    {
+      "word": " opening",
+      "start": 9.94,
+      "end": 10.26
+    },
+    {
+      "word": " the",
+      "start": 10.26,
+      "end": 10.5
+    },
+    {
+      "word": " door,",
+      "start": 10.5,
+      "end": 10.72
+    },
+    {
+      "word": " use",
+      "start": 11.2,
+      "end": 11.2
+    },
+    {
+      "word": " the",
+      "start": 11.2,
+      "end": 11.48
+    },
+    {
+      "word": " window",
+      "start": 11.48,
+      "end": 11.72
+    },
+    {
+      "word": " and",
+      "start": 11.72,
+      "end": 12.0
+    },
+    {
+      "word": " oven",
+      "start": 12.0,
+      "end": 12.24
+    },
+    {
+      "word": " light",
+      "start": 12.24,
+      "end": 12.5
+    },
+    {
+      "word": " when",
+      "start": 12.5,
+      "end": 12.68
+    },
+    {
+      "word": " available.",
+      "start": 12.68,
+      "end": 13.14
+    },
+    {
+      "word": " If",
+      "start": 13.44,
+      "end": 13.6
+    },
+    {
+      "word": " the",
+      "start": 13.6,
+      "end": 13.76
+    },
+    {
+      "word": " window",
+      "start": 13.76,
+      "end": 13.94
+    },
+    {
+      "word": " needs",
+      "start": 13.94,
+      "end": 14.36
+    },
+    {
+      "word": " cleaning,",
+      "start": 14.36,
+      "end": 14.78
+    },
+    {
+      "word": " follow",
+      "start": 15.28,
+      "end": 15.38
+    },
+    {
+      "word": " the",
+      "start": 15.38,
+      "end": 15.72
+    },
+    {
+      "word": " manual",
+      "start": 15.72,
+      "end": 15.96
+    },
+    {
+      "word": " after",
+      "start": 15.96,
+      "end": 16.38
+    },
+    {
+      "word": " the",
+      "start": 16.38,
+      "end": 16.52
+    },
+    {
+      "word": " oven",
+      "start": 16.52,
+      "end": 16.76
+    },
+    {
+      "word": " cools.",
+      "start": 16.76,
+      "end": 17.5
+    },
+    {
+      "word": " Follow",
+      "start": 17.8,
+      "end": 17.8
+    },
+    {
+      "word": " the",
+      "start": 17.8,
+      "end": 18.12
+    },
+    {
+      "word": " recipe",
+      "start": 18.12,
+      "end": 18.44
+    },
+    {
+      "word": " and",
+      "start": 18.44,
+      "end": 19.04
+    },
+    {
+      "word": " open",
+      "start": 19.04,
+      "end": 19.32
+    },
+    {
+      "word": " when",
+      "start": 19.32,
+      "end": 19.58
+    },
+    {
+      "word": " you",
+      "start": 19.58,
+      "end": 19.94
+    },
+    {
+      "word": " actually",
+      "start": 19.94,
+      "end": 20.12
+    },
+    {
+      "word": " need",
+      "start": 20.12,
+      "end": 20.38
+    },
+    {
+      "word": " to.",
+      "start": 20.38,
+      "end": 20.62
+    },
+    {
+      "word": " The",
+      "start": 20.82,
+      "end": 20.96
+    },
+    {
+      "word": " amount",
+      "start": 20.96,
+      "end": 21.22
+    },
+    {
+      "word": " of",
+      "start": 21.22,
+      "end": 21.68
+    },
+    {
+      "word": " energy",
+      "start": 21.68,
+      "end": 21.9
+    },
+    {
+      "word": " saved",
+      "start": 21.9,
+      "end": 22.3
+    },
+    {
+      "word": " varies,",
+      "start": 22.3,
+      "end": 22.74
+    },
+    {
+      "word": " but",
+      "start": 23.06,
+      "end": 23.18
+    },
+    {
+      "word": " skipping",
+      "start": 23.18,
+      "end": 23.5
+    },
+    {
+      "word": " unnecessary",
+      "start": 23.5,
+      "end": 24.32
+    },
+    {
+      "word": " door",
+      "start": 24.32,
+      "end": 24.78
+    },
+    {
+      "word": " openings",
+      "start": 24.78,
+      "end": 25.16
+    },
+    {
+      "word": " keeps",
+      "start": 25.16,
+      "end": 25.6
+    },
+    {
+      "word": " more",
+      "start": 25.6,
+      "end": 25.92
+    },
+    {
+      "word": " heat",
+      "start": 25.92,
+      "end": 26.18
+    },
+    {
+      "word": " inside.",
+      "start": 26.18,
+      "end": 26.6
+    }
+  ],
+  "independent_timing_checks": []
+}

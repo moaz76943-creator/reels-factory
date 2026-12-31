@@ -1,0 +1,10 @@
+LOCK PASS; pinned visual engine/tools and reference bytes match
++ <DOT_WORKSPACE>/muse-repro-starter/engine_snapshot/tools/renderer-runtime/run.sh node <DOT_WORKSPACE>/muse-repro-starter/engine_snapshot/tools/givemotion/package/src/cli.js render <DOT_WORKSPACE>/muse-repro-starter/oven-director-v3.html -o <DOT_WORKSPACE>/muse-repro-starter/jobs/snapshot-proof/raw.mp4 --fps 30 --scale 1 --quality high --workers 2 --capture beginframe --muted --no-cache --frames 0-60
+{
+  "sha256": "b96a9ef691b9aeecfc96c49dbe0d325fed7209882668506df9fc4854fc87ae1b",
+  "elapsed_seconds": 20.32,
+  "reference": "oven",
+  "frame_count": 60,
+  "status": "REFERENCE_REPRODUCTION_ONLY",
+  "publish": false
+}

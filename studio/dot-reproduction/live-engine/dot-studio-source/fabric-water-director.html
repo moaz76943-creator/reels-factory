@@ -1,0 +1,52 @@
+<!doctype html><html data-width="1080" data-height="1920" data-fps="30" data-duration="25.1"><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(assets/fonts/Montserrat_700Bold.ttf)}*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#c5b59f}#rig{position:absolute;left:-180px;top:0;width:1440px;height:1920px;transform-origin:center}
+.photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;opacity:0;will-change:opacity,mask-image;}
+#drop3d{position:absolute;inset:0;width:1440px;height:1920px;pointer-events:none}
+#title{position:absolute;top:185px;left:55px;right:55px;color:#fff;font:700 72px Mont,Arial,sans-serif;text-align:center;text-shadow:0 3px 10px #0d273b,-2px -2px #10283b,2px 2px #10283b}
+</style><script type="importmap">{"imports":{"three":"./tools/three/package/build/three.module.js"}}</script></head><body><div id="rig"><img class="photo" id="dry" src="projects/wet_fabric_darkens/work/dry.png" decoding="sync" loading="eager"><img class="photo" id="wet" src="projects/wet_fabric_darkens/work/wet.png" decoding="sync" loading="eager"><img class="photo" id="macroD" src="projects/wet_fabric_darkens/work/dry-macro.png" decoding="sync" loading="eager"><img class="photo" id="macroW" src="projects/wet_fabric_darkens/work/wet-macro.png" decoding="sync" loading="eager"><img class="photo" id="dropClose" src="projects/wet_fabric_darkens/work/drop-close.png" decoding="sync" loading="eager"><img class="photo" id="boundary" src="projects/wet_fabric_darkens/work/boundary-close.png" decoding="sync" loading="eager"><canvas id="drop3d"></canvas></div><div id="title">CLEAR WATER. DARKER?</div><script type="module">
+import * as T from 'three';
+const E=id=>document.getElementById(id),rig=E('rig'),title=E('title'),photos=['dry','wet','macroD','macroW','dropClose','boundary'].map(E);
+const sources=['dry.png','wet.png','dry-macro.png','wet-macro.png','drop-close.png','boundary-close.png'];
+gm.wait(Promise.all(photos.map(el=>el.decode())));
+const c=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,s=x=>{x=c(x);return x*x*(3-2*x)},land=x=>1-(1-c(x))**3;
+function base(ids){for(let p of photos){p.style.opacity=(ids.includes(p.id)||p.id==='dry')?'1':'0';p.style.clipPath='none';p.style.maskImage='none'}}
+function cam(z,x,y,a=0){z=Math.max(1.04,z);const lx=z*720-540-18,ly=(z-1)*960-18;x=Math.max(-lx,Math.min(lx,x));y=Math.max(-ly,Math.min(ly,y));rig.style.transform=`translate3d(${x}px,${y}px,0) scale(${z}) rotate(${a}deg)`;}
+const renderer=new T.WebGLRenderer({canvas:E('drop3d'),alpha:true,antialias:false});renderer.setPixelRatio(1);renderer.setSize(1440,1920,false);renderer.setClearColor(0,0);const scene=new T.Scene(),camera=new T.OrthographicCamera(0,1440,0,-1920,.1,1000);camera.position.z=500;
+scene.add(new T.HemisphereLight(0xf2f9ff,0x325178,1.2));const key=new T.DirectionalLight(0xfff4df,3);key.position.set(-2,3,4);scene.add(key);
+const body=new T.MeshPhysicalMaterial({color:0xa4d7ff,transparent:true,opacity:.48,metalness:.16,roughness:.035,clearcoat:1,depthWrite:false});
+const drops=[[680,880,40,.0],[760,935,26,.15],[720,970,20,.29]].map(([x,y,r,at])=>{let m=new T.Mesh(new T.SphereGeometry(1,18,12),body.clone());scene.add(m);return {m,x,y,r,at}});
+function water(t){
+ if(t>1.15){E("drop3d").style.display="none";return;}E("drop3d").style.display="block";
+ for(const d of drops){const p=(t-d.at)/.28;d.m.visible=p>=0&&p<1.75;
+  const fall=c(p);const impact=c((p-1)/.75);const size=d.r*(1-s(impact));
+  d.m.position.set(d.x,-d.y+235*(1-fall*fall),0);
+  d.m.scale.set(size*(1+.6*impact),size*(1-.65*impact),size);
+ }
+ renderer.render(scene,camera);
+}
+function patch(amount,x=50,y=48){
+ base(['dry','wet']);const a=c(amount);
+ if(a<=.001){E('wet').style.opacity='0';return}
+ if(a>.985)return;
+ // Several overlapping feathered lobes follow irregular wick progression instead of cutting a hard circle.
+ const l=(rx,ry,cx,cy)=>`radial-gradient(ellipse ${Math.max(.4,rx*a)}% ${Math.max(.4,ry*a)}% at ${cx}% ${cy}%,black 66%,rgba(0,0,0,.8) 78%,transparent 100%)`;
+ E('wet').style.maskImage=[l(37,31,x,y),l(28,26,x-8*a,y-5*a),l(23,34,x+9*a,y+4*a),l(30,22,x+3*a,y-9*a)].join(',');
+ E('wet').style.maskComposite='add';
+}
+function fibers(amount){base(['macroD','macroW']);const a=c(amount);E('macroW').style.maskImage=`radial-gradient(ellipse ${100*a+1}% ${100*a+1}% at 48% 50%,black 55%,transparent 100%)`;}
+gm.onFrame(t=>{
+ title.style.display=t<1.8?'block':'none';title.style.opacity=String(1-c((t-1.35)/.45));title.style.transform=`translateY(${-25*(1-land(t/.28))}px)`;water(t);
+ if(t<1.85){const p=s((t-.18)/1.35);patch(p);cam(mix(1.06,1.26,land(t/1.85)),mix(40,-20,p),mix(10,88,p),mix(-.25,.1,p));return}
+ if(t<2.75){base(['dropClose']);const p=(t-1.85)/.9;cam(mix(1.32,1.1,land(p)),mix(-35,20,p),mix(60,10,p),.35);return}
+ if(t<4.46){base(['dropClose']);const p=(t-2.75)/1.71;cam(mix(1.10,1.33,p),mix(20,-65,p),mix(10,115,p),mix(.35,-.25,p));return}
+ if(t<7.15){patch(1);const p=(t-4.46)/2.69;cam(mix(1.30,1.07,s(p)),mix(-80,60,p),mix(82,0,p),mix(.4,-.35,p));return}
+ if(t<10.58){base(['macroD']);const p=(t-7.15)/3.43;cam(mix(1.10,1.25,p),mix(-90,45,p),mix(60,-20,p),mix(-.35,.4,p));return}
+ if(t<13.52){base(['macroD']);const p=(t-10.58)/2.94;cam(mix(1.36,1.15,land(p)),mix(75,-65,p),mix(80,0,p),mix(.55,-.2,p));return}
+ if(t<15.9){const p=(t-13.52)/2.38;fibers(s(p));cam(mix(1.10,1.22,p),mix(-50,75,p),mix(10,55,p),.2);return}
+ if(t<18.45){base(['boundary']);const p=(t-15.9)/2.55;cam(mix(1.2,1.34,p),mix(80,-65,p),mix(70,-25,p),mix(.35,-.35,p));return}
+ if(t<20.82){base(['macroW']);const p=(t-18.45)/2.37;cam(mix(1.25,1.06,s(p)),mix(70,-65,p),mix(80,0,p),mix(.35,-.35,p));return}
+ if(t<22.41){const p=(t-20.82)/1.59;patch(1);cam(mix(1.23,1.10,s(p)),mix(-65,25,p),mix(40,0,p),mix(-.35,.25,p));return}
+ {const p=c((t-22.41)/2.55);patch(1-s(p));cam(mix(1.10,1.24,p),mix(25,-25,p),mix(0,50,p),mix(.25,0,p));}
+});
+gm.log('Matched wet/dry photo texture; physical spread and 3D water droplets. Drying is qualitative time-compressed illustration.');
+</script></body></html>

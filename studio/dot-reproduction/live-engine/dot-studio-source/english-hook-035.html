@@ -1,0 +1,18 @@
+<!doctype html><html data-width="1080" data-height="1920" data-duration="2.7" data-fps="30"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:1080px;height:1920px;background:#292929;color:white;font-family:Arial}#scene{position:absolute;inset:0;transform-origin:50% 43%;}
+#base{position:absolute;top:120px;left:0;width:1080px;height:auto;object-fit:contain}
+.num{position:absolute;top:520px;height:174px;width:342px;display:flex;align-items:center;justify-content:center;font:800 94px monospace;letter-spacing:-4px;color:#243228;text-shadow:0 1px 0 #ffffff30}
+#n0{left:120px}#n1{left:617px}
+#badge{position:absolute;left:50px;top:50px;font:800 32px Arial;color:white;background:#0b746f;border-radius:10px;padding:14px 19px}
+#q{position:absolute;left:58px;right:58px;top:1050px;text-align:center;font:800 79px Arial;line-height:1.06;text-shadow:0 4px 8px #171717}
+#tiny{position:absolute;left:50px;right:50px;top:1255px;text-align:center;font:600 36px Arial;color:#e3e3e3}
+#left,#right{position:absolute;top:800px;width:390px;text-align:center;font:800 40px Arial;text-shadow:0 2px 6px #111;opacity:0}#left{left:95px}#right{left:596px}
+</style></head><body><div id="scene"><img id="base" src="projects/english_how_long_does_it_take/work/two-timers.png"><div class="num" id="n0"></div><div class="num" id="n1"></div><div id="left">TEN MINUTES</div><div id="right">FIFTEEN MINUTES</div></div><div id="badge">LEARN ENGLISH DAILY</div><div id="q"></div><div id="tiny">EXAMPLE DURATIONS</div>
+<script>const mode='MODE_ID',$=s=>document.querySelector(s),e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};gm.wait(Promise.all([...document.images].map(i=>i.decode())));
+gm.onFrame(t=>{
+ const p=e(t/.8),a=Math.round(10*p),b=Math.round(15*p);
+ $('#scene').style.transform='scale('+(1+.045*e(t/2.7))+')';$('#n0').textContent=String(a).padStart(2,'0')+':00';$('#n1').textContent=String(b).padStart(2,'0')+':00';$('#left').style.opacity=$('#right').style.opacity=e((t-.45)/.55);
+ $('#q').textContent=mode==='A'?'HOW LONG DOES IT TAKE?':mode==='B'?'HOW LONG? ASK ABOUT DURATION.':'ONE QUESTION. TWO ANSWERS.';
+ $('#q').style.transform='translateY('+(25*(1-e(t/.46)))+'px)';$('#q').style.opacity=.5+.5*e(t/.46);
+});
+</script></body></html>
