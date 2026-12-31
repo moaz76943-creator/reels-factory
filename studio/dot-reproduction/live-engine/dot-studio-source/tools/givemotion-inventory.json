@@ -1,0 +1,825 @@
+{
+  "schema": "dot.givemotion.inventory.v1",
+  "package": "givemotion",
+  "version": "0.1.9",
+  "expected_files": 136,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 6333,
+      "sha256": "bcb7b2ed206fafa1ec226cb6a2bb4b3aadedf7fc75688fac7bd29602772d5252",
+      "git_blob": "b3f8b8430d6b3503d7306c8e048c8d68e5a85faf"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1102,
+      "sha256": "91d0eb38aa927bff466dbb5b1280fd9ec03d9033aa71a9cfd9e883cf4358d9d8",
+      "git_blob": "6c247a642e3d39a4480742b85c8a2caf8beac159"
+    },
+    {
+      "path": "README.md",
+      "bytes": 41982,
+      "sha256": "ef4e2172d9f426090b56f9fd6cb61f24a3b0a5367e84673b73619aefab7f04e0",
+      "git_blob": "97703e6cd4f4c46535b8e1d1b0b5a62623aa4663"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 3153,
+      "sha256": "874dee8ce9ecca321158e8f2bed168c4ad8a75ab77deee31f9b7860584a459c2",
+      "git_blob": "f08be3375e9c291ef6cb4765c0312b7ba691f32c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 2892,
+      "sha256": "0eec0f8de790806290c6700b59d3a1a62c6cd9e882d8f3005cdb56e7acf97606",
+      "git_blob": "29e298cfe3f3ca54f54f9802c4e3c3cb7e05bf88"
+    },
+    {
+      "path": "blocks/bar-chart.html",
+      "bytes": 5609,
+      "sha256": "2512965995342b29f54998b7d8e7577aec3fe1e06f5710e260793a00b41c559d",
+      "git_blob": "470963e7c99d52802b8f557cc8dea3b44bbad314"
+    },
+    {
+      "path": "blocks/browser-window.html",
+      "bytes": 4964,
+      "sha256": "3f4d011156a2bbdd2fe52166a7d3b07d449f9a0941f98b7a6fa21e1c801526ff",
+      "git_blob": "dfef0af8fa8ecb616b70e6421b0c063c605fefac"
+    },
+    {
+      "path": "blocks/callout.html",
+      "bytes": 4224,
+      "sha256": "9aedb0ad1ed11e5e9409094b783da112cc0f6b430bb9874245ce2ca91838ea60",
+      "git_blob": "287db019b0e426932a9f1b4c3b0d98a5b4a73b7d"
+    },
+    {
+      "path": "blocks/captions.html",
+      "bytes": 7884,
+      "sha256": "39c5d055c03732b352a99fffe52890c304c15c85bb4ed3e03bc81172e16ed0d3",
+      "git_blob": "8a11ec4ae89f26ccf559f0d4d062de6c115fa28b"
+    },
+    {
+      "path": "blocks/checklist.html",
+      "bytes": 2355,
+      "sha256": "3472093e0c3adfa3f53f66472f6b6a97f56727dd308d598a72fc7eec10aa28c5",
+      "git_blob": "645bf5976345c1dcd4e3574ee61049eb85225deb"
+    },
+    {
+      "path": "blocks/code-window.html",
+      "bytes": 10161,
+      "sha256": "e0f7582bc18fc5026beea1a8cb8fafdf3cd927c9210c31afdb3ac7ac961dc304",
+      "git_blob": "edc75921cc024417a869e3fb8ca7bf39a8874cd3"
+    },
+    {
+      "path": "blocks/compare.html",
+      "bytes": 2663,
+      "sha256": "17bd8819d78954b2a899ad70796bf8815b143db6778efb0f884b17012b942915",
+      "git_blob": "0fe1de33c298001acef669225b8bd439682e05c3"
+    },
+    {
+      "path": "blocks/cursor.html",
+      "bytes": 12619,
+      "sha256": "8b20f102ed7b90ab1061e888b0c3986c3e9e458d967246f700306087e94ec330",
+      "git_blob": "50ba26ad4debe8e50e55f352512437c9fa2bdc8f"
+    },
+    {
+      "path": "blocks/end-card.html",
+      "bytes": 2515,
+      "sha256": "914801dffc6943df5c487a10898acab48299d3fa44ffd747e07f63db99005dd8",
+      "git_blob": "3fb0c791187aa4df48ba9b9577b3b3f8d5febe85"
+    },
+    {
+      "path": "blocks/gradient-bg.html",
+      "bytes": 3017,
+      "sha256": "9eda5d81e99cfd1f60b413a1477f4146e353cbf6b8c6e0e33f7fbdb6931078b5",
+      "git_blob": "7e2a0372e419dc7a3654e6f4234c8bfdd31fa971"
+    },
+    {
+      "path": "blocks/grid-bg.html",
+      "bytes": 1940,
+      "sha256": "65e50386bfc6ef3f06a2b05065a082430359fea51b15fdbfb0cac3e76cb0ba77",
+      "git_blob": "de7f3b615a4c8fb14e70232ebedf3a96901e6678"
+    },
+    {
+      "path": "blocks/highlight.html",
+      "bytes": 1227,
+      "sha256": "d2b598ef5ff5d444e7d198d73d65d5f7191356fe29d7914c63f3753d4cba7475",
+      "git_blob": "0cc32326c755df007b3e3d264c570d542c6d401c"
+    },
+    {
+      "path": "blocks/line-chart.html",
+      "bytes": 3950,
+      "sha256": "b8d017a48269701b7c1f0147aef36a44ecfe7ba180ec68bcee38a132301f7f11",
+      "git_blob": "72ffa4f62eab28c5a87dc0ae6f3e3a19b259f00e"
+    },
+    {
+      "path": "blocks/logo-reveal.html",
+      "bytes": 2531,
+      "sha256": "0a4100f55b3022010e9cf2a0598e26cf2345027813add3c22d0482941fbbc558",
+      "git_blob": "8fc407d2e9f3bd803c89be18d9cd353094f10406"
+    },
+    {
+      "path": "blocks/lottie.html",
+      "bytes": 2761,
+      "sha256": "c65d545eccb906a4d6836d92b6c5305642d669a122eee2c32eb74d2df1fba492",
+      "git_blob": "67f87db05b3570c0ca7d60a637b6a60d93385884"
+    },
+    {
+      "path": "blocks/lower-third.html",
+      "bytes": 1619,
+      "sha256": "401d72be24b2fa455eedff02a8eee3cab424844b0185b8df6219d55d854e216b",
+      "git_blob": "acb0bc2a3cbc6ffb908697ecd83d136a2b61b68c"
+    },
+    {
+      "path": "blocks/phone.html",
+      "bytes": 1545,
+      "sha256": "c2cc9df2e14bee032ed74c52ac4252da0e8596e6d0311b21645f7e8d4a7f96b0",
+      "git_blob": "53283ff42f23bf235c9745e410ca866400c5c822"
+    },
+    {
+      "path": "blocks/quote.html",
+      "bytes": 1475,
+      "sha256": "3fcb75e7ecefdff901233c1b053add8a9deb892b4c197a7f10be4e110a7f892d",
+      "git_blob": "f711b08548637e0d5677eb17d2008ec746e99c12"
+    },
+    {
+      "path": "blocks/stat.html",
+      "bytes": 1983,
+      "sha256": "2e165929c179335bd3d80aeccaff30e4f674de82bda822e5f436832ca644c901",
+      "git_blob": "bd463667fb75be907c6dd18476da34d04987a638"
+    },
+    {
+      "path": "blocks/steps.html",
+      "bytes": 2872,
+      "sha256": "8a98eee9604d0a3e0380270e60086e3405398d3bb1e0694a6354ff09ff41aa35",
+      "git_blob": "41cd09c2836c01ced2596d318dfd7d138eb898bb"
+    },
+    {
+      "path": "blocks/title-card.html",
+      "bytes": 1917,
+      "sha256": "da6cc3e1ab118b6010b519727fe8352d550410ce4aecae1cdceece6650bf796e",
+      "git_blob": "bda55ddc83ce20ba053cfc53baa99c24fb27a42d"
+    },
+    {
+      "path": "blocks/word-pop.html",
+      "bytes": 2169,
+      "sha256": "f86bb85a8f7e851aa5ec8b8813e87c5db3f32bd24cd56c4ae39851e9c9bb2472",
+      "git_blob": "79350b9de0a95eae322e7b7d186a35ded60b8a3c"
+    },
+    {
+      "path": "examples/bench/index.html",
+      "bytes": 1265,
+      "sha256": "5fbdd0473ac2c1c1a8324218553d84c3a342f8cf3d223b9290ed6e485c83b6a0",
+      "git_blob": "51b65a146016ca91509062a15bf917abdf6c5940"
+    },
+    {
+      "path": "examples/data-story/data.json",
+      "bytes": 252,
+      "sha256": "75d9384e02acca12e8a63f02b21c53338609bb93bb77762fd86897b75ee9fbe2",
+      "git_blob": "e4e3e3b118dc4c1cb969f2163414acd8835a4174"
+    },
+    {
+      "path": "examples/data-story/index.html",
+      "bytes": 23305,
+      "sha256": "79b3b1f7694226c47385aefe477ab9266edcc2b86d5d403c04c71661c1f5a78a",
+      "git_blob": "9d37b69aa6aefce407cbe9598581cfafa6e8eb77"
+    },
+    {
+      "path": "examples/data-story/other.json",
+      "bytes": 569,
+      "sha256": "c66cc56a32c831532ab12dfb12a49ee5e49ff8c2294e5366b31281fe5585a474",
+      "git_blob": "b94769ae5a1c3a15a036fc6c1f929285bc090bdd"
+    },
+    {
+      "path": "examples/generative/index.html",
+      "bytes": 2608,
+      "sha256": "628e97df96d5ab270e8429454289fe721f7ac9c9cc522b404966d8c41032ad37",
+      "git_blob": "280c7e8ec690781612a4732edbe199538d505924"
+    },
+    {
+      "path": "examples/made-by-agents/README.md",
+      "bytes": 465,
+      "sha256": "3741874a11178e944bcddd17c402117edab33ad948298ebbc6a6fe9c94486417",
+      "git_blob": "6e1b21f72b9848b29cdbb49ddbf6aa5cc1c2a507"
+    },
+    {
+      "path": "examples/made-by-agents/photosynthesis/blocks/checklist.html",
+      "bytes": 2355,
+      "sha256": "3472093e0c3adfa3f53f66472f6b6a97f56727dd308d598a72fc7eec10aa28c5",
+      "git_blob": "645bf5976345c1dcd4e3574ee61049eb85225deb"
+    },
+    {
+      "path": "examples/made-by-agents/photosynthesis/blocks/end-card.html",
+      "bytes": 1980,
+      "sha256": "c6da891fde3dfff92c0ccbfe7806d19927dc5f69d052a8ba9900226e779f6c43",
+      "git_blob": "202a996b7a7c9fd93091c682f8b9010b42256ac0"
+    },
+    {
+      "path": "examples/made-by-agents/photosynthesis/blocks/gradient-bg.html",
+      "bytes": 2898,
+      "sha256": "4eab1dcb07d904b85706a20b4d464d6651cb750332f24af2379a15a89000d69b",
+      "git_blob": "ae14a1f630d08601d7b2fd8842a0de032ab6067b"
+    },
+    {
+      "path": "examples/made-by-agents/photosynthesis/blocks/steps.html",
+      "bytes": 2872,
+      "sha256": "8a98eee9604d0a3e0380270e60086e3405398d3bb1e0694a6354ff09ff41aa35",
+      "git_blob": "41cd09c2836c01ced2596d318dfd7d138eb898bb"
+    },
+    {
+      "path": "examples/made-by-agents/photosynthesis/blocks/title-card.html",
+      "bytes": 1917,
+      "sha256": "da6cc3e1ab118b6010b519727fe8352d550410ce4aecae1cdceece6650bf796e",
+      "git_blob": "bda55ddc83ce20ba053cfc53baa99c24fb27a42d"
+    },
+    {
+      "path": "examples/made-by-agents/photosynthesis/index.html",
+      "bytes": 12479,
+      "sha256": "c84843f334ac44642bd33ae451bcf266d32511b35e31c1a18b7381ffd05ea02d",
+      "git_blob": "6ddc90c04449d3838bbde7ce9406a1e544ded7c0"
+    },
+    {
+      "path": "examples/personalized/index.html",
+      "bytes": 1894,
+      "sha256": "c26fabf5a906b73c5866f2c3b94e82f4a81108eeb84182712a103e9ebe6bfcfe",
+      "git_blob": "d7c16980f8c0ade6cb113433adc7ad7f74a3b6f3"
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 4235,
+      "sha256": "0b339835a0957c028c3aa28108b3f7c4a183913e58bef9af73315e1ba3055061",
+      "git_blob": "b06c6916ac7cc8221a2e22f6fa01b01198b2770e"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2065,
+      "sha256": "143edd4680cac940c4d1c236bef32174c3c5b398e5d449553199662f3b8e6589",
+      "git_blob": "50904108b2d3ca37be9a3329d2145bc820aa12d5"
+    },
+    {
+      "path": "skills/givemotion/SKILL.md",
+      "bytes": 14995,
+      "sha256": "2e2be055a3b1aa16698a826f35b69d828c3d7b01b83bf996caf3c1377b688b2d",
+      "git_blob": "69169444e0b089a1af1d6f3a1527283fdcd45f79"
+    },
+    {
+      "path": "skills/givemotion/references/api.md",
+      "bytes": 7107,
+      "sha256": "c67bbcf924a47570151806c41992bcb41b3de938bdff87716cc2c7d43fd162f6",
+      "git_blob": "d18f233e4307b5acc754723202d4f976dd53575b"
+    },
+    {
+      "path": "skills/givemotion/references/camera.md",
+      "bytes": 13368,
+      "sha256": "6e14a6a8863737b0081d2533c93e07a73a574cb31567362b8810e652b78b2dd5",
+      "git_blob": "a8072c6e2df6d66b69e6f9e2209233be377037b1"
+    },
+    {
+      "path": "skills/givemotion/references/charts.md",
+      "bytes": 12072,
+      "sha256": "0267bd432ebe73ac5ccba48cf0ceecf1346256f50f5ab8e3de83bd13d1f9c30a",
+      "git_blob": "797a7a803c40858dadcb44e9584d2c797dcb6214"
+    },
+    {
+      "path": "skills/givemotion/references/check-codes.md",
+      "bytes": 20329,
+      "sha256": "0ca779aa1233323358a0daa47d98ef53312b4ed971219c6dae61ef07b44fa81f",
+      "git_blob": "d95e55f07d2066b765cef6ca50cb9e56fcaa4b62"
+    },
+    {
+      "path": "skills/givemotion/references/data-templates.md",
+      "bytes": 9083,
+      "sha256": "35611fbbe275fdec82c7ccc0338994e9e33992830e79529b319170b88a470c7c",
+      "git_blob": "a8419376adfdc3e7d16ce3054688c85a0bb75fbf"
+    },
+    {
+      "path": "skills/givemotion/references/diagrams.md",
+      "bytes": 12446,
+      "sha256": "4810ab3f5bfcab1020e232ab8f4ef412db1bf410e65679e0f4a08b3be64abae7",
+      "git_blob": "5758463ec22d42deb337e1d8249c9c2236374166"
+    },
+    {
+      "path": "skills/givemotion/references/direction.md",
+      "bytes": 4288,
+      "sha256": "082e84acac57ec5823bb836587238c8f7ce63435c43be0a5ebd161fee46fcba4",
+      "git_blob": "906d1a4be2ffcb56c9ec913f790331fe60c969dd"
+    },
+    {
+      "path": "skills/givemotion/references/genres/code-explainer.md",
+      "bytes": 1806,
+      "sha256": "bd20b62a85fd4b0872548a38601971023a0d64292cc1c48c9c2830303d160c40",
+      "git_blob": "f6acfb65d8a99a4be73c063c5a65f3250cf7815d"
+    },
+    {
+      "path": "skills/givemotion/references/genres/data-story.md",
+      "bytes": 2061,
+      "sha256": "bd96988bfc65ecb15d9c0b07440a3823ffb96e57a368956410292532e5ef616a",
+      "git_blob": "3f2c29ac7e99ad931c149d938066e62c7f36359d"
+    },
+    {
+      "path": "skills/givemotion/references/genres/explainer.md",
+      "bytes": 2166,
+      "sha256": "1d618983102ea36d24a5f9e21a63d14003fb2728cadc47ba16c4278982694d75",
+      "git_blob": "c33264505852283d910a65a4285955e6f77b5e6f"
+    },
+    {
+      "path": "skills/givemotion/references/genres/hand-drawn.md",
+      "bytes": 2070,
+      "sha256": "9b3e6d9562f496461b40c0460960216beb469b548ac0c74829455dac3994d81b",
+      "git_blob": "0f8d45961983c730951535ef7fdb4a5430015552"
+    },
+    {
+      "path": "skills/givemotion/references/genres/logo-sting.md",
+      "bytes": 1692,
+      "sha256": "c219fef860a94dd20ceb6d27a97f4dc01e64c04fac4e47d3bebc6c4aca994e1f",
+      "git_blob": "b72c9ea87833c9199062eeee7aa79d2caa74f1c0"
+    },
+    {
+      "path": "skills/givemotion/references/genres/promo.md",
+      "bytes": 1711,
+      "sha256": "8532b05a09dce6f03a013650275add750e30ed0cfd60acd65f03a16258c53117",
+      "git_blob": "f0f2dae0a513a3c551d737378c69294e37ea1217"
+    },
+    {
+      "path": "skills/givemotion/references/genres/ui-demo.md",
+      "bytes": 1962,
+      "sha256": "ae52a513c6abf16def44042191e2ec3780fd48c55c4b5f5ab4b015665d388409",
+      "git_blob": "7d595b3584bcb4d7e4cd84cca3bdd761ffd7d039"
+    },
+    {
+      "path": "skills/givemotion/references/genres/vertical.md",
+      "bytes": 2559,
+      "sha256": "3b4f343a34c4378efb56ea0d681cd9e55d7d4c8b73b5ea9bd2d5399fcbb27ed9",
+      "git_blob": "ca5dca1153976454e003769457b9ec1fdebfa80a"
+    },
+    {
+      "path": "skills/givemotion/references/genres/year-recap.md",
+      "bytes": 1782,
+      "sha256": "1e1995c58733c64115e1b9607566bc285671253f9b6a74a60d1eb150da8523ef",
+      "git_blob": "6d002fa666960f377b4b0dc067d1751093f6ab85"
+    },
+    {
+      "path": "skills/givemotion/references/javascript.md",
+      "bytes": 9261,
+      "sha256": "07d698cae1d7fdbd660edec1233efd3098e0276a9e0100cf04caea389e33b634",
+      "git_blob": "82935ccaeccd7aaf60fc09256be56e77afdb2509"
+    },
+    {
+      "path": "skills/givemotion/references/media-audio.md",
+      "bytes": 8369,
+      "sha256": "4c935ec4acb0be421f8063bc016c19c0a010f3eadbd45b95d9b700ebe4774469",
+      "git_blob": "7dd944d86a7399df0a11319f5a7283bbc65ac440"
+    },
+    {
+      "path": "skills/givemotion/references/motion-design.md",
+      "bytes": 22858,
+      "sha256": "290b79460233cfb19d93409d25576f699e2587310139e58aeed82f5f9de60bbc",
+      "git_blob": "28400606a42fef36cecbffeff7e47bc9deef987a"
+    },
+    {
+      "path": "skills/givemotion/references/output.md",
+      "bytes": 9929,
+      "sha256": "85fc1c5129bf22fc0f4b9c09883737488007a55b1785237565b8c8b8fd678694",
+      "git_blob": "e89a49d3e60a7449e848f9e12049f9247b5bab3f"
+    },
+    {
+      "path": "skills/givemotion/references/review.md",
+      "bytes": 9582,
+      "sha256": "bd393cd279b2c915a750c7092afa43feec3ca3dc8bceaa3b5203d53cf05b31fe",
+      "git_blob": "82f7434bcf51d10d49c2f390c9890b05dd80ff3a"
+    },
+    {
+      "path": "skills/givemotion/references/styles.md",
+      "bytes": 10616,
+      "sha256": "e63fdb52a8eeb87f61822875706cbf8f2976ff513b1e3eb73e6b9e6967053835",
+      "git_blob": "06bdf01bac33536d9bb49677125daddc35f4f648"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/backgrounds-and-ambient.md",
+      "bytes": 7872,
+      "sha256": "28aa1670c8d9ecc82a5fb95185c65b2db70c2a5bc745003fc884db468bf69309",
+      "git_blob": "63e35757cbbd0e3934e74d922b92d3c4a1223baf"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/camera-moves.md",
+      "bytes": 8117,
+      "sha256": "fe19d0a198f5380132fb9c0ecb42947da77e56c69716cc760bfe79ea9634db22",
+      "git_blob": "d6f83fb6b5b9033240035c7469ce7418f7f24790"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/captions-vertical.md",
+      "bytes": 8313,
+      "sha256": "e783def0281e29723ee8e4270ce9451a08647d4f764ecfbfe534402cfda26cd2",
+      "git_blob": "af24838550b5ce76a7f3c866eec79a63a7cc81b8"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/code-on-screen.md",
+      "bytes": 11144,
+      "sha256": "7fb03099e00646038241732857bbeb5225f8982c136a92a79bb14f8f6319ac79",
+      "git_blob": "4f6163d511a366620ed888e3d35fb9710bd7fd3d"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/hand-drawn.md",
+      "bytes": 7753,
+      "sha256": "b798095c0965de7bd9261776facf0602ef0f560729206f4c32bd45f2846f17ba",
+      "git_blob": "dc0a4285d5082c849154c5a3c2a9739f720dc21f"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/impacts-and-energy.md",
+      "bytes": 10133,
+      "sha256": "2daa41ccc4fba19f0dbb5fe400c7fe1b2d19caf2c61b3626b30aba3f96273c75",
+      "git_blob": "8c647f3e49dfcddd49a0c090bf3f900b9287d45a"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/kinetic-type.md",
+      "bytes": 8627,
+      "sha256": "ed70de6947062b09171c164091418a934ac42316fb81789d34ed097c844e4969",
+      "git_blob": "ff6dd97124f535d2bbde780b9260832ce6c5ca12"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/light-and-depth.md",
+      "bytes": 9458,
+      "sha256": "284f33b35eb48ae6307d35d918edfed5d8b78f521fdfcd46ff37ed9121b187e0",
+      "git_blob": "a6b5db3d9a568dd1b6f73b6418e559bfe420fe94"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/logo-reveal.md",
+      "bytes": 8411,
+      "sha256": "0b0f99e0b79625aaf23960881633e2b9524fb014ef54cc53f6eb6be76de4075b",
+      "git_blob": "8575780cab32dcb15c1e9cfb10ebd57393788659"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/numbers-and-charts.md",
+      "bytes": 9086,
+      "sha256": "edb65c1e572555cd91f01f7b808ee8f098619d986675b8feb4c72d99e1b2a154",
+      "git_blob": "94bef444c64851acab22a5cc830f16c74659074b"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/paths-and-maps.md",
+      "bytes": 9488,
+      "sha256": "9e8433b30a755d7cba6c663bb18f5eb9f627a5dd867a6e67ef29ba96adb0590e",
+      "git_blob": "d280645bd91a2cb02e5f24a1ebd835a77dc436e7"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/scene-transitions.md",
+      "bytes": 7644,
+      "sha256": "d3efcd77c38a7860023e8f3f2d8abf571a700ca499d6dfc160efc07b50c8f2a0",
+      "git_blob": "7e267dd419bdc6cb1572ef108a5805f0370e90e3"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/shapes-and-motion-graphics.md",
+      "bytes": 9041,
+      "sha256": "e9b8127c6c979a8382cad8bc55d2bd42c38067b5bf38806cd4023fc550d1fb3a",
+      "git_blob": "2fa98ff128ad4f9a8665825efc76314f9c8a33ab"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/text-reveals.md",
+      "bytes": 8824,
+      "sha256": "25cff26611bc1a25616a1497bf8f489ca75c3181116d361566828627464bb88f",
+      "git_blob": "0b7545d1a5826b8ecca85476e1de6150604193de"
+    },
+    {
+      "path": "skills/givemotion/references/techniques/ui-demo.md",
+      "bytes": 11545,
+      "sha256": "83a80318ac164d37ac113bdc00c526b3a90c3cadc5f81b5abb06b6678e6a9876",
+      "git_blob": "251fc6bcabe1d995bab6e189f90fc81588c6972e"
+    },
+    {
+      "path": "skills/givemotion/references/timeline.md",
+      "bytes": 11416,
+      "sha256": "ef052c8a4c5c380fb36168162009c2d14acd09f42c1c7c69312bfbc79c7848d8",
+      "git_blob": "0c78dcdca78d0e3c29be060210124054e2d02868"
+    },
+    {
+      "path": "src/analyze.js",
+      "bytes": 96234,
+      "sha256": "d25c71b5f587d3c9bb44e14b7419c1229067bb7d919a552a6311327e5cd88eb6",
+      "git_blob": "89c9b3a3ab217d40541185150f39894799f80fbc"
+    },
+    {
+      "path": "src/api.js",
+      "bytes": 1376,
+      "sha256": "24d4cb39228de5f9189d6e669e1a7a4862a936b934912bb1cb6b59f5a3d224f6",
+      "git_blob": "8507348860e9ae861b6cbe4c9722749ddc6c0ad8"
+    },
+    {
+      "path": "src/args.js",
+      "bytes": 2545,
+      "sha256": "752d9f120f1f5fedd750e01c5fb0196f1dda175202374584dc9c8ea88df14b7a",
+      "git_blob": "4b85b7dba502728b7a2a38eb27698727500bb4a8"
+    },
+    {
+      "path": "src/audio-cli.js",
+      "bytes": 4290,
+      "sha256": "80c543f2efc1c13c73e448797b082d78c2fff7586e7524da723d585f0e490d75",
+      "git_blob": "eea1adc2e67c8de619855a7d4b46011a45478527"
+    },
+    {
+      "path": "src/bench.js",
+      "bytes": 9929,
+      "sha256": "a4c60e8a26434d0a65c1ee38a7a38442cfb762aab476a12502f7356dccfba054",
+      "git_blob": "a2027dc5090a19f83df20927c26d1a1414e4c95e"
+    },
+    {
+      "path": "src/browser.js",
+      "bytes": 29448,
+      "sha256": "f241d72b4ca8c7d07e318f3f228eaf8edee862c24df49b52b3c3f837877add43",
+      "git_blob": "e239f66c7e50a57f91a0f38db8624c957095ddda"
+    },
+    {
+      "path": "src/bundle.js",
+      "bytes": 5130,
+      "sha256": "81716acf4871e3b102f7430e60a2ea90cff06724861c1bee950d11e9f8c96f41",
+      "git_blob": "bff6cbb897e07610d5927de667fe8384dcbc0240"
+    },
+    {
+      "path": "src/cdp.js",
+      "bytes": 4409,
+      "sha256": "ab5406a1a8c56757342f2597c102e03046f906f4d452592f6d696ebff963779d",
+      "git_blob": "49f3134641b71c14506f0ee72903c75188a7fc67"
+    },
+    {
+      "path": "src/check.js",
+      "bytes": 178470,
+      "sha256": "5b128212b2e853aa81005f6cc816e8f31498641506546fe9587160aa4b416577",
+      "git_blob": "2cca128e92f067fe419b95027ae470204565d82e"
+    },
+    {
+      "path": "src/cli.js",
+      "bytes": 47952,
+      "sha256": "35e915543059ed2238635a537d30ce3e93f57142ee01adf0dd6ae629bd94b957",
+      "git_blob": "8f9014822aa53544a158e56ab67c69606b86dbb6"
+    },
+    {
+      "path": "src/dev.js",
+      "bytes": 1201,
+      "sha256": "5cf2c93b19b59a2cafd31ddac275da444500098a3ccb0399b4dd2ca4e0be2c71",
+      "git_blob": "b6f4f489c7571ac058cf5a3aed221a689587aa63"
+    },
+    {
+      "path": "src/ffmpeg.js",
+      "bytes": 23037,
+      "sha256": "03fa3309ec63208ae51903f67c3dee0563f28c321ef292f32ed94a3bac4de4e5",
+      "git_blob": "3cba6f233b9070a7d070e65adab6b43a46244926"
+    },
+    {
+      "path": "src/machine.js",
+      "bytes": 9840,
+      "sha256": "d650093cdac252e3cc4e2c7b953fa10c9ad0b9bfab1fe5cf19e054760d401d6b",
+      "git_blob": "3417150ab2285ab0944934a38a96d8e095f5d066"
+    },
+    {
+      "path": "src/parts.js",
+      "bytes": 25159,
+      "sha256": "d6af9e7b4b8eb56565b6c446a334816d4c4f4c2b9670ff1b43bfe188e15c7292",
+      "git_blob": "d2f0f63b12a23ffe593d5b3c0ff47ae1ff425f6f"
+    },
+    {
+      "path": "src/player/gm-player.js",
+      "bytes": 10168,
+      "sha256": "57ab5d2869beb0b2e1a83df64113aa7195bfe6172fbf85933946dd7979f7b7b5",
+      "git_blob": "b9c43c6a467f2d7ba4510458f266c52e4a153823"
+    },
+    {
+      "path": "src/render.js",
+      "bytes": 65107,
+      "sha256": "a4b72dd23aaa703a06412cb0c4463cb0fbdef131db449e839eb20ff5b13542a4",
+      "git_blob": "bd8f385195c68ed0278f581fc79083478cac5cc5"
+    },
+    {
+      "path": "src/review.js",
+      "bytes": 13362,
+      "sha256": "aadad43fb0e4879e292e9b7ae8209322652d39ecdf31ac075d90627b825e3f50",
+      "git_blob": "5c7f2a1f536c2d162b5fe07944305dd4d8426455"
+    },
+    {
+      "path": "src/runtime/audio.js",
+      "bytes": 18321,
+      "sha256": "5c7efd0da13dfb0676673b6cea3bb1eeefda2f76c75f774e139105837b79ac44",
+      "git_blob": "540f287483e77140435a470ebfd556960c8a296d"
+    },
+    {
+      "path": "src/runtime/chart.js",
+      "bytes": 43475,
+      "sha256": "748bbc403b2d8ee3645890adfa3a751e870b5bc74d566db7f9ace6b126678356",
+      "git_blob": "5f12bf480aa5fb84aed72cd8ea3f47909a3917d4"
+    },
+    {
+      "path": "src/runtime/fonts/BebasNeue-OFL.txt",
+      "bytes": 4391,
+      "sha256": "66c436339f7490c1a99e4f6a7b8aef5c176676edfd071a31638e7d54c1b0aeda",
+      "git_blob": "874c22fbf2b1d39e91ce26101e0ccdcff7cbe700"
+    },
+    {
+      "path": "src/runtime/fonts/Caveat-OFL.txt",
+      "bytes": 4384,
+      "sha256": "163a2b400e16916ad3196296c946c526d0efce6baf22a2164269ffc62fb9f671",
+      "git_blob": "5303054dc8fe29cde1b9b39d23b8a76b48807faf"
+    },
+    {
+      "path": "src/runtime/fonts/Inter-OFL.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "git_blob": "40589daa9de8bc96606292ea0be712ff0f0626eb"
+    },
+    {
+      "path": "src/runtime/fonts/JetBrainsMono-OFL.txt",
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "git_blob": "8f7ed671137e7a27c646ead86f45d5cb4875f459"
+    },
+    {
+      "path": "src/runtime/fonts/Nunito-OFL.txt",
+      "bytes": 4385,
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293"
+    },
+    {
+      "path": "src/runtime/fonts/PlayfairDisplay-OFL.txt",
+      "bytes": 4630,
+      "sha256": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1",
+      "git_blob": "574d79fbd4df4e0fd0a36f2d53c73ab687fdb5f8"
+    },
+    {
+      "path": "src/runtime/fonts/SpaceGrotesk-OFL.txt",
+      "bytes": 4401,
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
+      "git_blob": "d5666d70873cb905b4421d2c0d2e60747aae8573"
+    },
+    {
+      "path": "src/runtime/fonts/bebas-neue-latin-400-normal.woff2",
+      "bytes": 13768,
+      "sha256": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412",
+      "git_blob": "92d6a0f7297276c67ade85119be8996eae8b3d57"
+    },
+    {
+      "path": "src/runtime/fonts/bebas-neue-latin-ext-400-normal.woff2",
+      "bytes": 8928,
+      "sha256": "16c95ce45a2922f52551d38d565d14c92cf257b8f219c89613407d81fdd21a39",
+      "git_blob": "23b344f3d403eadc81e5fe6e9893aef20a5859d4"
+    },
+    {
+      "path": "src/runtime/fonts/caveat-latin-ext-wght-normal.woff2",
+      "bytes": 29472,
+      "sha256": "f626b95c1efa95cf6b7c9b043d3bbe8862b6abbe5f55a082102f33f7de2fd4f9",
+      "git_blob": "31d7f8be34e40c356e799b14f0dcea7ce59b12c7"
+    },
+    {
+      "path": "src/runtime/fonts/caveat-latin-wght-normal.woff2",
+      "bytes": 74932,
+      "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f",
+      "git_blob": "5a3423426fccb5d10e0a1cb1ba523e33b95c51bf"
+    },
+    {
+      "path": "src/runtime/fonts/inter-latin-ext-wght-italic.woff2",
+      "bytes": 91900,
+      "sha256": "71254244ccb1ec21e14db3480fef6f6826d1136dc4aca1c7d3ca7ce31294fcce",
+      "git_blob": "7bf20e12d62d654c81225fedd2490783e013cb44"
+    },
+    {
+      "path": "src/runtime/fonts/inter-latin-ext-wght-normal.woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "git_blob": "479d010d2902fa3a5b48e84a973db1978b2e9949"
+    },
+    {
+      "path": "src/runtime/fonts/inter-latin-wght-italic.woff2",
+      "bytes": 51832,
+      "sha256": "7291b5970da2237441273c03b424a504b70b18f09791473fab99687dcc314720",
+      "git_blob": "2f06c65192b03b43e343717cc24fafb0e36e87a1"
+    },
+    {
+      "path": "src/runtime/fonts/inter-latin-wght-normal.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "git_blob": "d15208de03cd1ad7c5199f0a0ce915fe841e4722"
+    },
+    {
+      "path": "src/runtime/fonts/jetbrains-mono-latin-ext-wght-italic.woff2",
+      "bytes": 16520,
+      "sha256": "60652c78382d7e5021ce4c3ed8985fc41d8f3d1b1a3bedcec2a44ed8979fe5eb",
+      "git_blob": "45a83a647c15502040a6bb59c15494249f270252"
+    },
+    {
+      "path": "src/runtime/fonts/jetbrains-mono-latin-ext-wght-normal.woff2",
+      "bytes": 15196,
+      "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+      "git_blob": "01769d9e63d89d35d21547fdcfe84382a68cfe7c"
+    },
+    {
+      "path": "src/runtime/fonts/jetbrains-mono-latin-wght-italic.woff2",
+      "bytes": 42964,
+      "sha256": "a8afa085e9ca5e53434e2ee918ba6b65c7dd4dda56509976b36591478c99d62e",
+      "git_blob": "ef16b7d050b146ef5323d01d111eac19022a0d4e"
+    },
+    {
+      "path": "src/runtime/fonts/jetbrains-mono-latin-wght-normal.woff2",
+      "bytes": 40404,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+      "git_blob": "cd5102a44c763f1cfe9f2b199fd5d7257491c0dd"
+    },
+    {
+      "path": "src/runtime/fonts/nunito-latin-ext-wght-normal.woff2",
+      "bytes": 35588,
+      "sha256": "2c8d792869818ecb253a46bc3c63c7013df7aac2f69291c3c85e5cdc94160960",
+      "git_blob": "14a9f78eebbc496b02e855a086aea70cd0e512ec"
+    },
+    {
+      "path": "src/runtime/fonts/nunito-latin-wght-normal.woff2",
+      "bytes": 39128,
+      "sha256": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793",
+      "git_blob": "3e909a160091c0488e98f6668efc541114892859"
+    },
+    {
+      "path": "src/runtime/fonts/playfair-display-latin-ext-wght-italic.woff2",
+      "bytes": 23380,
+      "sha256": "b9dff4aec6d8ef27af595330c808c455fcc3ff46881642aa6028ed4e27a96f89",
+      "git_blob": "df1b08d1022ced7acfc7e64032e356d27229a280"
+    },
+    {
+      "path": "src/runtime/fonts/playfair-display-latin-ext-wght-normal.woff2",
+      "bytes": 21140,
+      "sha256": "42898ad49a6b23f32b109243e1df596edf831015ed685f429e4dafbb181d599d",
+      "git_blob": "53c412b58055838f687004446ccb429d73f88e37"
+    },
+    {
+      "path": "src/runtime/fonts/playfair-display-latin-wght-italic.woff2",
+      "bytes": 38804,
+      "sha256": "54af24bd0f911f0fd7399d5445ea2023ff501d6a69f2d728f1213072f977ab14",
+      "git_blob": "8ae1f1f7ed71f4b63c71218cb61c8fcb795099ff"
+    },
+    {
+      "path": "src/runtime/fonts/playfair-display-latin-wght-normal.woff2",
+      "bytes": 38404,
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
+      "git_blob": "5a3fbbdae8f66414a2754017de622f3c74c536b0"
+    },
+    {
+      "path": "src/runtime/fonts/space-grotesk-latin-ext-wght-normal.woff2",
+      "bytes": 18940,
+      "sha256": "952dddb45d2f96f71cbf3b7f510b24379afc3c89ea02fcf89d377b45d62c0166",
+      "git_blob": "db732c272dc2d48c5600b88ca24d2206fb123bd4"
+    },
+    {
+      "path": "src/runtime/fonts/space-grotesk-latin-wght-normal.woff2",
+      "bytes": 22288,
+      "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+      "git_blob": "0f3474ee8af2f8253225f3b41bf79be986a1ae13"
+    },
+    {
+      "path": "src/runtime/motion.js",
+      "bytes": 196355,
+      "sha256": "5444985db367d13075161e02102aa25aed85bc0017e6395f936b64b6f22721db",
+      "git_blob": "e4c637d66077af0ecbc6b2c1b2955604b8178c86"
+    },
+    {
+      "path": "src/runtime/preset.css",
+      "bytes": 13499,
+      "sha256": "bc574b605ae8f12402211343d316124a20163858e261c8a81fec4060bc8f734e",
+      "git_blob": "304e43965847d4b44135459a1fc5b8c93f251311"
+    },
+    {
+      "path": "src/runtime/runtime.js",
+      "bytes": 143356,
+      "sha256": "994f0733c0390cf8b9742ff174305a585f93ae9d0f100ebb8e81d455435df211",
+      "git_blob": "120124e18252391b966d88c7674fc45dbfac7456"
+    },
+    {
+      "path": "src/runtime/sketch.js",
+      "bytes": 88118,
+      "sha256": "2e24dea51773a3f4495e95dfaa35eea778888a53c03780c248c36458dbc76cc2",
+      "git_blob": "b408526d36100f592677795f817b55ad1734f1bf"
+    },
+    {
+      "path": "src/server.js",
+      "bytes": 31322,
+      "sha256": "2f5012674be9014a7db27a2380af788a3ccdf7770ae1099bbbd01261af4fced4",
+      "git_blob": "386695a39c337e187583a3be54bc1265c50588a3"
+    },
+    {
+      "path": "src/studio/index.html",
+      "bytes": 13275,
+      "sha256": "8e33c5495ee9431e60d1afb72306aee979746ee3939df66cf23a55b159d52681",
+      "git_blob": "903765548e8b472179a1b90877a665aae94f4c60"
+    },
+    {
+      "path": "src/types/api.d.ts",
+      "bytes": 15444,
+      "sha256": "0e10a12418d0b11beb5fc6cc99ac1537b5aac15912cee04228f24b19419d1cb6",
+      "git_blob": "a1739b736a328bf38d20a961fcbbbe47fe79d516"
+    },
+    {
+      "path": "src/words.js",
+      "bytes": 4973,
+      "sha256": "871d461248f3d50478d43d34859109f14054330ea391dab79a69387f81fec399",
+      "git_blob": "96f1944ddb82ab7b5d9c7244280321ec75cdcd13"
+    },
+    {
+      "path": "templates/starter/index.html",
+      "bytes": 3815,
+      "sha256": "8a38bf18d595344703fab1abf8360289c5953576bcb1cf025fec8d5c379733d0",
+      "git_blob": "b681f571d3a4116c7f1cdcb3bbc91a5bd83cfcda"
+    }
+  ],
+  "scope": "exact existing vendored upstream package; inventory only, not renderer installation or execution"
+}

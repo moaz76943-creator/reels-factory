@@ -64,7 +64,32 @@ def release_blockers(j,hash):
         if a.get("status")!="approved" or a.get("sha256")!=hash:out.append(f"{k} approval for exact output hash missing")
         if k=="independent" and (not isinstance(a.get("score"),(int,float)) or a.get("score",0)<85):out.append("independent score below 85 or unknown")
     return out
+def givemotion_inventory(root=ROOT):
+    """Verify the explicitly vendored package before invoking Node. No network or fallback."""
+    base=root/"tools/givemotion/package";manifest=root/"tools/givemotion-inventory.json"
+    try:lock=load(manifest)
+    except (OSError,ValueError):return {"pass":False,"code":"INVENTORY_MISSING","scope":"source only; no renderer run"}
+    if not isinstance(lock,dict) or lock.get("schema")!="dot.givemotion.inventory.v1" or lock.get("version")!="0.1.9" or not isinstance(lock.get("files"),list):return {"pass":False,"code":"INVENTORY_INVALID","scope":"source only; no renderer run"}
+    rows=lock["files"];expected=lock.get("expected_files");paths=[x.get("path") for x in rows if isinstance(x,dict)]
+    if len(paths)!=len(rows) or len(paths)!=expected or len(set(p for p in paths if isinstance(p,str)))!=len(paths) or not {"package.json","src/cli.js"}.issubset(set(p for p in paths if isinstance(p,str))):return {"pass":False,"code":"INVENTORY_INVALID","scope":"source only; no renderer run"}
+    missing=[];mismatch=[];invalid=[]
+    if base.is_symlink():return {"pass":False,"code":"PACKAGE_SYMLINK","scope":"source only; no renderer run"}
+    for row in rows:
+        name=row['path'];rel=pathlib.PurePosixPath(name)
+        if rel.is_absolute() or '..' in rel.parts or not name or rel.as_posix()!=name:invalid.append(name);continue
+        p=base/name
+        if any(q.is_symlink() for q in [p,*[base.joinpath(*rel.parts[:i]) for i in range(1,len(rel.parts))]]) or not p.resolve().is_relative_to(base.resolve()):invalid.append(name);continue
+        if not p.is_file():missing.append(name);continue
+        try:
+            if p.stat().st_size!=row.get('bytes') or digest(p)!=row.get('sha256'):mismatch.append(name)
+        except OSError:mismatch.append(name)
+    extras=[]
+    if base.is_dir():extras=sorted(p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file() and p.relative_to(base).as_posix() not in paths)
+    ok=not(missing or mismatch or invalid or extras)
+    return {"pass":ok,"code":"SOURCE_COMPLETE" if ok else "GIVEMOTION_INCOMPLETE_OR_CHANGED","version":lock['version'],"expected_files":expected,"verified_files":expected-len(missing)-len(mismatch)-len(invalid),"missing":missing,"mismatched":mismatch,"invalid_paths":invalid,"unexpected_files":extras,"scope":"source inventory only; does not establish browser/model installation or renderer execution"}
 def gm(*a):
+    status=givemotion_inventory(ROOT)
+    if not status['pass']:return subprocess.CompletedProcess(['givemotion',*a],78,'',json.dumps(status,ensure_ascii=False,indent=2))
     tool=ROOT/"tools/givemotion/package/src/cli.js"
     env={**os.environ,"GIVEMOTION_CACHE":os.environ.get("GIVEMOTION_CACHE",str(ROOT/".cache/givemotion"))}
     return run(["node",tool,*a],env=env)
@@ -92,13 +117,18 @@ def review(j,video):
     sha=digest(video);plan=check_plan(j,False);approval=release_blockers(j,sha)
     return {"pass":not (tech or plan),"release":not (tech or plan or approval),"sha256":sha,"errors":tech+plan,"approval_blockers":approval,"qa":qa,"loudness":loud[-1] if loud else None,"true_peak":peak[-1] if peak else None,"note":"Automated tests cannot establish visual quality or pronunciation. Never publish automatically."}
 def main():
-    p=argparse.ArgumentParser();s=p.add_subparsers(dest="cmd",required=True);s.add_parser("doctor")
+    p=argparse.ArgumentParser();s=p.add_subparsers(dest="cmd",required=True);doctor=s.add_parser("doctor");doctor.add_argument("--inventory-only",action="store_true")
     a=s.add_parser("plan");a.add_argument("project")
     a=s.add_parser("preview");a.add_argument("project");a.add_argument("composition");a.add_argument("output")
     a=s.add_parser("review");a.add_argument("project");a.add_argument("mp4")
     opt=p.parse_args()
     if opt.cmd=="doctor":
-        r=gm("doctor");print(r.stdout,r.stderr);return r.returncode
+        inventory=givemotion_inventory(ROOT);print(json.dumps(inventory,indent=2),flush=True)
+        if not inventory["pass"]:return 78
+        if opt.inventory_only:return 0
+        r=gm("doctor");print(r.stdout,r.stderr)
+        missing_runtime=any(line.startswith(("chrome ","ffmpeg ")) and "not found" in line for line in r.stdout.splitlines())
+        return r.returncode or (78 if missing_runtime else 0)
     j=load(opt.project)
     if opt.cmd=="plan":
         e=check_plan(j);print(json.dumps({"pass":not e,"errors":e},indent=2));return bool(e)
