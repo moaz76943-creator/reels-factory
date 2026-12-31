@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Zero-cost pinned CPU runtime installer. Verification default; explicitly opt into download."""
 from __future__ import annotations
-import argparse,hashlib,json,os,platform,re,subprocess,sys,tarfile,tempfile,urllib.request
+import argparse,hashlib,json,os,platform,re,subprocess,sys,sysconfig,tarfile,tempfile,urllib.request
+from email.parser import BytesHeaderParser
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -63,20 +64,57 @@ def unpack_llama(root:Path,lock:dict,install:bool):
         (root_tmp/target.parent.name).rename(target.parent)
     return "UNPACKED_VERIFIED"
 def command_version(args):
-    try:return subprocess.check_output(args,text=True,stderr=subprocess.STDOUT).splitlines()[0]
-    except (OSError,subprocess.CalledProcessError):return "MISSING"
-def packages(root):
+    try:return subprocess.check_output(args,text=True,stderr=subprocess.STDOUT,timeout=15).splitlines()[0]
+    except (OSError,subprocess.CalledProcessError,subprocess.TimeoutExpired,IndexError):return "MISSING"
+def canonical_name(name):
+    return re.sub(r"[-_.]+","-",name).lower()
+def wanted_packages():
+
     wanted={}
     for line in (HERE/"requirements-core.txt").read_text().splitlines():
         if line and not line.startswith("#"):
             n,v=line.split("==");wanted[n]=v
-    script="import json,importlib.metadata as m,sys; ns=json.loads(sys.argv[1]); d={};\nfor n in ns:\n try:d[n]=m.version(n)\n except m.PackageNotFoundError:d[n]='MISSING'\nprint(json.dumps(d))"
-    env={**os.environ,"PYTHONPATH":str(root/"deps")+os.pathsep+os.environ.get("PYTHONPATH","")}
-    actual=json.loads(subprocess.check_output([sys.executable,"-c",script,json.dumps(list(wanted))],env=env,text=True))
-    return [{"name":n,"expected":v,"actual":actual[n],"pass":actual[n]==v}for n,v in wanted.items()]
+    return wanted
+def scan_metadata(deps):
+    """Read verified directory metadata, never load dependency code."""
+    actual={}
+
+    for info in sorted(deps.glob("*.dist-info")):
+        meta=info/"METADATA"
+        if info.is_symlink() or meta.is_symlink() or not meta.is_file():continue
+        if not meta.resolve().is_relative_to(deps.resolve()):continue
+        if meta.stat().st_size>4*1024*1024:continue
+        with meta.open("rb") as f:headers=BytesHeaderParser().parse(f)
+        names=headers.get_all("Name",[]);versions=headers.get_all("Version",[])
+        if len(names)!=1 or len(versions)!=1:continue
+        actual.setdefault(canonical_name(names[0]),[]).append(versions[0])
+    return actual
+def package_rows(actual):
+    wanted=wanted_packages()
+    rows=[]
+    for n,v in wanted.items():
+        matches=actual.get(canonical_name(n),[])
+        observed=matches[0] if len(matches)==1 else "AMBIGUOUS" if matches else "MISSING"
+        rows.append({"name":n,"expected":v,"actual":observed,"pass":observed==v})
+    return rows
+def packages(root):
+    return package_rows(scan_metadata(safe(root,"deps")))
+def host_metadata():
+    # Report ambient interpreter packages separately, never count them as portable cache.
+    paths={Path(sysconfig.get_path(n)).resolve() for n in ("purelib","platlib")}
+    found={}
+    for path in sorted(paths):
+        for name,versions in scan_metadata(path).items():found.setdefault(name,[]).extend(versions)
+    return package_rows(found)
+def browser_receipt(path,lock):
+    if path is None:return {"status":"NOT_CHECKED","pass":False}
+    row=lock["chromium_executable"]
+    ok=verified(path,row) and os.access(path,os.X_OK)
+    return {"status":"VERIFIED" if ok else "MISSING_OR_MISMATCH","pass":ok}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--cache",type=Path,required=True);p.add_argument("--install",action="store_true");p.add_argument("--install-deps",action="store_true");p.add_argument("--report",type=Path);a=p.parse_args()
-    root=a.cache.resolve();root.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser();p.add_argument("--cache",type=Path,required=True);p.add_argument("--install",action="store_true");p.add_argument("--install-deps",action="store_true");p.add_argument("--report",type=Path);p.add_argument("--chromium-executable",type=Path);a=p.parse_args()
+    root=a.cache.resolve()
+    if a.install or a.install_deps:root.mkdir(parents=True,exist_ok=True)
     lk=json.loads((HERE/"runtime-lock.json").read_text())
     if sys.platform!="linux" or platform.machine() not in ("x86_64","AMD64"):raise SystemExit("Pinned runtime requires Linux x86_64. Do not render on phone.")
     files=[]
@@ -90,10 +128,11 @@ def main():
         dest=root/"deps";dest.mkdir(exist_ok=True)
         subprocess.run([sys.executable,"-m","pip","--isolated","install","--no-input","--disable-pip-version-check","--only-binary=:all:","--index-url","https://pypi.org/simple","--target",str(dest),"-r",str(HERE/"requirements-core.txt")],check=True)
     pkgs=packages(root)
+    browser=browser_receipt(a.chromium_executable,lk)
     actual={"node":command_version(["node","-v"]),"ffmpeg":command_version(["ffmpeg","-version"]),"python":platform.python_version()}
     versions_ok=actual["node"]==lk["versions"]["node"] and actual["ffmpeg"].startswith(lk["versions"]["ffmpeg_prefix"]) and actual["python"]==lk["versions"]["python"]
     ok=all(x["status"] in {"VERIFIED_EXISTING","DOWNLOADED_VERIFIED"} for x in files) and exe in {"VERIFIED_EXISTING","UNPACKED_VERIFIED"} and all(x["pass"]for x in pkgs) and versions_ok
-    report={"pass":ok,"files":files,"llama_executable":exe,"core_python_packages":pkgs,"versions":actual,"versions_match":versions_ok,"scope":"runtime verification only; run studio.py check and reference render to prove adoption"}
+    report={"pass":ok,"chromium_executable":browser,"reference_runtime_ready":ok and browser["pass"],"files":files,"llama_executable":exe,"core_python_packages":pkgs,"ambient_host_metadata_not_portable_cache":host_metadata(),"versions":actual,"expected_versions":lk["versions"],"versions_match":versions_ok,"scope":"artifact and metadata verification only; package imports, browser execution and reference render are separate; no adoption claim"}
     if a.report:a.report.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2));raise SystemExit(not ok)
 if __name__=="__main__":main()

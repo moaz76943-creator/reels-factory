@@ -67,5 +67,10 @@
     "ffmpeg_prefix": "ffmpeg version 7.1.6-0+deb13u1",
     "python": "3.12.16"
   },
-  "source_notes": "Pinned URLs and hashes from actual Dot files. CPU only. Download locally, not into Git. Source URLs for revision verified; clean install must still run and verify every byte."
+  "source_notes": "Pinned URLs and hashes from actual Dot files. CPU only. Download locally, not into Git. Source URLs for revision verified; clean install must still run and verify every byte.",
+  "chromium_executable": {
+    "bytes": 196996216,
+    "sha256": "f06ec3478dea3e803728d3a59a92c1eef9d190f5667aec7b7d76dcd29abb1468",
+    "provenance": "measured native Chromium 141 executable used by Dot; not a claim of installation on another host"
+  }
 }
