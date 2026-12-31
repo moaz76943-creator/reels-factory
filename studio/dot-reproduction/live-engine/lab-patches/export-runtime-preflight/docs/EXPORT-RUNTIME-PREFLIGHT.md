@@ -1,0 +1,9 @@
+# Export runtime preflight (lab patch)
+
+Observed on DOT-062: real native visual render passed (852 frames), but after master and mobile encoding the verifier reported missing `faster-whisper` package metadata. Restoring the existing documented runtime brought a different NumPy/SciPy recipe identity, so the stale-stage guard correctly rejected reuse. An isolated output stage with verified dependencies produced the final 76/76 exact speech match. No safety gate was relaxed.
+
+The candidate patch to engine/review_export.py computes all four stage fingerprints (raw, mux, mobile, verify), and checks the local model files BEFORE creating an output directory or encoding media. It then uses those exact pinned recipes in the run. Freeze the engine source and runtime for the duration of a batch. Do not copy a partial runtime into an active locked environment or ignore permission errors. If a dependency is not approved/available, stop only that item and record the precise missing package.
+
+Adoption in a separate lab checkout: compare this patch to the matching engine, review the diff, and run tests/test_review_export.py and tests/test_stage_recipe.py using the documented runtime. Preserve original locked reference files. If dependencies are missing, the test should fail before output creation. If recipes change, start a new stage directory, preserving old evidence. Never edit a successful receipt or weaken the verifier. Validate an entire native review before publishing or claiming adoption. No direct platform publication in this patch.
+
+Local evidence: 5 review-export and 3 stage-recipe tests passed. Real missing faster-whisper metadata reproduced with no output directory created; the existing pinned dependencies generated all four preflight identities. This is a local patch test, not remote execution or Muse reproduction proof.
