@@ -57,6 +57,13 @@ class CycleTests(unittest.TestCase):
         self.assertTrue(check_review(o,p));r=tick(self.p,None,None,self.reg,"dot",True)
         self.assertTrue(r["reused"]);self.assertEqual(r["started"],0)
         (q/"script").write_text("changed");self.assertFalse(check_review(o,p))
+    def test_archived_or_missing_review_never_reexports(self):
+        past,_=self.job("pastjob");new,_=self.job("newjob","C102")
+        atomic(past/"state.json",{"state":"REVIEW_READY","manifest_sha256":sha(past/"job.json")})
+        os.utime(past/"job.json",(1,1));os.utime(new/"job.json",(100,100))
+        self.assertEqual(tick(self.p,None,None,self.reg,"dot")["job"],"newjob")
+        self.assertEqual(read(past/"state.json")["state"],"REVIEW_FILES_MISSING")
+        self.assertEqual(tick(self.p,None,None,self.reg,"dot")["job"],"newjob")
     def test_queue_integrity(self):
         s="example script";d=hashlib.sha256(s.encode()).hexdigest()
         reg={"assignments":[{"id":"C101","repo":"dot","script_sha256":d}],"hold":[]};q={"repository":"dot","scripts":[{"id":"C101","voice_script_en":s}]}

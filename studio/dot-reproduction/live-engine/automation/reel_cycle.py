@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, contextlib, fcntl, hashlib, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
-STATES={"WAITING_INPUTS","READY","EXPORTING","REVIEW_READY","REJECTED","STALE_INPUTS"}
+STATES={"WAITING_INPUTS","READY","EXPORTING","REVIEW_READY","REVIEW_FILES_MISSING","REJECTED","STALE_INPUTS"}
 FIELDS={"raw","voice","ass","word_times","script","hook_report","preview_report","source_report"}
 
 def sha(p: Path) -> str:
@@ -94,7 +94,7 @@ def tick(jobs:Path,engine:Path|None,model:Path|None,registry:dict,repo:str,execu
         for mf in sorted(manifests,key=priority):
             root=mf.parent;state=root/"state.json";s=read(state) if state.exists() else {}
             m=read(mf);fingerprint=sha(mf)
-            if s.get("state") in {"REJECTED","STALE_INPUTS"} and s.get("manifest_sha256")==fingerprint:continue
+            if s.get("state") in {"REJECTED","STALE_INPUTS","REVIEW_FILES_MISSING"} and s.get("manifest_sha256")==fingerprint:continue
             out=root/"review"
             owner=next((x["repo"] for x in registry["assignments"] if x["id"]==m.get("topic_id")),None)
             if owner!=repo:
@@ -111,6 +111,13 @@ def tick(jobs:Path,engine:Path|None,model:Path|None,registry:dict,repo:str,execu
                 if s.get("state")=="REVIEW_READY" and s.get("manifest_sha256")==fingerprint:continue
                 atomic(state,{"state":"REVIEW_READY","manifest_sha256":fingerprint,"reused":True})
                 return {"state":"REVIEW_READY","job":m["job_id"],"reused":True,"started":0}
+            if s.get("state")=="REVIEW_READY" and s.get("manifest_sha256")==fingerprint:
+                # A sealed technical result may have been archived or removed after
+                # creative rejection. Missing outputs are NOT a new production job.
+                # Restore the verified artifact or queue an explicit new revision.
+                atomic(state,{"state":"REVIEW_FILES_MISSING","manifest_sha256":fingerprint,
+                              "error":"previously review-ready outputs absent or changed; do not re-export automatically"})
+                continue
             if not execute:return {"state":"READY","job":m["job_id"],"started":0,"rendered":0}
             if not engine or not model or not (engine/"engine/review_export.py").is_file() or not model.is_dir():
                 return {"state":"WAITING_RUNTIME","job":m["job_id"],"started":0}
