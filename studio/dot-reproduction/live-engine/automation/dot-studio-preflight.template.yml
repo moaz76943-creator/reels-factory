@@ -1,0 +1,32 @@
+name: Dot deterministic studio preflight (no publish)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dot-readonly-studio-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: DOT_SOURCE_BRANCH
+          persist-credentials: false
+          sparse-checkout: |
+            studio/dot-reproduction/live-engine/automation
+            studio/dot-reproduction/script-queue
+      - name: Verify queue and resume contracts
+        shell: bash
+        env:
+          TZ: Asia/Amman
+        run: |
+          set -euo pipefail
+          cd studio/dot-reproduction/live-engine/automation
+          python3 -m unittest discover -s . -p 'test*.py'
+          python3 reel_cycle.py preflight --registry ../../script-queue/TOPIC-ALLOCATION.json --queue ../../script-queue/MY-SCRIPTS.json --repo "${GITHUB_REPOSITORY##*/}" | tee -a "$GITHUB_STEP_SUMMARY"
