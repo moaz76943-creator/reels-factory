@@ -1,0 +1,37 @@
+id	url	support
+ARITH	https://openstax.org/books/prealgebra-2e/pages/6-introduction	Exact arithmetic examples computed locally; textbook chapter reference lead, not a current price claim
+NIST	https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html	Verified NIST unit price guide; individual context still verify
+FTC	https://consumer.ftc.gov/articles/online-shopping	Verified FTC total checkout and comparison guidance; warranty specifics must be checked separately
+DOE	https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf	Official guide indexed; verify exact section and appliance caveats for each script
+HEAT	https://openstax.org/books/college-physics-2e/pages/14-4-heat-transfer-methods	Verified heat transfer chapter; verify related specific sections for expansion and phase changes
+FLUID	https://openstax.org/books/university-physics-volume-1/pages/14-summary	Verified fluid statics, buoyancy, flow; chapter-specific evidence for each mechanism still required
+USGS	https://www.usgs.gov/water-science-school/water-cycle	Verified USGS water cycle and linked processes
+EPAW	https://www.epa.gov/system/files/documents/2024-03/watersense_homemaintenancechecklist_508.pdf	Verified EPA dye test and leak checklist; no savings guarantee
+DESAL	https://www.usgs.gov/water-science-school/science/desalination	Verified USGS desalination explanation
+EPAWATER	https://www.epa.gov/sites/default/files/2015-10/documents/water_quality_english.pdf	Verified EPA treatment process overview; do not make household treatment claims
+MAT	https://galvanizeit.org/hot-dip-galvanized-steel-bridges-online-seminar/why-hdg-bridges/corrosion-protection	Corrosion and galvanized steel source; other material claims need item-specific source
+FHWA	https://www.fhwa.dot.gov/pavement/ta504030.pdf	Verified pavement joints; bridge bearings and reinforced concrete require exact additional source
+FHWA_DRAIN	https://www.fhwa.dot.gov/engineering/hydraulics/pubs/hec/hec21.pdf	Verified bridge deck drainage; road cross-slope context verify before render
+FHWA_TRAFFIC	https://highways.fhwa.dot.gov/safety/proven-safety-countermeasures/roundabouts	Official roundabout source found
+FHWA_TUNNEL	https://highways.dot.gov/media/180616	Official road tunnel manual found; ventilation section verification pending
+PUBLIC_WATER	https://www.epa.gov/sites/default/files/2015-06/documents/septic_rtc_all.pdf#page=74	Verified lift-station description; city underground utilities need local/source-specific evidence
+USACE	https://www.swt.usace.army.mil/Missions/Navigation/Locking.aspx	Verified lock operation, public infrastructure explanation only
+PHYS	https://openstax.org/books/college-physics/pages/index	Official physics reference index, specific chapter must be checked for each fact and visualization
+OPTICS	https://openstax.org/books/college-physics/pages/index	Official optics index; verify exact section and source for surface optics
+SOUND	https://openstax.org/books/college-physics/pages/17-section-summary	Verified sound overview; vibration isolation application needs specific engineering reference
+FAA	https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_6.html	Official atmospheric and flight safety reference; only high-level educational overview, no pilot instructions
+IMO	https://www.imo.org/en/ourwork/safety/pages/containers-default.aspx	Official container convention source; verify intermodal standardization use and no specific numerical dimensions
+CARRIER	https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight	Official carrier dimensions; actual local rate and formula vary
+RAIL	https://openstax.org/books/college-physics/pages/index	Physics source lead; railway-specific primary source still required
+TRANSPORT	https://www.epa.gov/climate-change/what-you-can-do-about-climate-change-waste	Source lead only; transport consolidation specific evidence pending
+NOAA	https://www.weather.gov/lmk/humidity	Verified humidity and dewpoint description
+NOAA_CLOUD	https://www.weather.gov/crp/weather_education	Verified weather education and cloud droplets
+EPAHEAT	https://www.epa.gov/heatislands/what-are-heat-islands	Verified urban heat mechanism
+EPA_RECYCLE	https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables	Verified EPA recyclable materials and local rules
+EPA_WASTE	https://www.epa.gov/climate-change/what-you-can-do-about-climate-change-waste	Verified waste prevention/reuse guidance, individual packaging trade-offs need source review
+EPA_SYSTEM	https://www.epa.gov/circulareconomy/us-recycling-system	Verified recycling system overview
+EPA_FAQ	https://www.epa.gov/recycle/frequent-questions-recycling	Verified EPA debris and collection guidance
+MAT_RECYCLE	https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100OHCN.TXT	EPA magnetic separation technical report identified; no industrial operation instructions
+MEASURE	https://www.nist.gov/metrology/metrological-traceability	Official measurement traceability resource; repeatability and uncertainty examples to verify
+NIST_MEASURE	https://itl.nist.gov/div898/handbook/mpc/section1/mpc113.htm	NIST bias and accuracy reference
+PLUMB	https://openstax.org/books/university-physics-volume-1/pages/14-summary	Water seal physics reference lead only; plumbing code or manufacturer documentation required before render

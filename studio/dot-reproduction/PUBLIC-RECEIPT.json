@@ -1,0 +1,28 @@
+{
+  "file": "Dot-Muse-Repro-Studio-PUBLIC.zip",
+  "sha256": "59f1dd66b01cf5a3ed4f2e7e7fc6b604e69b45228656292783d02b16cc6ef5a7",
+  "bytes": 67114485,
+  "members": 284,
+  "lock_starter": 47,
+  "lock_engine": 109,
+  "redacted_evidence_only": [
+    "dot-muse-repro-starter/evidence/maps-original-render.log",
+    "dot-muse-repro-starter/evidence/maps-reference.json",
+    "dot-muse-repro-starter/evidence/maps-snapshot-proof.log",
+    "dot-muse-repro-starter/evidence/maps-ssim-vs-original.log",
+    "dot-muse-repro-starter/evidence/oven-full-proof.log",
+    "dot-muse-repro-starter/evidence/oven-mobile-ssim.log",
+    "dot-muse-repro-starter/evidence/oven-original-render.log",
+    "dot-muse-repro-starter/evidence/oven-ssim-vs-original.log",
+    "dot-muse-repro-starter/evidence/recipe-audition.log",
+    "dot-muse-repro-starter/evidence/snapshot-proof.log",
+    "dot-muse-repro-starter/jobs/oven-full-proof/mobile.stage.json",
+    "dot-muse-repro-starter/jobs/oven-full-proof/mux.stage.json",
+    "dot-muse-repro-starter/jobs/oven-full-proof/pipeline.json",
+    "dot-muse-repro-starter/jobs/oven-full-proof/raw.stage.json",
+    "dot-muse-repro-starter/jobs/oven-full-proof/verify.stage.json"
+  ],
+  "code_assets_original_hashes_match": true,
+  "crc": "PASS",
+  "proof": "exact approved 034 master reassembly; 3 independent native first 60 frames equal; 14 contract tests; mobile not bit identical; no release approval"
+}

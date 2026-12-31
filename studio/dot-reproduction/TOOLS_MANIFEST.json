@@ -1,0 +1,18 @@
+{
+  "scope": "actual reference reproduction, source and sample tests only; not the 20-tool publication gate",
+  "owner_music_rule": "no music; only recorded physical CC0 Foley",
+  "tested_tools": [
+    {"tool":"Givemotion","version":"0.1.9","license":"MIT","source":"https://github.com/givemotion/givemotion","evidence":"engine_snapshot/tools/givemotion/package/LICENSE; rendering log","actual_effect":"HTML timeline to native 1080 vertical video"},
+    {"tool":"Chromium","version":"141.0.7390.0","license":"BSD-style + third-party notices; external pinned executable","source":"https://www.chromium.org/","evidence":"evidence/chromium.sha256; actual render logs","actual_effect":"determinate browser scene rendering, CPU SwiftShader"},
+    {"tool":"SwiftShader","version":"paired to pinned Chromium","license":"Apache-2.0","source":"https://github.com/google/swiftshader","evidence":"runtime file sha256 and pinned build","actual_effect":"runtime software graphics context"},
+    {"tool":"Node.js","version":"v24.24.0","license":"MIT plus third-party notices","source":"https://github.com/nodejs/node","evidence":"LOCK.json, native CLI","actual_effect":"deterministic Givemotion script execution"},
+    {"tool":"FFmpeg / ffprobe","version":"7.1.6-0+deb13u1","license":"external CLI build with GPL components; binaries not bundled here","source":"https://ffmpeg.org/legal.html","evidence":"LOCK.json and evidence/oven-ssim-vs-original.log","actual_effect":"encoding, tool verification, frame SSIM, contact sheets"},
+    {"tool":"Python","version":"local 3.x","license":"PSF","source":"https://www.python.org/","evidence":"evidence/contract-tests.log","actual_effect":"recipe validation, SHA256 and CLI wrapper"},
+    {"tool":"Liberation Sans","version":"pinned actual Arial Bold fallback","license":"SIL OFL-1.1","source":"https://github.com/liberationfonts/liberation-fonts","evidence":"LOCK.json font file sha256; fc-match","actual_effect":"actual overlay typography"},
+    {"tool":"Kokoro-82M / llama.cpp","version":"GGML native b13368, voice am_michael","license":"model Apache-2.0; runtime MIT","source":"https://huggingface.co/ggml-org/Kokoro-82M-GGUF","evidence":"engine_snapshot/config/kokoro_native.json and original voice receipts","actual_effect":"original approved source voice; not synthesized in silent sample experiment"},
+    {"tool":"Montserrat 700","version":"file pinned","license":"SIL OFL-1.1","source":"https://github.com/JulietaUla/Montserrat","evidence":"engine_snapshot/assets/fonts/OFL.txt and frozen captions","actual_effect":"approved reference captions; not burnt into silent sample"}
+  ],
+  "assets": [{"type":"original model-generated visualizations","rights":"user-supplied Dot generated original assets, provenance and SHA in each photo-assets.json","originals_preserved":true},{"type":"physical Foley","license":"CC0-1.0","source":"https://kenney.nl/assets/impact-sounds","evidence":"each foley-v1.json, engine_snapshot/assets/foley_cc0/PROVENANCE.json; no music"}],
+  "publication_status":"HOLD_PENDING_INDEPENDENT_RELEASE_GATES",
+  "notes":"No claim of 20 tools actually used in each sample. No external music. No public upload."
+}

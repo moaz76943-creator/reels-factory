@@ -1,0 +1,10 @@
+{
+  "file": "DOT-STUDIO-SOURCE-20261231.zip",
+  "sha256": "1f475918a34663c29a3725a5cbc389d7f2a10bce9c6a75df5af06aab1561618f",
+  "bytes": 19427042,
+  "files": 1756,
+  "scope": "All selected authored studio/engine code, QA, tests, motion templates and director sources, local skill notes/licenses, pinned Three/Givemotion packages and provenance-tracked assets. Extra generated raster assets, raw outputs, private state, credentials, channel config and large runtime/model weights not bundled. Fully reproducible 033/034 in separate locked starter; learning source HTML for other topics requires exact assets; not all prototypes approved. No auto-publish.",
+  "source_commit": "d6477d8bdad6a6c815455de5c5697d9ef9a49b5f",
+  "credential_pattern_scan": "PASS; no known key prefixes, private path/IDs, excluded channel config",
+  "crc": "PASS"
+}

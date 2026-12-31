@@ -1,0 +1,116 @@
+{
+  "count": 12,
+  "total_bytes": 49796192,
+  "owner_approved_only": true,
+  "no_publication_claim": true,
+  "samples": [
+    {
+      "reel_id": "013",
+      "title_ar": "الستائر شتاءً",
+      "sample": "013-winter_curtain_timing.mp4",
+      "sha256": "ba0f9a7fea83ab8093a8e736e888657e1cd8ab85e9549c7240c30cbc966fcc40",
+      "bytes": 4113564,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/013-winter_curtain_timing/master.mp4"
+    },
+    {
+      "reel_id": "014",
+      "title_ar": "الغسيل البارد",
+      "sample": "014-cold_wash_energy.mp4",
+      "sha256": "026116045e5a082ed1889584126a4b40a1b482b9ff5cbc6fc26aeb1b025723e5",
+      "bytes": 4315156,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/014-cold_wash_energy/master.mp4"
+    },
+    {
+      "reel_id": "018",
+      "title_ar": "توفير ماء الصنبور",
+      "sample": "018-faucet_aerator_water_saving.mp4",
+      "sha256": "7a12d2ee63edf233b702c83939e4467650df9a89c97e86c0f3aab53e76d44d53",
+      "bytes": 4180956,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/018-faucet_aerator_water_saving/master.mp4"
+    },
+    {
+      "reel_id": "019",
+      "title_ar": "مكان الراوتر",
+      "sample": "019-wifi_router_placement.mp4",
+      "sha256": "87c2913ebf2b8ab8012668e29555149f49afd21bcae7b9ef8ebe3a6b4b29da27",
+      "bytes": 4169152,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/019-wifi_router_placement/master.mp4"
+    },
+    {
+      "reel_id": "020",
+      "title_ar": "التسرب الخفي",
+      "sample": "020-hidden_water_meter_leak.mp4",
+      "sha256": "4d6b506d672017c3f3f0c75ef3d64b0c408f2928aec128675fb14aa8db148cf5",
+      "bytes": 4361663,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/020-hidden_water_meter_leak/master.mp4"
+    },
+    {
+      "reel_id": "021",
+      "title_ar": "الكهرباء في وضع الاستعداد",
+      "sample": "021-standby_electronics_power.mp4",
+      "sha256": "ba958f001bfed33925e385a723a5790269189f33dd4e45f84062958b1ca9d224",
+      "bytes": 4154826,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/021-standby_electronics_power/master.mp4"
+    },
+    {
+      "reel_id": "022",
+      "title_ar": "النسخ الاحتياطي",
+      "sample": "022-three_two_one_backup.mp4",
+      "sha256": "7389cc0213fc77765da24d9535e17247c05c809e5cb0b78af9724134c0082ea6",
+      "bytes": 4224248,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/022-three_two_one_backup/master.mp4"
+    },
+    {
+      "reel_id": "024",
+      "title_ar": "ملء غسالة الصحون",
+      "sample": "024-dishwasher_full_load.mp4",
+      "sha256": "ae7ac6df641990ef8c9ba73f77f7f44f689739f161d2299cd8928ea626375d87",
+      "bytes": 3911643,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/024-dishwasher_full_load/master.mp4"
+    },
+    {
+      "reel_id": "027",
+      "title_ar": "ضغط الإطارات البارد",
+      "sample": "027-cold_tire_pressure.mp4",
+      "sha256": "a361a96b938078935e31eb07bcf44b5d0b872c590d6d16e118b1d78d0beb5274",
+      "bytes": 3981947,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/027-cold_tire_pressure/master.mp4"
+    },
+    {
+      "reel_id": "028",
+      "title_ar": "فلتر وبر النشافة",
+      "sample": "028-dryer_lint_filter.mp4",
+      "sha256": "35f6e60dd3457aaba71edfdec71675486decf0d8032dcbba340c3ee79fd6bd35",
+      "bytes": 4069423,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/028-dryer_lint_filter/master.mp4"
+    },
+    {
+      "reel_id": "033",
+      "title_ar": "الخريطة بدون إنترنت",
+      "sample": "033-offline_maps_before_trip.mp4",
+      "sha256": "1a9961c266f5ddd075757af19a0466fa15bfe893ccc69cacf1f2527ade25a39f",
+      "bytes": 4049548,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/033-offline_maps_before_trip/master.mp4"
+    },
+    {
+      "reel_id": "034",
+      "title_ar": "هدر حرارة الفرن",
+      "sample": "034-oven_window_avoid_repeated_opening.mp4",
+      "sha256": "aba60da53a668913c61fd86833ed7e7678d7d027fe340ae13c1cb28ee295768c",
+      "bytes": 4264066,
+      "status": "OWNER_APPROVED_REVIEW_ONLY_NO_SOCIAL_PUBLISH",
+      "master_url": "https://github.com/moaz76943-creator/dot/blob/main/approved-reels/2026-12-31/034-oven_window_avoid_repeated_opening/master.mp4"
+    }
+  ]
+}
