@@ -1,0 +1,71 @@
+{
+  "platform": "linux-x86_64",
+  "files": [
+    {
+      "path": "renderer-runtime-cache/sparticuz-chromium-141.0.0.tgz",
+      "url": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-141.0.0.tgz",
+      "bytes": 69096975,
+      "sha256": "a7d30eaa6afa9a7ba7594cfa6c0a47b9769011285261b583dca8f406ba89e085",
+      "license": "Chromium package upstream; see bundled LICENSE/NOTICE"
+    },
+    {
+      "path": "kokoro-native-lab/llama-cpu.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+      "bytes": 24501903,
+      "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+      "license": "MIT"
+    },
+    {
+      "path": "kokoro-native-lab/Kokoro-82M-F32.gguf",
+      "url": "https://huggingface.co/ggml-org/Kokoro-82M-GGUF/resolve/ed4a98eab16351c7d803ff011e88267a5b036666/Kokoro-82M-F32.gguf",
+      "bytes": 61774240,
+      "sha256": "be19298184f1a2577eb20e4689f1e2b315cbf474c39e113f192991fef3c85c6e",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "kokoro-native-lab/mmproj-Kokoro-82M-F16.gguf",
+      "url": "https://huggingface.co/ggml-org/Kokoro-82M-GGUF/resolve/ed4a98eab16351c7d803ff011e88267a5b036666/mmproj-Kokoro-82M-F16.gguf",
+      "bytes": 208456512,
+      "sha256": "071d20f53b7c5d64b08a24bff5dfb77c2ea0df843a7c6c2356998a735ec6929d",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "models/whisper-tiny-en/config.json",
+      "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/7d45cf02c1ed72d240c0dbf99d544d19bef1b5a3/config.json",
+      "bytes": 2317,
+      "sha256": "14b1b421a90349bc551b881461426b561a874049cb9e4c4864f2ca384f6a7cc5",
+      "license": "MIT"
+    },
+    {
+      "path": "models/whisper-tiny-en/model.bin",
+      "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/7d45cf02c1ed72d240c0dbf99d544d19bef1b5a3/model.bin",
+      "bytes": 75537502,
+      "sha256": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a",
+      "license": "MIT"
+    },
+    {
+      "path": "models/whisper-tiny-en/tokenizer.json",
+      "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/7d45cf02c1ed72d240c0dbf99d544d19bef1b5a3/tokenizer.json",
+      "bytes": 2128466,
+      "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+      "license": "MIT"
+    },
+    {
+      "path": "models/whisper-tiny-en/vocabulary.txt",
+      "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/7d45cf02c1ed72d240c0dbf99d544d19bef1b5a3/vocabulary.txt",
+      "bytes": 422309,
+      "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+      "license": "MIT"
+    }
+  ],
+  "runtime_executable": {
+    "path": "kokoro-native-lab/llama-b13368/llama-tts",
+    "sha256": "83e01265b5bd9bca2b3d1dc5c9032174436f6bdc002a3421bb426946c71bfd58"
+  },
+  "versions": {
+    "node": "v24.24.0",
+    "ffmpeg_prefix": "ffmpeg version 7.1.6-0+deb13u1",
+    "python": "3.12.16"
+  },
+  "source_notes": "Pinned URLs and hashes from actual Dot files. CPU only. Download locally, not into Git. Source URLs for revision verified; clean install must still run and verify every byte."
+}
